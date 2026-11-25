@@ -19,7 +19,7 @@ The website for Awesome Proteomics. It is a static Astro site built from the Mar
 - Ctrl+K (Cmd+K) opens search on every page. Its index, `/search-index.json`, loads on first use.
 - Relative links in the Markdown are rewritten to site routes. `../README.md#dia-tools` becomes `/list/quantitative-proteomics/#dia-tools`. Files the site does not render, such as the templates, link to GitHub.
 - A pipeline written as `A -> B -> C`, inline or as a `text` block of `-> step` lines, renders as numbered steps.
-- Each page gets its own link-preview image, rendered at build time into `/og/`.
+- Sections, sub-sections, guides, workflows and documents get their own link-preview image, rendered at build time into `/og/`; the home, about and 404 pages use the site card, `public/og-image.png`.
 
 The README parser is `src/lib/list.ts`, link rewriting `src/lib/links.ts`, the legend `src/lib/tags.ts`, and the history reader `src/lib/history.ts`.
 

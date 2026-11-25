@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { parseReadme, ReadmeError } from "../src/lib/list"
+import { filterTags, parseReadme, ReadmeError } from "../src/lib/list"
 
 /** A minimal README in the list's format; links stay external so no anchors are resolved. */
 function readme(body: string): string {
@@ -39,7 +39,6 @@ describe("parseReadme", () => {
           "### Sub Part",
           "",
           "- [Tool B](https://b.example.org) - Quantifies peptides ([paper](https://doi.org/10.1/x)). `[DIA]` 💰",
-          "- Legacy Tool (historical) - No public page remains. `[GUI]`",
         ].join("\n"),
       ),
     )
@@ -49,17 +48,15 @@ describe("parseReadme", () => {
     expect(s.route).toBe("/list/example-tools/")
     expect(s.lastVerified).toBe("Q2 2026")
     expect(s.introText).toBe("What this section covers.")
-    expect(s.count).toBe(3)
+    expect(s.count).toBe(2)
     expect(s.subsections.map((x) => x.anchor)).toEqual(["sub-part"])
 
-    const [a, b, c] = list.entries
+    const [a, b] = list.entries
     expect(a.tags).toEqual(["dda", "cli", "linux"])
     expect(a.descHtml).toBe("Searches spectra.")
     expect(b.tags).toEqual(["dia", "commercial"])
     expect(b.subTitle).toBe("Sub Part")
     expect(b.descHtml).toContain('<a href="https://doi.org/10.1/x"')
-    expect(c.url).toBeNull()
-    expect(c.href).toBe("/list/example-tools/#legacy-tool-historical")
   })
 
   it("keeps a benchmark link written after the tags in the description", () => {
@@ -102,6 +99,24 @@ describe("parseReadme", () => {
     expect(problemsOf(line).join("\n")).toContain(message)
   })
 
+  it("rejects an entry without a link", () => {
+    expect(problemsOf("- Legacy Tool (historical) - No public page remains.")).toEqual([
+      "entry has no link; write `- [Name](https://link) - One-line description.`",
+    ])
+  })
+
+  it("skips a one-line details block and keeps reading after it", () => {
+    const list = parseReadme(
+      readme(
+        [
+          "<details><summary>Notes</summary>Hidden.</details>",
+          "- [Tool](https://t.example.org) - Still listed.",
+        ].join("\n"),
+      ),
+    )
+    expect(list.entries.map((e) => e.name)).toEqual(["Tool"])
+  })
+
   it("rejects a malformed Last Verified date", () => {
     const src = readme("- [Tool](https://t.example.org) - Fine.").replace("Q2 2026", "spring")
     expect(() => parseReadme(src)).toThrow(/Last Verified must read like/)
@@ -116,5 +131,21 @@ describe("parseReadme", () => {
     } catch (e) {
       expect((e as ReadmeError).problems.map((p) => p.line)).toEqual([9, 10])
     }
+  })
+
+  it("lets unmarked software match every platform filter", () => {
+    const list = parseReadme(
+      readme(
+        [
+          "- [Everywhere](https://e.example.org) - Runs anywhere. `[CLI]`",
+          "- [Windows Only](https://w.example.org) - Runs on Windows. `[GUI]` 🪟",
+          "- [A Database](https://d.example.org) - Not software.",
+        ].join("\n"),
+      ),
+    )
+    const [everywhere, windows, database] = list.entries.map(filterTags)
+    expect(everywhere).toEqual(["cli", "linux", "windows", "macos"])
+    expect(windows).toEqual(["gui", "windows"])
+    expect(database).toEqual([])
   })
 })

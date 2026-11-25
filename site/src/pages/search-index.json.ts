@@ -63,7 +63,7 @@ export function GET() {
       e.href,
       plain(e.descHtml),
       e.tags.join(" "),
-      e.url ?? "",
+      e.url,
     ])
   }
 

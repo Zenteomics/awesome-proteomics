@@ -23,6 +23,15 @@ export const FRESHNESS_LABEL: Record<Freshness, string> = {
   overdue: "Review overdue",
 }
 
+const GLYPH: Record<Freshness, string> = { current: "●", due: "▲", overdue: "■" }
+const FLAG: Record<Freshness, string> = { current: "ok", due: "warn", overdue: "fail" }
+
+/** Flag level and text of a section's review label on a given date. */
+export function freshnessFlag(verified: string, now: Date): { level: string; text: string } {
+  const f = reviewFreshness(verified, now)
+  return { level: FLAG[f], text: `${GLYPH[f]} ${FRESHNESS_LABEL[f]} · verified ${verified}` }
+}
+
 /** Years, to one decimal, from an ISO date to another. */
 export function yearsBetween(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / (365.25 * 24 * 3600 * 1000)

@@ -143,7 +143,7 @@ Tags stack: a single entry can read `[DIA]` `[CLI]` 🐧 🪟. No platform emoji
 
 _Last Verified: Q2 2026_
 
-> Start-here guides, courses, books, key reviews, milestone papers, and community media. Includes clinical and medical proteomics resources until that subfield warrants its own section.
+> Start-here guides, courses, books, key reviews, milestone papers, and community media. Includes clinical and medical proteomics resources.
 
 ### Start Here: Tutorials & Practical Guides
 
@@ -238,7 +238,6 @@ _Last Verified: Q2 2026_
 - [MeroX](https://www.stavrox.com/) - Software for identifying cross-linked peptides from MS-cleavable and non-cleavable cross-linkers. `[GUI]` 🪟
 - [MS Annika](https://github.com/hgb-bin-proteomics/MSAnnika) - Proteome Discoverer node for cleavable and non-cleavable XL-MS (MS2 and MS2–MS3); current v3.1.1 ([2.0 paper](https://doi.org/10.1021/acs.jproteome.3c00325), [3.0 paper](https://doi.org/10.1038/s42004-024-01386-x)). `[GUI]` 💰 🪟
 - [XlinkX](https://www.hecklab.com/software/xlinkx/) - Thermo Proteome Discoverer node for cleavable/non-cleavable XL-MS (MS2–MS3 workflows; current XlinkX 3.3 / PD 3.3 SP1) from the Heck lab ([paper](https://doi.org/10.1038/ncomms15473)). `[GUI]` 💰 🪟
-- Cross-ID (historical) - Windows visualization of XL-MS protein networks from XlinkX/.pdResult (or CSV); no current public product page was identified ([paper](https://doi.org/10.1021/acs.jproteome.8b00725)). `[GUI]` 🪟
 - [MaXLinker](https://www.yulab.org/resources/MaxLinker/) - MS3-centric search for cleavable cross-linkers (MS2–MS3 XL-MS) with proteome-wide FDR control ([paper](https://doi.org/10.1074/mcp.TIR119.001847)). `[CLI]`
 - [ECL2](https://github.com/fcyu/ECL2) - Exhaustive whole-database XL-MS search with linear-time scoring (successor to deprecated ECL; Java; [lab page](https://bioinformatics.hkust.edu.hk/ecl2.html)) ([ECL2](https://doi.org/10.1021/acs.jproteome.7b00338); [ECL](https://doi.org/10.1186/s12859-016-1073-y)). `[CLI]`
 - [Kojak](https://kojak-ms.systemsbiology.net/) - Open-source XL-MS search for cross-linked peptides (cleavable/non-cleavable; TPP PeptideProphet/iProphet); current **2.1.0** ([GitHub](https://github.com/mhoopmann/kojak)) ([paper](https://doi.org/10.1021/acs.jproteome.2c00670)). `[CLI]`
@@ -385,7 +384,7 @@ _Last Verified: Q2 2026_
 
 _Last Verified: Q2 2026_
 
-> DIA, targeted (SRM/PRM), and label-based quantification. Consolidates DIA and targeted approaches; will split via the [30/10 Rule](GOVERNANCE.md#the-3010-rule) when content density warrants it.
+> DIA, targeted (SRM/PRM), and label-based quantification.
 
 &#x1F4D6; _Workflow:_ [Label-Free DDA](workflows/label-free-dda.md) &middot; DIA Analysis _(planned)_
 
@@ -617,7 +616,7 @@ _Last Verified: Q2 2026_
 
 _Last Verified: Q2 2026_
 
-> **The backbone of this list.** Computational tools for proteomics data analysis, organized by function. Capability tags help you find what works with your data and platform.
+> Computational tools for proteomics data analysis, organized by function. Capability tags help you find what works with your data and platform.
 
 &#x1F4D6; _Workflow:_ [Label-Free DDA](workflows/label-free-dda.md)
 
@@ -1359,7 +1358,7 @@ _Last Verified: Q2 2026_
 
 ## Deprecated & Legacy
 
-> Tools and resources that have been superseded by newer versions, archived, or are no longer actively maintained. Kept as a stable home for migration notes and successor pointers; entries are added when the list goes public.
+> Tools and resources that have been superseded by newer versions, archived, or are no longer actively maintained. Entries name a successor where one exists.
 
 - [neXtProt peptide uniqueness checker](https://www.expasy.org/archives/nextprot) - Web tool for unique/SAAV-aware peptide mapping ended with neXtProt (2024); offline CLI successor [pepx](https://github.com/calipho-sib/pepx) (Schaeffer et al., 2017) remains available. `[CLI]`
 - [DeepMass:Prism](https://github.com/verilylifesciences/deepmass) - Archived Verily/MPIB MS/MS intensity predictor (Nat Methods 2019; GCP ML Engine service retired); prefer [MS2PIP](#ai--machine-learning-in-proteomics), [Prosit](#ai--machine-learning-in-proteomics), or [AlphaPeptDeep](#foundation-models--protein-language-models-plms) ([paper](https://doi.org/10.1038/s41592-019-0427-6)).
@@ -1414,7 +1413,7 @@ _Last Verified: Q2 2026_
 
 _Last Verified: Q2 2026_
 
-> Entry points to labs and organizations that maintain multiple MS-computational tools. Prefer a software portal or GitHub org over a general group homepage. Individual tools stay listed under their workflow sections; this section is for discovering ecosystems, not duplicating every package. Still skip generic service catalogs (e.g. EMBL-EBI site indexes).
+> Entry points to labs and organizations that maintain multiple MS-computational tools. Individual tools are listed under their workflow sections; this section is for discovering a lab's whole set of tools.
 
 - [bigbio](https://github.com/bigbio) - Open-source org for scalable proteomics workflows and standards (quantms / quantmsdiann, SDRF metadata, pmultiqc, quantms.io).
 - [CCMS (UCSD)](https://massive.ucsd.edu/) - Center for Computational Mass Spectrometry software ecosystem (MS-GF+, MSPLIT/MSPLIT-DIA, MixGF, and related tools; software hub page empty as of 2026-08) ([GitHub](https://github.com/CCMS-UCSD)).

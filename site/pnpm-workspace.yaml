@@ -10,4 +10,4 @@ minimumReleaseAge: 4320
 
 overrides:
   # satori pins an fflate with GHSA-px8p-9vwx-vf98; it only unpacks our own font files at build time.
-  fflate: ">=0.7.5"
+  fflate: "^0.8.3"

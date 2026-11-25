@@ -1,6 +1,6 @@
 import path from "node:path/posix"
 import GithubSlugger from "github-slugger"
-import { cachedOn, GITHUB_BLOB, GITHUB_REPO, readRepoFile } from "./repo"
+import { cachedOn, GITHUB_REPO, readRepoFile } from "./repo"
 
 /** Readable URL segment for a heading: "AI & Machine Learning" becomes "ai-machine-learning". */
 export function cleanSlug(text: string): string {
@@ -91,7 +91,6 @@ export function resolveHref(href: string, fromRepoPath: string): string {
     return fromRepoPath === "README.md" ? readmeRoute(hash, fromRepoPath) : `#${hash}`
 
   let repoPath = path.normalize(path.join(path.dirname(fromRepoPath), target))
-  if (repoPath.startsWith("./")) repoPath = repoPath.slice(2)
   const isDir = target.endsWith("/") || repoPath === "guides" || repoPath === "workflows"
   repoPath = repoPath.replace(/\/$/, "")
   if (isDir && (repoPath === "guides" || repoPath === "workflows")) repoPath += "/README.md"
@@ -102,9 +101,4 @@ export function resolveHref(href: string, fromRepoPath: string): string {
 
   const kind = isDir ? "tree" : "blob"
   return `${GITHUB_REPO}/${kind}/main/${repoPath}${hash ? `#${hash}` : ""}`
-}
-
-/** GitHub URL of a repository file, for "edit on GitHub" and "view source" links. */
-export function githubUrl(repoPath: string, anchor?: string): string {
-  return `${GITHUB_BLOB}/${repoPath}${anchor ? `#${anchor}` : ""}`
 }

@@ -121,7 +121,6 @@ export const TAGS: TagDef[] = [
 ]
 
 export const TAG_BY_SLUG = new Map(TAGS.map((t) => [t.slug, t]))
-export const TAG_BY_MARKER = new Map(TAGS.map((t) => [t.marker, t]))
 
 /** Orders tag slugs the way the legend lists them. */
 export function sortTags(slugs: Iterable<string>): string[] {

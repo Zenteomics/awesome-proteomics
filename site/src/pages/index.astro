@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import { getGuides, getWorkflows } from "../lib/docs"
 import { listHistory } from "../lib/history"
-import { getList, tagCounts } from "../lib/list"
+import { getList, REPO_FACTS_CHECKED, tagCounts } from "../lib/list"
 import { NEW_ENTRY_URL } from "../lib/repo"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
@@ -116,8 +116,12 @@ const startHere = [
           </dd>
         </div>
         <div>
-          <dt class="text-xs text-muted">Links checked</dt>
-          <dd class="mt-1 text-2xl text-ink">{meta.checkedOn ?? "n/a"}</dd>
+          <dt class="text-xs text-muted">Repos checked</dt>
+          <dd class="mt-1 text-2xl text-ink">
+            <a href="/about/#health" class="hover:text-accent">
+              {REPO_FACTS_CHECKED}
+            </a>
+          </dd>
         </div>
       </dl>
     </div>

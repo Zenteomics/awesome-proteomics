@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from "astro/config"
 import sitemap from "@astrojs/sitemap"
 import tailwindcss from "@tailwindcss/vite"
 import cspHeader from "./integrations/csp-header.mjs"
+import markdownReload from "./integrations/markdown-reload.mjs"
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +14,7 @@ export default defineConfig({
   markdown: { syntaxHighlight: "prism" },
   // Prefetch internal pages on hover so navigation feels instant; no client router.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  integrations: [sitemap(), cspHeader()],
+  integrations: [sitemap(), cspHeader(), markdownReload()],
   fonts: [
     {
       provider: fontProviders.google(),

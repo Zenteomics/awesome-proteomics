@@ -1,7 +1,7 @@
 ---
 import type { Entry } from "../lib/list"
 import { TAG_BY_SLUG } from "../lib/tags"
-import { REPO_FACTS_CHECKED } from "../lib/list"
+import { filterTags, REPO_FACTS_CHECKED } from "../lib/list"
 import { monthYear, yearsBetween } from "../lib/freshness"
 
 interface Props {
@@ -38,7 +38,7 @@ const chip = (t: (typeof tags)[number]) =>
   class="entry"
   id={anchored ? entry.id : undefined}
   data-entry
-  data-tags={entry.tags.join(" ")}
+  data-tags={filterTags(entry).join(" ")}
   data-section={showSection ? entry.sectionSlug : undefined}
   data-legacy={entry.legacy ? "" : undefined}
 >
@@ -48,13 +48,9 @@ const chip = (t: (typeof tags)[number]) =>
     </a>
   )}
   <div class="entry-head">
-    {entry.url ? (
-      <a href={entry.url} class="entry-name" rel="noopener">
-        {entry.name}
-      </a>
-    ) : (
-      <span class="entry-name">{entry.name}</span>
-    )}
+    <a href={entry.url} class="entry-name" rel="noopener">
+      {entry.name}
+    </a>
     {tags.length > 0 && (
       <span class="entry-tags">
         {tags.map((t) => (

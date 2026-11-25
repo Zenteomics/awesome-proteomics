@@ -55,7 +55,13 @@ async function query(repos) {
       body: JSON.stringify({ query: `query { ${parts.join("\n")} }` }),
       signal: AbortSignal.timeout(60_000),
     })
-    if (res.ok) return (await res.json()).data ?? {}
+    if (res.ok) {
+      // A repository that no longer exists comes back as null data plus an error for it;
+      // errors without any data mean the query itself failed.
+      const body = await res.json()
+      if (!body.data) throw new Error(`GitHub API: ${JSON.stringify(body.errors ?? body)}`)
+      return body.data
+    }
     if (attempt >= 3 || res.status < 500)
       throw new Error(`GitHub API ${res.status}: ${await res.text()}`)
     await new Promise((r) => setTimeout(r, 2000 * attempt))
@@ -83,6 +89,11 @@ for (let i = 0; i < repos.length; i += BATCH) {
       ...(r.nameWithOwner.toLowerCase() !== repo.toLowerCase() ? { movedTo: r.nameWithOwner } : {}),
     }
   })
+}
+
+// More missing than found means the API failed, not the repositories: keep the old facts.
+if (missing.length > repos.length / 2) {
+  throw new Error(`${missing.length} of ${repos.length} repositories missing; not writing ${OUT}`)
 }
 
 let previous = { repos: {} }

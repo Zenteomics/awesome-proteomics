@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro"
 import Blocks from "../../components/Blocks.astro"
 import EntryFilter from "../../components/EntryFilter.astro"
 import Freshness from "../../components/Freshness.astro"
-import { getList, type Section } from "../../lib/list"
+import { filterTagCounts, getList, type Section } from "../../lib/list"
 import { GITHUB_BLOB, NEW_ENTRY_URL } from "../../lib/repo"
 
 export function getStaticPaths() {
@@ -23,8 +23,7 @@ interface Props {
 
 const { section, prev, next, total } = Astro.props
 const entries = getList().entries.filter((e) => e.sectionSlug === section.slug)
-const tagCounts = new Map<string, number>()
-for (const e of entries) for (const t of e.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)
+const chipCounts = filterTagCounts(entries)
 const pad = (n: number) => String(n).padStart(2, "0")
 const sourceUrl = `${GITHUB_BLOB}/README.md?plain=1#L${section.line}`
 ---
@@ -98,7 +97,7 @@ const sourceUrl = `${GITHUB_BLOB}/README.md?plain=1#L${section.line}`
 
     <div class="min-w-0">
       <EntryFilter
-        tags={[...tagCounts]}
+        tags={[...chipCounts]}
         total={entries.length}
         placeholder={`Filter ${section.title}`}
       >

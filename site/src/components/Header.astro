@@ -130,12 +130,35 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
 </header>
 
 <script>
+  const root = document.documentElement
   const toggle = document.getElementById("theme-toggle")
+  // The label names the theme a click switches to.
+  const label = () =>
+    toggle?.setAttribute(
+      "aria-label",
+      root.getAttribute("data-theme") === "light"
+        ? "Switch to dark theme"
+        : "Switch to light theme",
+    )
+  label()
   toggle?.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"
-    document.documentElement.setAttribute("data-theme", next)
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light"
+    root.setAttribute("data-theme", next)
+    label()
     try {
       localStorage.setItem("theme", next)
     } catch {}
   })
+
+  // The mobile menu closes on Escape and once a link is chosen.
+  const menu = document.querySelector<HTMLDetailsElement>("header details")
+  menu?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false
+      menu.querySelector("summary")?.focus()
+    }
+  })
+  menu
+    ?.querySelectorAll("nav a")
+    .forEach((a) => a.addEventListener("click", () => (menu.open = false)))
 </script>

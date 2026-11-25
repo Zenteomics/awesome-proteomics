@@ -2,11 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro"
 import PageHeader from "../components/PageHeader.astro"
 import { COMMUNITY_DOCS } from "../lib/docs"
-import { getList } from "../lib/list"
+import { listHistory } from "../lib/history"
+import { getList, REPO_FACTS_CHECKED } from "../lib/list"
 import { GITHUB_BLOB, GITHUB_REPO } from "../lib/repo"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
 const { meta } = getList()
+const lastChange = listHistory()[0]?.date
+// The weekly link check keeps a single issue with this title.
+const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:issue in:title "Broken links in the list"')}`
 ---
 
 <BaseLayout
@@ -56,8 +60,14 @@ const { meta } = getList()
       ))}
 
       <h2 id="health">Project health</h2>
-      <p set:html={meta.healthHtml} />
-      <p>Each section shows the quarter it was last verified.</p>
+      <p>
+        The list last changed on <a href="/changes/">{lastChange ?? "n/a"}</a>. Every week a link
+        check runs over the list, the guides and the workflows, and keeps one{" "}
+        <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. The same week,
+        GitHub is asked whether each linked repository is archived, when it last saw a commit and
+        what its latest release is; those facts were last fetched on {REPO_FACTS_CHECKED}. Each
+        section shows the quarter it was last verified.
+      </p>
 
       <h2 id="how-this-site-works">How this site works</h2>
       <p>

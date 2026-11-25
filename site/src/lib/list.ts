@@ -9,10 +9,8 @@ export interface Entry {
   /** Anchor on the section page. */
   id: string
   name: string
-  url: string | null
+  url: string
   descHtml: string
-  /** Lowercase name and description, for search. */
-  text: string
   tags: string[]
   sectionSlug: string
   sectionTitle: string
@@ -41,8 +39,8 @@ const REPOS = repoMeta.repos as Record<string, RepoFacts>
 /** The date the repository facts were fetched; ages are measured from it. */
 export const REPO_FACTS_CHECKED = repoMeta.checked
 
-function repoFacts(url: string | null): RepoFacts | undefined {
-  const m = url ? /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url) : null
+function repoFacts(url: string): RepoFacts | undefined {
+  const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url)
   return m ? REPOS[`${m[1]}/${m[2]}`] : undefined
 }
 
@@ -83,8 +81,6 @@ export interface ListMeta {
   tagline: string
   scopeHtml: string
   inclusionHtml: string
-  healthHtml: string
-  checkedOn?: string
 }
 
 export interface List {
@@ -175,9 +171,9 @@ export function parseReadme(source: string): List {
     quote = undefined
   }
 
-  const addEntry = (name: string, url: string | null, rest: string, line: number) => {
+  const addEntry = (name: string, url: string, rest: string, line: number) => {
     if (!section) return
-    if (url !== null && !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(url)) {
+    if (!/^https?:\/\/[^\s/]+\.[^\s]+$/.test(url)) {
       problems.push({ line, message: `link must be an absolute http(s) URL, found "${url}"` })
     }
     const { desc, tags } = splitTags(rest)
@@ -199,7 +195,6 @@ export function parseReadme(source: string): List {
       name,
       url,
       descHtml,
-      text: `${name} ${htmlToText(descHtml)}`.toLowerCase().replace(/\s+/g, " "),
       tags,
       sectionSlug: section.slug,
       sectionTitle: section.title,
@@ -261,9 +256,8 @@ export function parseReadme(source: string): List {
     }
     if (!section) return
 
-    if (line.startsWith("<details")) inDetails = true
-    if (inDetails) {
-      if (line.startsWith("</details>")) inDetails = false
+    if (inDetails || line.startsWith("<details")) {
+      inDetails = !line.includes("</details>")
       return
     }
 
@@ -308,9 +302,11 @@ export function parseReadme(source: string): List {
       addEntry(linked[1].replace(/\\/g, ""), linked[2], rest[1], i + 1)
       return
     }
-    const unlinked = UNLINKED.exec(line)
-    if (unlinked) {
-      addEntry(unlinked[1], null, unlinked[2], i + 1)
+    if (UNLINKED.test(line)) {
+      problems.push({
+        line: i + 1,
+        message: "entry has no link; write `- [Name](https://link) - One-line description.`",
+      })
       return
     }
 
@@ -334,23 +330,37 @@ export function parseReadme(source: string): List {
 function readMeta(lines: string[]): ListMeta {
   const find = (re: RegExp) => lines.find((l) => re.test(l)) ?? ""
   const taglineAt = lines.findIndex((l) => /^\s+A curated list/.test(l))
-  const health = find(/^\*\*Project Health\*\*/)
   return {
     tagline: taglineAt === -1 ? "" : lines[taglineAt].trim(),
     scopeHtml: renderInline(find(/^\*\*Scope:\*\*/).replace(/^\*\*Scope:\*\*\s*/, "")),
     inclusionHtml: renderInline(find(/^_Inclusion/)),
-    healthHtml: renderInline(health.replace(/^\*\*Project Health\*\*\s*&middot;\s*/, "")),
-    checkedOn: /Links Checked: `([^`]+)`/.exec(health)?.[1],
   }
-}
-
-export function getSection(slug: string): Section | undefined {
-  return getList().sections.find((s) => s.slug === slug)
 }
 
 /** Number of entries carrying each tag. */
 export function tagCounts(): Map<string, number> {
   const counts = new Map<string, number>()
   for (const e of getList().entries) for (const t of e.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+  return counts
+}
+
+const PLATFORMS = ["linux", "windows", "macos"]
+const INTERFACES = ["cli", "gui", "api"]
+
+/**
+ * The tags an entry matches in the filters. The legend leaves cross-platform tools unmarked,
+ * so software (an entry with an interface tag) without a platform mark matches every platform,
+ * as it does in the finder.
+ */
+export function filterTags(e: Entry): string[] {
+  const software = e.tags.some((t) => INTERFACES.includes(t))
+  const marked = e.tags.some((t) => PLATFORMS.includes(t))
+  return software && !marked ? [...e.tags, ...PLATFORMS] : e.tags
+}
+
+/** Number of entries each filter chip matches. */
+export function filterTagCounts(entries: Entry[]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const e of entries) for (const t of filterTags(e)) counts.set(t, (counts.get(t) ?? 0) + 1)
   return counts
 }

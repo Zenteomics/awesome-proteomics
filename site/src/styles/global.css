@@ -651,8 +651,12 @@ a.entry-name[href^="http"]::after {
 .palette kbd {
   font-family: var(--font-mono);
 }
+/* The search field marks focus along its bottom edge instead of an outline round the input. */
 .palette input:focus-visible {
   outline: none;
+}
+.palette-field:focus-within {
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
 /* ── Segmented choices and task chips (finder) ──────────── */
@@ -753,7 +757,9 @@ a.entry-name[href^="http"]::after {
     overflow-x: auto;
     scrollbar-width: none;
     margin-right: -1rem;
-    padding-right: 1rem;
+    /* The fading right edge shows the row scrolls; the padding lets the last chip clear it. */
+    padding-right: 2.5rem;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   }
   .chip-row::-webkit-scrollbar {
     display: none;

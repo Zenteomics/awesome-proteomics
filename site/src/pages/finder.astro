@@ -28,6 +28,10 @@ for (const e of entries) {
 const tasks = [...groups]
   .filter(([, g]) => g.tools >= 3 && g.tools / g.total >= 1 / 3)
   .map(([key, g]) => ({ key, ...g }))
+const taskKeys = new Set(tasks.map((t) => t.key))
+const current = entries.filter((e) => !e.legacy)
+const covered = current.filter((e) => taskKeys.has(contextOf(e))).length
+const elsewhere = current.length - covered
 // Sections with sub-sections list them under the section name; sections that are a single
 // task are gathered under one heading instead of repeating their own name.
 const split = sections.map((s) => ({
@@ -162,7 +166,15 @@ const tagMeta = Object.fromEntries(
 
     <section aria-labelledby="finder-summary" class="min-w-0">
       <p id="finder-summary" class="font-mono text-sm text-muted" aria-live="polite">
-        Loading the list…
+        {covered} tools in {tasks.length} areas. Answer a question to narrow them.
+      </p>
+      <p class="mt-1 text-xs text-muted">
+        The finder covers the parts of the list that are mostly software. The other {elsewhere}
+        entries, such as databases, labs and learning resources, are on the{" "}
+        <a href="/browse/" class="text-accent underline">
+          browse page
+        </a>
+        .
       </p>
       <div id="finder-results" class="mt-4 space-y-6"></div>
       <noscript>
@@ -342,25 +354,36 @@ const tagMeta = Object.fromEntries(
     if (push) history.replaceState(null, "", url)
   }
 
-  writeForm(new URLSearchParams(location.search))
-  fetch("/search-index.json")
-    .then((r) => r.json() as Promise<Row[]>)
-    .then((rows) => {
-      tools = rows.filter((r) => r[0] === "e" && taskSet.has(r[2]))
-      update(false)
-    })
-    .catch(() => {
-      summary.textContent = "The finder could not load the list. The browse page has every entry."
-    })
+  // The search index is fetched on the first answer, not on every visit.
+  let loading: Promise<void> | undefined
+  function show(push: boolean) {
+    if (!loading) {
+      summary.textContent = "Loading the list…"
+      loading = fetch("/search-index.json")
+        .then((r) => r.json() as Promise<Row[]>)
+        .then((rows) => {
+          tools = rows.filter((r) => r[0] === "e" && taskSet.has(r[2]))
+        })
+    }
+    loading.then(
+      () => update(push),
+      () => {
+        summary.textContent = "The finder could not load the list. The browse page has every entry."
+      },
+    )
+  }
 
-  form.addEventListener("change", () => update(true))
-  form.addEventListener("reset", () => setTimeout(() => update(true)))
+  writeForm(new URLSearchParams(location.search))
+  if (location.search) show(false)
+
+  form.addEventListener("change", () => show(true))
+  form.addEventListener("reset", () => setTimeout(() => show(true)))
   // Presets fill the form in place instead of reloading the page.
   for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-preset]")) {
     a.addEventListener("click", (e) => {
       e.preventDefault()
       writeForm(new URL(a.href).searchParams)
-      update(true)
+      show(true)
       form.scrollIntoView({ behavior: "smooth", block: "start" })
     })
   }

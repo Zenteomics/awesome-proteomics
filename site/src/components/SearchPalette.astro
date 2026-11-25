@@ -7,7 +7,7 @@
 
 <dialog id="palette" class="palette" aria-label="Search Awesome Proteomics">
   <div class="palette-box">
-    <div class="flex items-center gap-3 border-b border-border px-4">
+    <div class="palette-field flex items-center gap-3 border-b border-border px-4">
       <svg
         class="h-5 w-5 shrink-0 text-muted"
         viewBox="0 0 24 24"
@@ -23,7 +23,7 @@
         id="palette-input"
         type="text"
         role="combobox"
-        aria-expanded="true"
+        aria-expanded="false"
         aria-controls="palette-list"
         aria-autocomplete="list"
         aria-label="Search entries, sections and guides"
@@ -143,8 +143,12 @@
 
   function search(q: string) {
     const phrase = fold(q.trim())
-    if (!phrase || !rows) {
+    if (!phrase) {
       results = QUICK
+    } else if (!rows) {
+      // Typed before the index arrived: say so, and search once it has loaded.
+      results = []
+      status.textContent = "Loading"
     } else {
       const words = phrase
         .split(/\s+/)
@@ -177,6 +181,7 @@
 
   function render(phrase: string) {
     list.replaceChildren()
+    input.setAttribute("aria-expanded", String(results.length > 0))
     if (phrase && results.length === 0) {
       const li = document.createElement("li")
       li.className = "palette-empty"

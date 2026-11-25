@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import EntryFilter from "../components/EntryFilter.astro"
 import EntryItem from "../components/EntryItem.astro"
 import PageHeader from "../components/PageHeader.astro"
-import { getList, tagCounts } from "../lib/list"
+import { filterTagCounts, getList } from "../lib/list"
 
 const { sections, entries } = getList()
 ---
@@ -19,7 +19,7 @@ const { sections, entries } = getList()
   />
   <div class="mx-auto max-w-6xl px-5 pt-8">
     <EntryFilter
-      tags={[...tagCounts()]}
+      tags={[...filterTagCounts(getList().entries)]}
       sections={sections.map((s) => ({ slug: s.slug, title: s.title, count: s.count }))}
       total={entries.length}
       placeholder="Search entries"
