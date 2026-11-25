@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import { listHistory } from "../lib/history"
+import { getList } from "../lib/list"
+import { GITHUB_REPO } from "../lib/repo"
+
+const changes = listHistory()
+const { entries } = getList()
+const hrefOf = new Map<string, string>()
+for (const e of entries) if (!hrefOf.has(e.name)) hrefOf.set(e.name, e.href)
+
+const months = new Map<string, typeof changes>()
+for (const c of changes) {
+  const key = c.date.slice(0, 7)
+  months.set(key, [...(months.get(key) ?? []), c])
+}
+const monthName = (key: string) =>
+  new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+const total = (k: "added" | "removed" | "updated", list = changes) =>
+  list.reduce((n, c) => n + c[k].length, 0)
+// A commit touching this many entries is an import or a restructure; its names fold away.
+const FOLD = 40
+---
+
+<BaseLayout
+  title="Recent changes"
+  description="Entries added to, removed from, and edited in Awesome Proteomics, from the repository history."
+>
+  <PageHeader
+    eyebrow="Changelog"
+    title="Recent changes"
+    lead="Every change to the list goes through a reviewed pull request. This page reads that history: what was added, removed, or edited, and when."
+  >
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
+      <span>
+        <span class="text-ink">{changes.length}</span> updates
+      </span>
+      <span>
+        <span class="text-ink">+{total("added")}</span> added
+      </span>
+      <span>
+        <span class="text-ink">−{total("removed")}</span> removed
+      </span>
+      <a href="/feed.xml" class="hover:text-accent">
+        RSS feed ↗
+      </a>
+    </div>
+  </PageHeader>
+
+  <div class="mx-auto max-w-4xl px-5 pt-10">
+    {changes.length === 0 && (
+      <p class="card p-6 text-muted">
+        The history could not be read in this build. See the{" "}
+        <a href={`${GITHUB_REPO}/commits/main/README.md`} class="text-accent underline">
+          commits on GitHub
+        </a>
+        .
+      </p>
+    )}
+    {[...months].map(([key, list]) => (
+      <section class="mb-12">
+        <h2 class="flex items-baseline justify-between border-b border-border pb-2">
+          <span class="text-xl font-semibold text-ink">{monthName(key)}</span>
+          <span class="font-mono text-xs text-muted">
+            +{total("added", list)} / −{total("removed", list)}
+          </span>
+        </h2>
+        <ol class="mt-4 space-y-4">
+          {list.map((c) => {
+            const size = c.added.length + c.removed.length + c.updated.length
+            const body = (
+              <div class="mt-3 space-y-2 text-sm">
+                {c.added.length > 0 && (
+                  <p class="leading-relaxed">
+                    <span class="flag mr-2" data-level="ok">
+                      + Added
+                    </span>
+                    {c.added.map((n, i) => (
+                      <>
+                        {i > 0 && ", "}
+                        {hrefOf.has(n) ? (
+                          <a href={hrefOf.get(n)} class="text-ink hover:text-accent">
+                            {n}
+                          </a>
+                        ) : (
+                          <span class="text-subtle">{n}</span>
+                        )}
+                      </>
+                    ))}
+                  </p>
+                )}
+                {c.updated.length > 0 && (
+                  <p class="leading-relaxed text-subtle">
+                    <span class="flag mr-2">~ Edited</span>
+                    {c.updated.join(", ")}
+                  </p>
+                )}
+                {c.removed.length > 0 && (
+                  <p class="leading-relaxed text-muted">
+                    <span class="flag mr-2" data-level="fail">
+                      − Removed
+                    </span>
+                    <span class="line-through decoration-border-strong">
+                      {c.removed.join(", ")}
+                    </span>
+                  </p>
+                )}
+              </div>
+            )
+            return (
+              <li class="card p-5" id={c.sha.slice(0, 7)}>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs text-muted">
+                  <span>
+                    <span class="text-ink">{c.date}</span> ·{" "}
+                    {[
+                      c.added.length && `+${c.added.length} added`,
+                      c.updated.length && `${c.updated.length} edited`,
+                      c.removed.length && `−${c.removed.length} removed`,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                  <a href={`${GITHUB_REPO}/commit/${c.sha}`} class="hover:text-accent">
+                    {c.sha.slice(0, 7)} ↗
+                  </a>
+                </div>
+                {size > FOLD ? (
+                  <details class="mt-2">
+                    <summary class="cursor-pointer text-sm text-subtle hover:text-accent">
+                      Show all {size} entries
+                    </summary>
+                    {body}
+                  </details>
+                ) : (
+                  body
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

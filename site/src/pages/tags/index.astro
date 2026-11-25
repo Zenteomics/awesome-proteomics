@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import PageHeader from "../../components/PageHeader.astro"
+import { tagCounts } from "../../lib/list"
+import { TAG_GROUPS, TAGS } from "../../lib/tags"
+
+const counts = tagCounts()
+---
+
+<BaseLayout
+  title="Tags"
+  description="Find proteomics tools by interface, data type, status, and platform."
+>
+  <PageHeader
+    eyebrow="Legend"
+    title="Tags"
+    lead="Entries carry optional tags so you can tell at a glance how to run a tool and what it does. Tags stack: one entry can be [DIA] [CLI] 🐧 🪟."
+  />
+  <div class="mx-auto grid max-w-6xl gap-6 px-5 pt-10 md:grid-cols-2">
+    {TAG_GROUPS.map((g) => (
+      <section class="card p-6">
+        <h2 class="text-lg font-semibold text-ink">{g.title}</h2>
+        <p class="text-sm text-muted">{g.blurb}</p>
+        <ul class="mt-4 divide-y divide-border">
+          {TAGS.filter((t) => t.group === g.key).map((t) => (
+            <li>
+              <a href={`/tags/${t.slug}/`} class="group flex items-center gap-4 py-3">
+                <span class="tag w-32 justify-center" data-group={t.group}>
+                  {t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label}
+                </span>
+                <span class="flex-1 text-sm text-subtle group-hover:text-accent">{t.meaning}</span>
+                <span class="font-mono text-xs text-muted">{counts.get(t.slug) ?? 0}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p class="mx-auto max-w-6xl px-5 pt-6 text-sm text-muted">
+    No platform emoji means the tool is broadly cross-platform or runs in the browser.
+  </p>
+</BaseLayout>

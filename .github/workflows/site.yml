@@ -1,0 +1,76 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "*.md"
+      - "guides/**"
+      - "workflows/**"
+      - "site/**"
+      - ".github/workflows/site.yml"
+  pull_request:
+    paths:
+      - "README.md"
+      - "*.md"
+      - "guides/**"
+      - "workflows/**"
+      - "site/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  build:
+    name: Format, type-check, build, audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Versions come from site/mise.toml (Node) and site/package.json packageManager (pnpm).
+      - name: Read toolchain versions
+        id: toolchain
+        run: |
+          node=$(sed -nE 's/^node = \{ version = "([0-9.]+)".*/\1/p' mise.toml)
+          pnpm=$(sed -nE 's/.*"packageManager": "pnpm@([0-9.]+)".*/\1/p' package.json)
+          test -n "$node" && test -n "$pnpm"
+          echo "node=$node" >> "$GITHUB_OUTPUT"
+          echo "pnpm=$pnpm" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: site/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.toolchain.outputs.node }}
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prettier + astro check
+        run: pnpm check
+
+      # The build parses README.md, guides/ and workflows/; a link to a README heading that
+      # does not exist fails here.
+      - name: Build
+        run: pnpm build
+
+      - name: Dependency audit (high and critical)
+        run: pnpm audit --audit-level=high

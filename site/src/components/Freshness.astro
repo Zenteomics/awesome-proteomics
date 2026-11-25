@@ -1,0 +1,20 @@
+---
+import { FRESHNESS_LABEL, reviewFreshness } from "../lib/freshness"
+
+interface Props {
+  /** "Q2 2026" as written in the README. */
+  verified: string
+}
+
+const { verified } = Astro.props
+const level = reviewFreshness(verified, new Date())
+const glyph = { current: "●", due: "▲", overdue: "■" }[level]
+---
+
+<span
+  class="flag"
+  data-level={level === "current" ? "ok" : level === "due" ? "warn" : "fail"}
+  title={`Last verified ${verified}`}
+>
+  {glyph} {FRESHNESS_LABEL[level]} · verified {verified}
+</span>

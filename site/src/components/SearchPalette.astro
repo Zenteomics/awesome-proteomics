@@ -1,0 +1,283 @@
+---
+/**
+ * Site-wide search: Ctrl+K (or Cmd+K) or the header search button opens a dialog that searches
+ * entries, sections, guides and pages. The index loads on first use.
+ */
+---
+
+<dialog id="palette" class="palette" aria-label="Search Awesome Proteomics">
+  <div class="palette-box">
+    <div class="flex items-center gap-3 border-b border-border px-4">
+      <svg
+        class="h-5 w-5 shrink-0 text-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="palette-input"
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="palette-list"
+        aria-autocomplete="list"
+        aria-label="Search entries, sections and guides"
+        placeholder="Search tools, sections, guides…"
+        autocomplete="off"
+        spellcheck="false"
+        class="h-14 flex-1 bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
+      />
+      <kbd class="rounded border border-border-strong px-1.5 font-mono text-[0.7rem] text-muted">
+        esc
+      </kbd>
+    </div>
+    <ul id="palette-list" role="listbox" aria-label="Results" class="palette-list"></ul>
+    <p id="palette-status" class="sr-only" aria-live="polite"></p>
+    <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 font-mono text-[0.7rem] text-muted">
+      <span>
+        <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>↵</kbd> open
+      </span>
+      <a id="palette-all" href="/browse/" class="hover:text-accent">
+        All results on the browse page →
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type Row = [
+    kind: string,
+    title: string,
+    context: string,
+    href: string,
+    text: string,
+    tags: string,
+  ]
+
+  const KIND_LABEL: Record<string, string> = {
+    e: "Entry",
+    s: "Section",
+    u: "Sub-section",
+    g: "Guide",
+    w: "Workflow",
+    d: "Page",
+    h: "Heading",
+  }
+  // Places to start when the box is empty.
+  const QUICK: Row[] = [
+    ["g", "Beginner's guide", "New to proteomics data", "/guides/beginners-guide/", "", ""],
+    ["d", "Tool finder", "Narrow down by data type, platform and task", "/finder/", "", ""],
+    ["d", "Browse every entry", "Search and filter the whole list", "/browse/", "", ""],
+    ["d", "All sections", "The list's table of contents", "/list/", "", ""],
+    ["d", "Recent changes", "What was added and removed", "/changes/", "", ""],
+    ["d", "Suggest an entry", "How to contribute", "/contributing/", "", ""],
+  ]
+  const MAX = 40
+
+  const dialog = document.getElementById("palette") as HTMLDialogElement
+  const input = document.getElementById("palette-input") as HTMLInputElement
+  const list = document.getElementById("palette-list") as HTMLUListElement
+  const status = document.getElementById("palette-status") as HTMLParagraphElement
+  const all = document.getElementById("palette-all") as HTMLAnchorElement
+
+  let rows: Row[] | null = null
+  let keys: { title: string; body: string }[] = []
+  let loading: Promise<void> | null = null
+  let results: Row[] = []
+  let active = 0
+
+  /** Lowercase without diacritics, so "lehtio" finds "Lehtiö". */
+  const fold = (s: string) =>
+    s
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+
+  function load(): Promise<void> {
+    loading ??= fetch("/search-index.json")
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status))
+        return r.json() as Promise<Row[]>
+      })
+      .then((data) => {
+        rows = data
+        keys = data.map((r) => ({ title: fold(r[1]), body: fold(`${r[2]} ${r[4]} ${r[5]}`) }))
+      })
+      .catch(() => {
+        loading = null
+        status.textContent = "Search is unavailable. Try the browse page."
+      })
+    return loading
+  }
+
+  interface Word {
+    text: string
+    /** Matches the word at the start of a word in the title. */
+    start: RegExp
+  }
+
+  const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+
+  /** Higher is better; -1 when a word is missing. Title matches outrank description matches. */
+  function score(i: number, words: Word[], phrase: string): number {
+    const { title, body } = keys[i]
+    let total = 0
+    for (const w of words) {
+      if (title.includes(w.text))
+        total += title.startsWith(w.text) ? 30 : w.start.test(title) ? 20 : 10
+      else if (body.includes(w.text)) total += 2
+      else return -1
+    }
+    if (title === phrase) total += 100
+    else if (title.startsWith(phrase)) total += 40
+    const kind = rows![i][0]
+    if (kind === "s" || kind === "g" || kind === "w") total += 8
+    if (kind === "h") total -= 4
+    return total
+  }
+
+  function search(q: string) {
+    const phrase = fold(q.trim())
+    if (!phrase || !rows) {
+      results = QUICK
+    } else {
+      const words = phrase
+        .split(/\s+/)
+        .map((text) => ({ text, start: new RegExp(`(^|[^a-z0-9])${escapeRe(text)}`) }))
+      const scored: [number, number][] = []
+      for (let i = 0; i < rows.length; i++) {
+        const s = score(i, words, phrase)
+        if (s >= 0) scored.push([s, i])
+      }
+      scored.sort((a, b) => b[0] - a[0] || a[1] - b[1])
+      results = scored.slice(0, MAX).map(([, i]) => rows![i])
+      status.textContent = scored.length ? `${scored.length} results` : "No results"
+    }
+    all.href = phrase ? `/browse/?q=${encodeURIComponent(q.trim())}` : "/browse/"
+    active = 0
+    render(phrase)
+  }
+
+  /** Appends text to a node, wrapping the first match of `phrase` in <mark>. */
+  function highlight(node: HTMLElement, text: string, phrase: string) {
+    const at = phrase ? fold(text).indexOf(phrase) : -1
+    if (at < 0) {
+      node.textContent = text
+      return
+    }
+    const mark = document.createElement("mark")
+    mark.textContent = text.slice(at, at + phrase.length)
+    node.append(text.slice(0, at), mark, text.slice(at + phrase.length))
+  }
+
+  function render(phrase: string) {
+    list.replaceChildren()
+    if (phrase && results.length === 0) {
+      const li = document.createElement("li")
+      li.className = "palette-empty"
+      li.textContent = rows ? "Nothing found. Try another word, or the tool finder." : "Loading…"
+      list.append(li)
+      input.removeAttribute("aria-activedescendant")
+      return
+    }
+    results.forEach((r, i) => {
+      const li = document.createElement("li")
+      li.id = `palette-opt-${i}`
+      li.setAttribute("role", "option")
+      li.setAttribute("aria-selected", String(i === active))
+      const a = document.createElement("a")
+      a.href = r[3]
+      a.tabIndex = -1
+      const main = document.createElement("span")
+      main.className = "palette-main"
+      const title = document.createElement("span")
+      title.className = "palette-title"
+      highlight(title, r[1], phrase)
+      const ctx = document.createElement("span")
+      ctx.className = "palette-ctx"
+      ctx.textContent = r[2]
+      main.append(title, ctx)
+      if (r[0] === "e" && r[4]) {
+        const desc = document.createElement("span")
+        desc.className = "palette-desc"
+        desc.textContent = r[4]
+        main.append(desc)
+      }
+      const kind = document.createElement("span")
+      kind.className = "palette-kind"
+      kind.textContent = KIND_LABEL[r[0]] ?? ""
+      a.append(main, kind)
+      li.append(a)
+      li.addEventListener("mousemove", () => select(i, false))
+      list.append(li)
+    })
+    select(active, true)
+  }
+
+  function select(i: number, scroll: boolean) {
+    if (!results.length) return
+    active = (i + results.length) % results.length
+    for (const li of list.children)
+      li.setAttribute("aria-selected", String(li.id === `palette-opt-${active}`))
+    input.setAttribute("aria-activedescendant", `palette-opt-${active}`)
+    if (scroll)
+      document.getElementById(`palette-opt-${active}`)?.scrollIntoView({ block: "nearest" })
+  }
+
+  function open() {
+    if (dialog.open) return
+    dialog.showModal()
+    input.select()
+    search(input.value)
+    load().then(() => search(input.value))
+  }
+
+  input.addEventListener("input", () => search(input.value))
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      select(active + 1, true)
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      select(active - 1, true)
+    } else if (e.key === "Enter") {
+      e.preventDefault()
+      const r = results[active]
+      if (r) {
+        dialog.close()
+        location.href = r[3]
+      } else if (input.value.trim()) location.href = all.href
+    }
+  })
+  // A click on the backdrop (outside the box) closes the dialog.
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close()
+  })
+  list.addEventListener("click", () => dialog.close())
+
+  for (const trigger of document.querySelectorAll<HTMLElement>("[data-palette-open]")) {
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault()
+      open()
+    })
+    // Warm the index while the pointer is on its way.
+    trigger.addEventListener("pointerenter", () => void load(), { once: true })
+  }
+  document.addEventListener("keydown", (e) => {
+    const t = e.target as HTMLElement
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault()
+      if (dialog.open) dialog.close()
+      else open()
+    } else if (e.key === "/" && !typing && !document.querySelector("[data-filter-q]")) {
+      e.preventDefault()
+      open()
+    }
+  })
+</script>

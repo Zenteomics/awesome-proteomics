@@ -1,0 +1,15 @@
+---
+import { TAG_BY_SLUG } from "../lib/tags"
+
+interface Props {
+  slug: string
+}
+
+const tag = TAG_BY_SLUG.get(Astro.props.slug)
+---
+
+{tag && (
+  <a href={`/tags/${tag.slug}/`} class="tag" data-group={tag.group} title={tag.meaning}>
+    {tag.group === "interface" || tag.group === "data" ? `[${tag.label}]` : tag.label}
+  </a>
+)}

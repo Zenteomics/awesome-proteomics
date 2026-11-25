@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import { COMMUNITY_DOCS } from "../lib/docs"
+import { getList } from "../lib/list"
+import { GITHUB_BLOB, GITHUB_REPO } from "../lib/repo"
+import { TAG_GROUPS, TAGS } from "../lib/tags"
+
+const { meta } = getList()
+---
+
+<BaseLayout
+  title="About"
+  description="What Awesome Proteomics covers, how entries are written, and how the site is built."
+>
+  <PageHeader eyebrow="About" title="About the list" lead={meta.tagline} />
+  <div class="mx-auto max-w-3xl px-5 pt-6">
+    <div class="prose">
+      <h2 id="scope">Scope</h2>
+      <p set:html={meta.scopeHtml} />
+      <p set:html={meta.inclusionHtml} />
+
+      <h2 id="legend">Legend</h2>
+      <p>
+        Each entry follows the format <code>[Name](link) - One-line description.</code> with
+        optional tags, so you can tell at a glance how to run a tool and what it does.
+      </p>
+      {TAG_GROUPS.map((g) => (
+        <>
+          <h3 id={`legend-${g.key}`}>
+            {g.title}: {g.blurb.toLowerCase()}
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TAGS.filter((t) => t.group === g.key).map((t) => (
+                  <tr>
+                    <td>
+                      <a href={`/tags/${t.slug}/`} class="tag" data-group={t.group}>
+                        {t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label}
+                      </a>
+                    </td>
+                    <td>{t.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))}
+
+      <h2 id="health">Project health</h2>
+      <p set:html={meta.healthHtml} />
+      <p>Each section shows the quarter it was last verified.</p>
+
+      <h2 id="how-this-site-works">How this site works</h2>
+      <p>
+        The list lives in one file, <a href={`${GITHUB_BLOB}/README.md`}>README.md</a>, together
+        with the Markdown guides and workflows in the <a href={GITHUB_REPO}>repository</a>. This
+        site is built from those files: the README's sections become pages, its entries become
+        searchable records, and its tags become filters. To change what you see here, change the
+        Markdown through a pull request.
+      </p>
+
+      <h2 id="community">Community</h2>
+      <ul>
+        {COMMUNITY_DOCS.map((d) => (
+          <li>
+            <a href={`/${d.slug}/`}>{d.label}</a>: {d.blurb}
+          </li>
+        ))}
+      </ul>
+
+      <h2 id="license">License</h2>
+      <p>
+        The list is dedicated to the public domain under{" "}
+        <a href={`${GITHUB_BLOB}/LICENSE`}>CC0 1.0</a>. Linked tools and resources keep their own
+        licenses.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

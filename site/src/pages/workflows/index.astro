@@ -1,0 +1,6 @@
+---
+import ArticleIndex from "../../components/ArticleIndex.astro"
+import { getWorkflows } from "../../lib/docs"
+---
+
+<ArticleIndex kind="workflows" articles={getWorkflows()} />

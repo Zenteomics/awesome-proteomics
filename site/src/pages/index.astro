@@ -1,0 +1,232 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { getGuides, getWorkflows } from "../lib/docs"
+import { listHistory } from "../lib/history"
+import { getList, tagCounts } from "../lib/list"
+import { NEW_ENTRY_URL } from "../lib/repo"
+import { TAG_GROUPS, TAGS } from "../lib/tags"
+
+const { meta, sections, entries } = getList()
+const guides = getGuides()
+const workflows = getWorkflows()
+const counts = tagCounts()
+const lastChange = listHistory()[0]?.date
+const pad = (n: number) => String(n).padStart(2, "0")
+
+const beginner = guides.find((g) => g.slug === "beginners-guide")
+// The beginner's guide, the first workflow, then other guides to fill three cards.
+const startHere = [
+  ...(beginner ? [beginner] : []),
+  ...workflows.slice(0, 1),
+  ...guides.filter((g) => g !== beginner),
+].slice(0, 3)
+---
+
+<BaseLayout title="Awesome Proteomics" description={meta.tagline}>
+  <section class="relative overflow-hidden border-b border-border">
+    <div
+      class="cell-field absolute inset-y-0 right-0 hidden w-1/2 md:block"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute top-1/2 right-[6%] hidden w-[30%] max-w-md -translate-y-1/2 lg:block"
+      aria-hidden="true"
+    >
+      <img
+        src="/brand/zenteomics-mark-motion-on-dark.svg"
+        alt=""
+        width="196"
+        height="96"
+        class="theme-dark-only h-auto w-full"
+        fetchpriority="low"
+      />
+      <img
+        src="/brand/zenteomics-mark-motion-on-light.svg"
+        alt=""
+        width="196"
+        height="96"
+        class="theme-light-only h-auto w-full"
+        fetchpriority="low"
+      />
+    </div>
+    <div class="relative mx-auto max-w-6xl px-5 pt-20 pb-16 sm:pt-28 sm:pb-20">
+      <p class="eyebrow">Mass spectrometry proteomics · curated</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+        Awesome Proteomics<span class="cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{meta.tagline}</p>
+
+      <form
+        action="/browse/"
+        method="get"
+        class="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row"
+        role="search"
+      >
+        <label class="relative flex-1">
+          <span class="sr-only">Search the list</span>
+          <svg
+            class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            type="search"
+            name="q"
+            placeholder="Search tools: DIA, phospho, Skyline, mzML…"
+            class="w-full rounded-lg border border-border-strong bg-surface-card py-3.5 pr-4 pl-12 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+          />
+        </label>
+        <button type="submit" class="btn btn-primary">
+          Search
+        </button>
+      </form>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        {beginner && (
+          <a href={beginner.route} class="btn btn-ghost">
+            New to proteomics? Start here →
+          </a>
+        )}
+        <a href="/list/" class="btn btn-ghost">
+          Browse {sections.length} sections
+        </a>
+      </div>
+
+      <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 font-mono sm:grid-cols-4">
+        <div>
+          <dt class="text-xs text-muted">Entries</dt>
+          <dd class="mt-1 text-2xl text-ink">{entries.length}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">Sections</dt>
+          <dd class="mt-1 text-2xl text-ink">{sections.length}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">Last update</dt>
+          <dd class="mt-1 text-2xl text-ink">
+            <a href="/changes/" class="hover:text-accent">
+              {lastChange ?? "n/a"}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs text-muted">Links checked</dt>
+          <dd class="mt-1 text-2xl text-ink">{meta.checkedOn ?? "n/a"}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Start here</p>
+        <h2 class="mt-2 text-2xl font-semibold text-ink">Guides and workflows</h2>
+      </div>
+      <a href="/guides/" class="nav-link hidden sm:block">
+        All guides →
+      </a>
+    </div>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {startHere.map((a) => (
+        <a href={a.route} class="card flex flex-col p-5">
+          <span class="font-mono text-[0.7rem] text-accent uppercase">
+            {a.kind === "guides" ? "Guide" : "Workflow"}
+          </span>
+          <span class="mt-2 text-lg font-semibold text-ink">{a.title}</span>
+          <span class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{a.summary}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-20">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">The list</p>
+        <h2 class="mt-2 text-2xl font-semibold text-ink">Sections</h2>
+      </div>
+      <a href="/browse/" class="nav-link hidden sm:block">
+        Browse every entry →
+      </a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sections.map((s) => (
+        <a href={s.route} class="card flex flex-col p-5">
+          <span class="flex items-baseline justify-between font-mono text-xs text-muted">
+            <span class="text-accent">{pad(s.index)}</span>
+            <span>{s.count} entries</span>
+          </span>
+          <span class="mt-2 text-lg font-semibold text-ink">{s.title}</span>
+          {s.introText && (
+            <span class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{s.introText}</span>
+          )}
+          {s.subsections.length > 0 && (
+            <span class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              {s.subsections.slice(0, 5).map((sub) => (
+                <span class="tag">{sub.title.replace(/\s*\(.*\)$/, "")}</span>
+              ))}
+              {s.subsections.length > 5 && <span class="tag">+{s.subsections.length - 5}</span>}
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-20">
+    <p class="eyebrow">Find by capability</p>
+    <h2 class="mt-2 text-2xl font-semibold text-ink">Tags</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {TAG_GROUPS.map((g) => (
+        <div class="card p-5">
+          <p class="font-medium text-ink">{g.title}</p>
+          <p class="text-sm text-muted">{g.blurb}</p>
+          <ul class="mt-4 space-y-2">
+            {TAGS.filter((t) => t.group === g.key).map((t) => (
+              <li>
+                <a
+                  href={`/tags/${t.slug}/`}
+                  class="flex items-center justify-between gap-3 text-sm text-subtle hover:text-accent"
+                >
+                  <span>
+                    {t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label}
+                  </span>
+                  <span class="font-mono text-xs text-muted">{counts.get(t.slug) ?? 0}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pt-20">
+    <div class="card relative overflow-hidden p-8 sm:p-10">
+      <div class="cell-field absolute inset-y-0 right-0 w-2/3" aria-hidden="true"></div>
+      <div class="relative max-w-2xl">
+        <p class="eyebrow">Community-maintained</p>
+        <h2 class="mt-2 text-2xl font-semibold text-ink">Know a tool that belongs here?</h2>
+        <p class="mt-3 leading-relaxed text-muted">
+          Every entry is one sentence a practitioner can trust. Suggest a tool through an issue, or
+          open a pull request against the README. Section champions keep each corner current.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={NEW_ENTRY_URL} class="btn btn-primary">
+            Suggest an entry
+          </a>
+          <a href="/contributing/" class="btn btn-ghost">
+            Read the guidelines
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
