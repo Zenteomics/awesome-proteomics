@@ -14,6 +14,7 @@ The website for Awesome Proteomics. It is a static Astro site built from the Mar
 | `workflows/*.md`                        | `/workflows/<name>/`                  |
 | `CONTRIBUTING.md`, `GOVERNANCE.md`, ... | `/contributing/`, `/governance/`, ... |
 
+- `/list.json` exports every entry (name, link, description, section, tags) under the list's CC0 licence. Fields are only ever added, so scripts that read it keep working.
 - `/browse/` lists every entry with search, tag filters, a compact view and A-Z sorting. Filtered views keep their state in the URL (`/browse/?q=sage&tag=dda`).
 - `/finder/` narrows the list by data type, operating system, interface, licence and task. Tools without a platform mark count as cross-platform.
 - Ctrl+K (Cmd+K) opens search on every page. Its index, `/search-index.json`, loads on first use.
