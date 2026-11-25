@@ -67,6 +67,9 @@ jobs:
       - name: Prettier + astro check
         run: pnpm check
 
+      - name: Unit tests
+        run: pnpm test
+
       # The build parses README.md, guides/ and workflows/; a link to a README heading that
       # does not exist fails here.
       - name: Build

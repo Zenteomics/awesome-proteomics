@@ -1,0 +1,16 @@
+# Link check settings for the weekly Maintenance workflow and local runs:
+#   lychee --config site/lychee.toml README.md 'guides/*.md' 'workflows/*.md'
+
+# Publishers and some lab sites refuse automated requests; a 403 or 429 is not a dead link.
+accept = ["200..=299", "403", "429"]
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+exclude = [
+  # Templates and examples use placeholder URLs.
+  '^https?://(www\.)?example\.(org|com)',
+  '^url$',
+  '^link$',
+]
+exclude_path = ["site", "plan"]
