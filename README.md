@@ -1,7 +1,10 @@
 <!-- markdownlint-disable MD007 MD010 MD033 MD036 MD041 -->
 
 <p align="center">
-  <img src="media/awesome_proteomics-icon.png" alt="Awesome Proteomics" width="240">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/awesome-proteomics-lockup-on-dark.png">
+    <img src="media/awesome-proteomics-lockup-on-light.png" alt="Awesome Proteomics" width="480">
+  </picture>
 </p>
 
 <h1 align="center">Awesome Proteomics</h1>
