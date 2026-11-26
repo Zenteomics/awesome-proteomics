@@ -1,0 +1,85 @@
+---
+import type { Entry } from "../lib/list"
+import { TAG_BY_SLUG } from "../lib/tags"
+import { filterTags, REPO_FACTS_CHECKED } from "../lib/list"
+import { monthYear, yearsBetween } from "../lib/freshness"
+
+interface Props {
+  entry: Entry
+  /** Show where the entry lives (browse and tag pages). */
+  showSection?: boolean
+  /** Anchor the item so section-page links can jump to it. */
+  anchored?: boolean
+}
+
+const { entry, showSection = false, anchored = true } = Astro.props
+// Kept lean: the browse page renders every entry, so each byte here is paid about a thousand times.
+const tags = entry.tags.map((slug) => TAG_BY_SLUG.get(slug)!)
+// Repository status: archived repositories are flagged and long-quiet ones show their last
+// commit, everywhere; the
+// latest release shows on section pages only, to keep the browse page light. Quiet is not a
+// verdict: mature tools often need no commits.
+const repo = entry.repo
+const archived = !!repo?.archived && !entry.legacy
+const inactive =
+  !archived &&
+  !entry.legacy &&
+  !!repo?.lastCommit &&
+  yearsBetween(repo.lastCommit, REPO_FACTS_CHECKED) >= 2
+const release =
+  anchored && repo?.release && repo.releasedAt
+    ? `${repo.release} · ${monthYear(repo.releasedAt)}`
+    : undefined
+const chip = (t: (typeof tags)[number]) =>
+  t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label
+---
+
+<li
+  class="entry"
+  id={anchored ? entry.id : undefined}
+  data-entry
+  data-tags={filterTags(entry).join(" ")}
+  data-section={showSection ? entry.sectionSlug : undefined}
+  data-legacy={entry.legacy ? "" : undefined}
+>
+  {anchored && (
+    <a href={`#${entry.id}`} class="entry-anchor" aria-label={`Link to ${entry.name}`}>
+      #
+    </a>
+  )}
+  <div class="entry-head">
+    <a href={entry.url} class="entry-name" rel="noopener">
+      {entry.name}
+    </a>
+    {tags.length > 0 && (
+      <span class="entry-tags">
+        {tags.map((t) => (
+          <a href={`/tags/${t.slug}/`} class="tag" data-group={t.group}>
+            {chip(t)}
+          </a>
+        ))}
+      </span>
+    )}
+  </div>
+  <p class="entry-desc" set:html={entry.descHtml} />
+  {(archived || inactive || release) && (
+    <p class="entry-meta">
+      {archived && (
+        <span class="flag" data-level="fail">
+          ■ Archived on GitHub
+        </span>
+      )}
+      {inactive && (
+        <span title="No commits on the default branch for two years or more">
+          Last commit {monthYear(repo!.lastCommit!)}
+        </span>
+      )}
+      {release && <span title="Latest GitHub release">Release {release}</span>}
+    </p>
+  )}
+  {showSection && (
+    <a href={entry.href} class="entry-where">
+      {entry.subTitle ?? entry.sectionTitle}
+    </a>
+  )}
+</li>

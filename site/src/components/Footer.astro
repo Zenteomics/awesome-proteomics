@@ -1,0 +1,112 @@
+---
+import { COMMUNITY_DOCS } from "../lib/docs"
+import { BROKEN_LINK_URL, GITHUB_REPO, NEW_ENTRY_URL } from "../lib/repo"
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mt-24 border-t border-border">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-2">
+      <a href="https://zenteomics.com" class="inline-block" aria-label="Zenteomics">
+        <img
+          src="/brand/zenteomics-lockup-horizontal-on-dark.svg"
+          alt="Zenteomics"
+          width="160"
+          height="40"
+          class="theme-dark-only h-8 w-auto"
+        />
+        <img
+          src="/brand/zenteomics-lockup-horizontal-on-light.svg"
+          alt="Zenteomics"
+          width="160"
+          height="40"
+          class="theme-light-only h-8 w-auto"
+        />
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+        Awesome Proteomics is a community list maintained by Zenteomics. Every page here is built
+        from the Markdown in the{" "}
+        <a
+          href={GITHUB_REPO}
+          class="text-subtle underline decoration-border-strong underline-offset-2 hover:text-accent"
+        >
+          GitHub repository
+        </a>
+        , so a merged pull request updates the site.
+      </p>
+    </div>
+    <div>
+      <p class="eyebrow">Explore</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li>
+          <a class="nav-link" href="/browse/">
+            Browse and search
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/list/">
+            All sections
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/tags/">
+            Tags
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/guides/">
+            Guides
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/workflows/">
+            Workflows
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/about/">
+            About and legend
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/changes/">
+            Recent changes
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="/feed.xml">
+            RSS feed
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Take part</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li>
+          <a class="nav-link" href={NEW_ENTRY_URL}>
+            Suggest an entry
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={BROKEN_LINK_URL}>
+            Report a broken link
+          </a>
+        </li>
+        {COMMUNITY_DOCS.map((d) => (
+          <li>
+            <a class="nav-link" href={`/${d.slug}/`}>
+              {d.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-border">
+    <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-muted">
+      List content CC0 1.0 · Inclusion does not constitute endorsement · {year}
+    </p>
+  </div>
+</footer>

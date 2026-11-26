@@ -1,0 +1,26 @@
+---
+import DocPage from "../components/DocPage.astro"
+import { COMMUNITY_DOCS, type CommunityDoc } from "../lib/docs"
+import { renderDoc } from "../lib/markdown"
+import { readRepoFile } from "../lib/repo"
+
+export function getStaticPaths() {
+  return COMMUNITY_DOCS.map((doc) => ({ params: { doc: doc.slug }, props: { doc } }))
+}
+
+interface Props {
+  doc: CommunityDoc
+}
+
+const { doc } = Astro.props
+const rendered = renderDoc(readRepoFile(doc.repoPath), doc.repoPath)
+---
+
+<DocPage
+  eyebrow="Community"
+  title={rendered.title}
+  description={doc.blurb}
+  html={rendered.html}
+  headings={rendered.headings}
+  repoPath={doc.repoPath}
+/>

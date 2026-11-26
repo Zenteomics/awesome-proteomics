@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import PageHeader from "../components/PageHeader.astro"
+import { COMMUNITY_DOCS } from "../lib/docs"
+import { listHistory } from "../lib/history"
+import { getList, REPO_FACTS_CHECKED } from "../lib/list"
+import { GITHUB_BLOB, GITHUB_REPO } from "../lib/repo"
+import { TAG_GROUPS, TAGS } from "../lib/tags"
+
+const { meta } = getList()
+const lastChange = listHistory()[0]?.date
+// The weekly link check keeps a single issue with this title.
+const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:issue in:title "Broken links in the list"')}`
+---
+
+<BaseLayout
+  title="About"
+  description="What Awesome Proteomics covers, how entries are written, and how the site is built."
+>
+  <PageHeader eyebrow="About" title="About the list" lead={meta.tagline} />
+  <div class="mx-auto max-w-3xl px-5 pt-6">
+    <div class="prose">
+      <h2 id="scope">Scope</h2>
+      <p set:html={meta.scopeHtml} />
+      <p set:html={meta.inclusionHtml} />
+
+      <h2 id="legend">Legend</h2>
+      <p>
+        Each entry follows the format <code>[Name](link) - One-line description.</code> with
+        optional tags, so you can tell at a glance how to run a tool and what it does.
+      </p>
+      {TAG_GROUPS.map((g) => (
+        <>
+          <h3 id={`legend-${g.key}`}>
+            {g.title}: {g.blurb.toLowerCase()}
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tag</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TAGS.filter((t) => t.group === g.key).map((t) => (
+                  <tr>
+                    <td>
+                      <a href={`/tags/${t.slug}/`} class="tag" data-group={t.group}>
+                        {t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label}
+                      </a>
+                    </td>
+                    <td>{t.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))}
+
+      <h2 id="health">Project health</h2>
+      <p>
+        The list last changed on <a href="/changes/">{lastChange ?? "n/a"}</a>. Every week a link
+        check runs over the list, the guides and the workflows, and keeps one{" "}
+        <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. The same week,
+        GitHub is asked whether each linked repository is archived, when it last saw a commit and
+        what its latest release is; those facts were last fetched on {REPO_FACTS_CHECKED}. Each
+        section shows the quarter it was last verified.
+      </p>
+
+      <h2 id="how-this-site-works">How this site works</h2>
+      <p>
+        The list lives in one file, <a href={`${GITHUB_BLOB}/README.md`}>README.md</a>, together
+        with the Markdown guides and workflows in the <a href={GITHUB_REPO}>repository</a>. This
+        site is built from those files: the README's sections become pages, its entries become
+        searchable records, and its tags become filters. To change what you see here, change the
+        Markdown through a pull request.
+      </p>
+
+      <h2 id="reuse">Reuse the list</h2>
+      <p>
+        <a href="/list.json">/list.json</a> holds every entry with its link, description, section
+        and tags, and the meaning of each tag. Like the list, it is public domain: use it in your
+        own pages, tools and teaching without asking.
+      </p>
+
+      <h2 id="community">Community</h2>
+      <ul>
+        {COMMUNITY_DOCS.map((d) => (
+          <li>
+            <a href={`/${d.slug}/`}>{d.label}</a>: {d.blurb}
+          </li>
+        ))}
+      </ul>
+
+      <h2 id="license">License</h2>
+      <p>
+        The list is dedicated to the public domain under{" "}
+        <a href={`${GITHUB_BLOB}/LICENSE`}>CC0 1.0</a>. Linked tools and resources keep their own
+        licenses.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import PageHeader from "./PageHeader.astro"
+import { folderIntro, type Article } from "../lib/docs"
+import { htmlToText } from "../lib/markdown"
+import { GITHUB_BLOB, GUIDE_PROPOSAL_URL } from "../lib/repo"
+
+interface Props {
+  kind: "guides" | "workflows"
+  articles: Article[]
+}
+
+const { kind, articles } = Astro.props
+const intro = folderIntro(kind)
+// The cards replace the README's "Published" table; the rest of the README follows them.
+const [lead, ...rest] = intro.html.split(/(?=<h2 )/)
+const body = rest.filter((part) => !/^<h2 id="published-/.test(part)).join("")
+const noun = kind === "guides" ? "guide" : "workflow"
+---
+
+<BaseLayout title={intro.title} description={htmlToText(lead).trim().split("\n")[0]}>
+  <PageHeader eyebrow={kind === "guides" ? "Deep-dives" : "End to end"} title={intro.title}>
+    <div class="intro prose mt-4 max-w-3xl" set:html={lead} />
+  </PageHeader>
+
+  <div class="mx-auto max-w-6xl px-5 pt-10">
+    <h2 class="eyebrow">Published</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {articles.map((a) => (
+        <a href={a.route} class="card flex flex-col p-5">
+          <span class="text-lg font-semibold text-ink">{a.title}</span>
+          {a.summary && (
+            <span class="mt-2 line-clamp-4 text-sm leading-relaxed text-muted">{a.summary}</span>
+          )}
+          <span class="mt-auto flex flex-wrap gap-x-4 pt-4 font-mono text-[0.7rem] text-muted">
+            {a.lastReviewed && <span>Reviewed {a.lastReviewed}</span>}
+            {a.status && <span class="text-accent">{a.status}</span>}
+          </span>
+        </a>
+      ))}
+      <a
+        href={
+          kind === "guides" ? GUIDE_PROPOSAL_URL : `${GITHUB_BLOB}/workflows/WORKFLOW_TEMPLATE.md`
+        }
+        class="card flex flex-col justify-center border-dashed p-5"
+      >
+        <span class="font-mono text-sm text-accent">+ Propose a {noun}</span>
+        <span class="mt-2 text-sm text-muted">
+          Start from the template and open a pull request.
+        </span>
+      </a>
+    </div>
+
+    <div class="prose mt-6 max-w-3xl" set:html={body} />
+  </div>
+</BaseLayout>

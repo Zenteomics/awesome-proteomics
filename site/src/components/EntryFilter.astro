@@ -1,0 +1,269 @@
+---
+import { TAG_BY_SLUG, TAG_GROUPS } from "../lib/tags"
+
+interface Props {
+  /** Tag slugs offered as filter chips, with their entry counts. */
+  tags: [string, number][]
+  /** Sections offered in the section menu (browse page only). */
+  sections?: { slug: string; title: string; count: number }[]
+  total: number
+  placeholder?: string
+  /** Focus the search box on load (the browse page). */
+  autofocus?: boolean
+  /** Offer the compact view and A-Z sorting (the browse page). */
+  views?: boolean
+}
+
+const {
+  tags,
+  sections,
+  total,
+  placeholder = "Filter by name or description",
+  autofocus,
+  views = false,
+} = Astro.props
+const counts = new Map(tags)
+const groups = TAG_GROUPS.map((g) => ({
+  ...g,
+  tags: [...TAG_BY_SLUG.values()].filter((t) => t.group === g.key && counts.has(t.slug)),
+})).filter((g) => g.tags.length > 0)
+---
+
+<div data-filter-root>
+  <div class="card space-y-4 p-4 sm:p-5">
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <label class="relative flex-1">
+        <span class="sr-only">Search entries</span>
+        <svg
+          class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="search"
+          data-filter-q
+          placeholder={placeholder}
+          autocomplete="off"
+          spellcheck="false"
+          autofocus={autofocus}
+          class="peer w-full rounded-lg border border-border-strong bg-surface py-2.5 pr-14 pl-9 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+        />
+        <kbd class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border border-border-strong px-1.5 font-mono text-[0.7rem] text-muted sm:peer-placeholder-shown:block">
+          /
+        </kbd>
+      </label>
+      {sections && (
+        <label class="sm:w-64">
+          <span class="sr-only">Section</span>
+          <select
+            data-filter-section
+            class="w-full rounded-lg border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
+          >
+            <option value="">All sections</option>
+            {sections.map((s) => (
+              <option value={s.slug}>
+                {s.title} ({s.count})
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </div>
+    <div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:gap-x-6">
+      {groups.map((g) => (
+        <fieldset class="chip-row flex flex-wrap items-center gap-1.5">
+          <legend class="sr-only">{g.title}</legend>
+          <span class="mr-1 w-20 shrink-0 font-mono whitespace-nowrap text-[0.7rem] text-muted uppercase lg:w-auto">
+            {g.title}
+          </span>
+          {g.tags.map((t) => (
+            <button
+              type="button"
+              class="chip"
+              data-tag={t.slug}
+              aria-pressed="false"
+              title={t.meaning}
+            >
+              {t.label}
+              <span class="n">{counts.get(t.slug)}</span>
+            </button>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <div class="flex items-center justify-between border-t border-border pt-3 font-mono text-xs text-muted">
+      <p aria-live="polite" data-filter-count>
+        {total} entries
+      </p>
+      <div class="flex items-center gap-4">
+        <button type="button" data-filter-clear class="hover:text-accent" hidden>
+          Clear filters
+        </button>
+        {views && (
+          <>
+            <button type="button" class="hover:text-accent" data-sort aria-pressed="false">
+              Sort A–Z
+            </button>
+            <button type="button" class="hover:text-accent" data-view-toggle aria-pressed="false">
+              Compact
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <slot />
+
+  <div data-filter-empty hidden class="card mt-6 p-8 text-center">
+    <p class="text-ink">Nothing matches these filters.</p>
+    <p class="mt-2 text-sm text-muted">
+      Try fewer tags or a shorter search. Missing a tool?{" "}
+      <a href="/contributing/" class="text-accent underline underline-offset-2">
+        Suggest it
+      </a>
+      .
+    </p>
+  </div>
+</div>
+
+<script>
+  interface Item {
+    el: HTMLElement
+    text: string
+    tags: Set<string>
+    section: string
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-filter-root]")) {
+    const input = root.querySelector<HTMLInputElement>("[data-filter-q]")!
+    const select = root.querySelector<HTMLSelectElement>("[data-filter-section]")
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("button[data-tag]")]
+    const count = root.querySelector<HTMLElement>("[data-filter-count]")!
+    const clear = root.querySelector<HTMLButtonElement>("[data-filter-clear]")!
+    const empty = root.querySelector<HTMLElement>("[data-filter-empty]")!
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-filter-group]")]
+    const aux = [...root.querySelectorAll<HTMLElement>("[data-filter-aux]")]
+    const items: Item[] = [...root.querySelectorAll<HTMLElement>("[data-entry]")].map((el) => ({
+      el,
+      text: (el.textContent ?? "").toLowerCase().replace(/\s+/g, " "),
+      tags: new Set((el.dataset.tags ?? "").split(" ").filter(Boolean)),
+      section: el.dataset.section ?? "",
+    }))
+
+    // Restore state from the URL so filtered views can be shared.
+    const params = new URLSearchParams(location.search)
+    input.value = params.get("q") ?? ""
+    const initialTags = new Set((params.get("tag") ?? "").split(",").filter(Boolean))
+    for (const c of chips) c.setAttribute("aria-pressed", String(initialTags.has(c.dataset.tag!)))
+    if (select) select.value = params.get("section") ?? ""
+
+    const apply = () => {
+      const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+      const tags = chips
+        .filter((c) => c.getAttribute("aria-pressed") === "true")
+        .map((c) => c.dataset.tag!)
+      const section = select?.value ?? ""
+      const active = words.length > 0 || tags.length > 0 || section !== ""
+
+      let shown = 0
+      for (const it of items) {
+        const ok =
+          (!section || it.section === section) &&
+          tags.every((t) => it.tags.has(t)) &&
+          words.every((w) => it.text.includes(w))
+        it.el.hidden = !ok
+        if (ok) shown++
+      }
+      for (const g of groups) g.hidden = !g.querySelector("[data-entry]:not([hidden])")
+      for (const a of aux) a.hidden = active
+      empty.hidden = shown > 0
+      clear.hidden = !active
+      count.textContent = active ? `${shown} of ${items.length} entries` : `${items.length} entries`
+
+      const url = new URL(location.href)
+      for (const [k, v] of [
+        ["q", input.value.trim()],
+        ["tag", tags.join(",")],
+        ["section", section],
+      ]) {
+        if (v) url.searchParams.set(k, v)
+        else url.searchParams.delete(k)
+      }
+      history.replaceState(null, "", url)
+    }
+
+    input.addEventListener("input", apply)
+    select?.addEventListener("change", apply)
+    for (const c of chips) {
+      c.addEventListener("click", () => {
+        c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"))
+        apply()
+      })
+    }
+    clear.addEventListener("click", () => {
+      input.value = ""
+      if (select) select.value = ""
+      for (const c of chips) c.setAttribute("aria-pressed", "false")
+      apply()
+    })
+    document.addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement
+      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) {
+        e.preventDefault()
+        input.focus()
+      }
+    })
+    if (input.value || initialTags.size || select?.value) apply()
+
+    // Compact view hides descriptions; the choice is remembered on this device.
+    const viewToggle = root.querySelector<HTMLButtonElement>("[data-view-toggle]")
+    if (viewToggle) {
+      const setView = (compact: boolean) => {
+        root.dataset.view = compact ? "compact" : ""
+        viewToggle.setAttribute("aria-pressed", String(compact))
+        try {
+          localStorage.setItem("view", compact ? "compact" : "detailed")
+        } catch {}
+      }
+      let saved = null
+      try {
+        saved = localStorage.getItem("view")
+      } catch {}
+      if (saved === "compact") setView(true)
+      viewToggle.addEventListener("click", () => setView(root.dataset.view !== "compact"))
+    }
+
+    // A-Z sorting reorders entries inside each list; list order restores the README order.
+    const sortToggle = root.querySelector<HTMLButtonElement>("[data-sort]")
+    if (sortToggle) {
+      const lists = [...root.querySelectorAll<HTMLUListElement>("ul")].filter((ul) =>
+        ul.querySelector(":scope > [data-entry]"),
+      )
+      const original = new Map(lists.map((ul) => [ul, [...ul.children]]))
+      sortToggle.addEventListener("click", () => {
+        const az = sortToggle.getAttribute("aria-pressed") !== "true"
+        sortToggle.setAttribute("aria-pressed", String(az))
+        sortToggle.textContent = az ? "List order" : "Sort A–Z"
+        for (const [ul, children] of original) {
+          const ordered = az
+            ? [...children].sort((a, b) =>
+                (a.querySelector(".entry-name")?.textContent ?? "").localeCompare(
+                  b.querySelector(".entry-name")?.textContent ?? "",
+                  undefined,
+                  { sensitivity: "base" },
+                ),
+              )
+            : children
+          ul.append(...ordered)
+        }
+      })
+    }
+  }
+</script>

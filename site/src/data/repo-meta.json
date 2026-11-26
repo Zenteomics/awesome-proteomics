@@ -1,0 +1,2474 @@
+{
+  "checked": "2026-11-25",
+  "repos": {
+    "524D/compareMS2": {
+      "archived": false,
+      "lastCommit": "2026-09-24",
+      "release": "V2.2.1",
+      "releasedAt": "2026-07-02"
+    },
+    "abakarovaMarina/ProteoCast": {
+      "archived": false,
+      "lastCommit": "2026-07-04",
+      "release": "ProteoCast",
+      "releasedAt": "2026-02-05"
+    },
+    "ag-warscheid/autoprot": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "agemagician/ProtTrans": {
+      "archived": false,
+      "lastCommit": "2025-05-22",
+      "release": "1.0",
+      "releasedAt": "2021-03-24"
+    },
+    "aidantay/MS2-Deisotoper": {
+      "archived": false,
+      "lastCommit": "2026-01-10",
+      "release": null,
+      "releasedAt": null
+    },
+    "AimeeD90/pClean_release": {
+      "archived": false,
+      "lastCommit": "2023-05-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "aLFQ/aLFQ": {
+      "archived": false,
+      "lastCommit": "2019-04-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "alkayadav10/SpecQuality": {
+      "archived": false,
+      "lastCommit": "2025-10-16",
+      "release": null,
+      "releasedAt": null
+    },
+    "alperuzun/Proteinarium": {
+      "archived": false,
+      "lastCommit": "2020-07-31",
+      "release": null,
+      "releasedAt": null
+    },
+    "anand-imcm/proteomics-ML-workflow": {
+      "archived": false,
+      "lastCommit": "2026-04-07",
+      "release": "v1.0.2",
+      "releasedAt": "2025-10-16"
+    },
+    "andymlau/Deuteros_2.0": {
+      "archived": false,
+      "lastCommit": "2022-10-12",
+      "release": "2.4.3",
+      "releasedAt": "2023-04-21"
+    },
+    "anfoss/PCprophet": {
+      "archived": false,
+      "lastCommit": "2022-09-13",
+      "release": "1.2",
+      "releasedAt": "2021-09-08"
+    },
+    "Angelicapesca/OptiMissP": {
+      "archived": false,
+      "lastCommit": "2021-01-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "anuragraj/PgxSAVy": {
+      "archived": false,
+      "lastCommit": "2024-01-01",
+      "release": "v1.0.0",
+      "releasedAt": "2024-01-01"
+    },
+    "arnikz/PIQMIe": {
+      "archived": false,
+      "lastCommit": "2026-02-27",
+      "release": "1.1.0",
+      "releasedAt": "2024-09-12"
+    },
+    "barsnes-group/QuickSearchProt": {
+      "archived": false,
+      "lastCommit": "2025-11-08",
+      "release": "QuickSearchProt",
+      "releasedAt": "2025-11-08"
+    },
+    "bartongroup/Proteus": {
+      "archived": false,
+      "lastCommit": "2023-04-17",
+      "release": "v0.2.16",
+      "releasedAt": "2022-09-06"
+    },
+    "bertrand-lab/cobia": {
+      "archived": false,
+      "lastCommit": "2020-11-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "bfurtwa/SCeptre": {
+      "archived": false,
+      "lastCommit": "2024-03-18",
+      "release": "v1.1.0",
+      "releasedAt": "2021-12-01"
+    },
+    "bibs-lab/SpecPeptidOMS": {
+      "archived": false,
+      "lastCommit": "2025-01-19",
+      "release": "v1.0.0",
+      "releasedAt": "2025-01-19"
+    },
+    "bigbio/ibaqpy": {
+      "archived": true,
+      "lastCommit": "2026-09-16",
+      "release": "v0.0.4",
+      "releasedAt": "2025-02-09"
+    },
+    "bigbio/onsite": {
+      "archived": false,
+      "lastCommit": "2026-10-07",
+      "release": "v0.0.6",
+      "releasedAt": "2026-10-07"
+    },
+    "bigbio/quantms": {
+      "archived": false,
+      "lastCommit": "2026-08-15",
+      "release": "1.10.0",
+      "releasedAt": "2026-08-15"
+    },
+    "bigomics/omicsplayground": {
+      "archived": false,
+      "lastCommit": "2026-11-18",
+      "release": "v5.0.6+master261118",
+      "releasedAt": "2026-11-18"
+    },
+    "BIMSBbioinfo/flexynesis": {
+      "archived": false,
+      "lastCommit": "2026-10-09",
+      "release": "v1.0.0",
+      "releasedAt": "2025-07-26"
+    },
+    "BIMSBbioinfo/VoltRon": {
+      "archived": false,
+      "lastCommit": "2026-11-18",
+      "release": "v0.3.2",
+      "releasedAt": "2026-11-07"
+    },
+    "Biobix/proteoformer": {
+      "archived": false,
+      "lastCommit": "2025-11-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "Biocomputing-Research-Group/CloudProteoAnalyzer": {
+      "archived": false,
+      "lastCommit": "2024-03-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "Biocomputing-Research-Group/Transformer-DIA": {
+      "archived": false,
+      "lastCommit": "2025-01-22",
+      "release": null,
+      "releasedAt": null
+    },
+    "Biohub/esm": {
+      "archived": false,
+      "lastCommit": "2026-11-20",
+      "release": "v3.5.0",
+      "releasedAt": "2026-11-18"
+    },
+    "biospi/seaMass": {
+      "archived": false,
+      "lastCommit": "2023-05-16",
+      "release": null,
+      "releasedAt": null
+    },
+    "bittremieux/iMonDB": {
+      "archived": true,
+      "lastCommit": "2016-12-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "bittremieux/spectrum_utils": {
+      "archived": false,
+      "lastCommit": "2025-11-25",
+      "release": "v0.5.0",
+      "releasedAt": "2025-11-27",
+      "movedTo": "bittremieuxlab/spectrum_utils"
+    },
+    "bittremieuxlab/ANN-SoLo": {
+      "archived": false,
+      "lastCommit": "2026-02-11",
+      "release": "v0.4.0",
+      "releasedAt": "2025-04-30"
+    },
+    "bittremieuxlab/falcon": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v0.1.3",
+      "releasedAt": "2021-06-15"
+    },
+    "BlaisProteomics/multiplierz": {
+      "archived": false,
+      "lastCommit": "2024-04-27",
+      "release": null,
+      "releasedAt": null
+    },
+    "borfebor/alpaca_proteomics": {
+      "archived": false,
+      "lastCommit": "2025-12-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "bravokid47/metaSpectraST": {
+      "archived": false,
+      "lastCommit": "2023-08-07",
+      "release": null,
+      "releasedAt": null
+    },
+    "broadinstitute/PANOPLY": {
+      "archived": false,
+      "lastCommit": "2026-07-28",
+      "release": "v1.0",
+      "releasedAt": "2021-04-29"
+    },
+    "broadinstitute/ssGSEA2.0": {
+      "archived": false,
+      "lastCommit": "2026-11-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "bschulzlab/DIALib": {
+      "archived": false,
+      "lastCommit": "2021-05-14",
+      "release": "0.0.1",
+      "releasedAt": "2019-06-10"
+    },
+    "BUAA-LiuLab/OpenSpec": {
+      "archived": false,
+      "lastCommit": "2025-08-20",
+      "release": "OpenSpec_v2603",
+      "releasedAt": "2026-03-10"
+    },
+    "byemaxx/MetaUmbra": {
+      "archived": false,
+      "lastCommit": "2026-10-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "ByrumLab/proteoDA": {
+      "archived": false,
+      "lastCommit": "2026-04-03",
+      "release": "v2.0.0",
+      "releasedAt": "2026-03-20"
+    },
+    "ByrumLab/ProteoViz": {
+      "archived": false,
+      "lastCommit": "2020-05-06",
+      "release": null,
+      "releasedAt": null
+    },
+    "ByrumLab/PTMViz": {
+      "archived": false,
+      "lastCommit": "2023-09-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "bzhanglab/DeepRescore2": {
+      "archived": false,
+      "lastCommit": "2023-11-02",
+      "release": "V1.0.0",
+      "releasedAt": "2023-10-26"
+    },
+    "bzhanglab/PepQuery": {
+      "archived": false,
+      "lastCommit": "2024-05-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "bzhanglab/SEPepQuant": {
+      "archived": false,
+      "lastCommit": "2026-07-31",
+      "release": "v1.0.0-alpha",
+      "releasedAt": "2023-08-17"
+    },
+    "bzhanglab/xlranker": {
+      "archived": false,
+      "lastCommit": "2026-04-16",
+      "release": "v0.2.1",
+      "releasedAt": "2025-08-06"
+    },
+    "Calico/msTrawler": {
+      "archived": false,
+      "lastCommit": "2023-10-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "calipho-sib/pepx": {
+      "archived": false,
+      "lastCommit": "2023-02-06",
+      "release": null,
+      "releasedAt": null
+    },
+    "CaronLab/MhcVizPipe": {
+      "archived": false,
+      "lastCommit": "2022-05-10",
+      "release": "v0.7.9",
+      "releasedAt": "2021-10-28"
+    },
+    "casecpb/KSEA": {
+      "archived": false,
+      "lastCommit": "2017-05-02",
+      "release": null,
+      "releasedAt": null
+    },
+    "cbielow/PTXQC": {
+      "archived": false,
+      "lastCommit": "2026-08-23",
+      "release": "v1.1.5.1",
+      "releasedAt": "2026-04-23"
+    },
+    "ccllabe/HeapMS": {
+      "archived": false,
+      "lastCommit": "2026-03-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "cdl-biosimilars/mofi": {
+      "archived": false,
+      "lastCommit": "2018-03-02",
+      "release": "v1.1",
+      "releasedAt": "2021-10-12"
+    },
+    "Champion-Lab/PrIntMap-R": {
+      "archived": false,
+      "lastCommit": "2024-08-01",
+      "release": "v0.1.12",
+      "releasedAt": "2023-03-10"
+    },
+    "Chen-micslab/XL-MSDigger": {
+      "archived": false,
+      "lastCommit": "2026-10-14",
+      "release": null,
+      "releasedAt": null
+    },
+    "chenghui03/Calib_RT": {
+      "archived": false,
+      "lastCommit": "2024-08-19",
+      "release": "v0.1.2",
+      "releasedAt": "2024-05-29"
+    },
+    "chhh/batmass": {
+      "archived": false,
+      "lastCommit": "2020-01-24",
+      "release": "v0.3.1",
+      "releasedAt": "2017-07-12"
+    },
+    "chiyang/MsTargetPeaker": {
+      "archived": false,
+      "lastCommit": "2026-04-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "churchlab/UniRep": {
+      "archived": false,
+      "lastCommit": "2020-03-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "clelandtp/Theropod": {
+      "archived": false,
+      "lastCommit": "2025-08-20",
+      "release": "v.1.0.1",
+      "releasedAt": "2025-08-20"
+    },
+    "CMRose3355/TomahaqCompanion": {
+      "archived": false,
+      "lastCommit": "2023-09-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "CNIC-Proteomics/iSanXoT": {
+      "archived": false,
+      "lastCommit": "2025-11-04",
+      "release": "2.1.1",
+      "releasedAt": "2025-11-04"
+    },
+    "CNIC-Proteomics/ReCom": {
+      "archived": false,
+      "lastCommit": "2020-02-25",
+      "release": "v1.0.0",
+      "releasedAt": "2022-12-01"
+    },
+    "COL-IU/msCRUSH": {
+      "archived": false,
+      "lastCommit": "2020-11-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "compomics/COSS": {
+      "archived": true,
+      "lastCommit": "2022-03-25",
+      "release": "snapshot",
+      "releasedAt": "2018-04-10"
+    },
+    "compomics/dbtoolkit": {
+      "archived": true,
+      "lastCommit": "2017-05-12",
+      "release": null,
+      "releasedAt": null
+    },
+    "compomics/DeepLC": {
+      "archived": false,
+      "lastCommit": "2026-11-17",
+      "release": "v4.5.0",
+      "releasedAt": "2026-09-11"
+    },
+    "compomics/meta-proteome-analyzer": {
+      "archived": false,
+      "lastCommit": "2020-02-05",
+      "release": "server-v3.4",
+      "releasedAt": "2020-03-24"
+    },
+    "compomics/moFF": {
+      "archived": true,
+      "lastCommit": "2021-04-19",
+      "release": "2.0.3",
+      "releasedAt": "2019-05-21"
+    },
+    "compomics/ms2pip": {
+      "archived": false,
+      "lastCommit": "2026-07-13",
+      "release": "v4.2.0",
+      "releasedAt": "2026-07-13"
+    },
+    "compomics/ms2rescore": {
+      "archived": false,
+      "lastCommit": "2026-09-17",
+      "release": "v4.0.2",
+      "releasedAt": "2026-09-07"
+    },
+    "compomics/peptide-shaker": {
+      "archived": false,
+      "lastCommit": "2026-09-28",
+      "release": null,
+      "releasedAt": null
+    },
+    "compomics/Peptonizer2000": {
+      "archived": false,
+      "lastCommit": "2026-10-07",
+      "release": null,
+      "releasedAt": null,
+      "movedTo": "unipept/Peptonizer2000"
+    },
+    "compomics/psm_utils": {
+      "archived": false,
+      "lastCommit": "2026-07-16",
+      "release": "v1.5.5",
+      "releasedAt": "2026-06-05"
+    },
+    "compomics/scop3d": {
+      "archived": false,
+      "lastCommit": "2021-03-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "compomics/searchgui": {
+      "archived": false,
+      "lastCommit": "2025-08-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "compomics/ThermoRawFileParser": {
+      "archived": false,
+      "lastCommit": "2026-06-24",
+      "release": "v.2.0.0-dev",
+      "releasedAt": "2025-10-27"
+    },
+    "Computational-TDMS/TDEase": {
+      "archived": false,
+      "lastCommit": "2025-12-15",
+      "release": "v1.0.2",
+      "releasedAt": "2025-12-15"
+    },
+    "ConesaLab/paintomics4": {
+      "archived": false,
+      "lastCommit": "2026-11-09",
+      "release": null,
+      "releasedAt": null,
+      "movedTo": "ConesaLab/PaintOmics"
+    },
+    "const-ae/proDA": {
+      "archived": false,
+      "lastCommit": "2026-04-01",
+      "release": "v0.99.11",
+      "releasedAt": "2019-08-15"
+    },
+    "coongroup/IPSA": {
+      "archived": false,
+      "lastCommit": "2020-06-09",
+      "release": "v1.0",
+      "releasedAt": "2018-11-29"
+    },
+    "CosciaLab/openDVP": {
+      "archived": false,
+      "lastCommit": "2026-10-31",
+      "release": "v0.8.0",
+      "releasedAt": "2026-09-16"
+    },
+    "csmc-vaneykjlab/birch": {
+      "archived": false,
+      "lastCommit": "2024-01-31",
+      "release": null,
+      "releasedAt": null
+    },
+    "cssblab/EBprot": {
+      "archived": false,
+      "lastCommit": "2024-05-03",
+      "release": "v1.1.0",
+      "releasedAt": "2018-10-08"
+    },
+    "czbiohub-sf/Rapid-QC-MS": {
+      "archived": false,
+      "lastCommit": "2025-11-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "DavidGZ1/HowDirty": {
+      "archived": false,
+      "lastCommit": "2026-05-31",
+      "release": "v1.0.0",
+      "releasedAt": "2026-05-31"
+    },
+    "deepanshicbg/PEXMap": {
+      "archived": false,
+      "lastCommit": "2026-04-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "DICP-1809/GP-Plotter": {
+      "archived": false,
+      "lastCommit": "2023-04-23",
+      "release": "v1.0.1",
+      "releasedAt": "2024-02-24"
+    },
+    "DICP-1809/MS-Decipher": {
+      "archived": false,
+      "lastCommit": "2023-06-22",
+      "release": "v1.2.0",
+      "releasedAt": "2023-06-22"
+    },
+    "DILiS-lab/pepermint": {
+      "archived": false,
+      "lastCommit": "2024-05-20",
+      "release": null,
+      "releasedAt": null
+    },
+    "domonik/RAPDOR": {
+      "archived": false,
+      "lastCommit": "2025-08-26",
+      "release": "v0.1.10",
+      "releasedAt": "2025-08-26"
+    },
+    "dongu7610/Riceproteome": {
+      "archived": false,
+      "lastCommit": "2024-01-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "eahrne/SafeQuant": {
+      "archived": false,
+      "lastCommit": "2020-04-14",
+      "release": "2.3.4",
+      "releasedAt": "2021-03-31"
+    },
+    "ebi-pf-team/interproscan6": {
+      "archived": false,
+      "lastCommit": "2026-11-20",
+      "release": "6.0.3.0",
+      "releasedAt": "2026-10-15"
+    },
+    "ebi-webcomponents/protvista-uniprot": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v5.0.0",
+      "releasedAt": "2026-11-23",
+      "movedTo": "ebi-webcomponents/protvista"
+    },
+    "Eduardo-vsouza/uproteins": {
+      "archived": false,
+      "lastCommit": "2025-07-25",
+      "release": "uProteInS_v1.4.1",
+      "releasedAt": "2025-07-25"
+    },
+    "Ellcoy/ProPickML": {
+      "archived": false,
+      "lastCommit": "2025-01-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "EMSL-Computing/isoforma-lib": {
+      "archived": false,
+      "lastCommit": "2026-02-12",
+      "release": null,
+      "releasedAt": null
+    },
+    "eneskemalergin/loqculate": {
+      "archived": false,
+      "lastCommit": "2026-09-11",
+      "release": "v0.4.1",
+      "releasedAt": "2026-09-11"
+    },
+    "eneskemalergin/ProteoForge": {
+      "archived": false,
+      "lastCommit": "2026-10-03",
+      "release": null,
+      "releasedAt": null
+    },
+    "eneskemalergin/QuEStVar": {
+      "archived": false,
+      "lastCommit": "2026-06-19",
+      "release": "v0.1.0",
+      "releasedAt": "2026-05-22"
+    },
+    "evergreen700/PTMOverlay": {
+      "archived": false,
+      "lastCommit": "2026-11-15",
+      "release": "v1.1",
+      "releasedAt": "2025-12-22"
+    },
+    "ewbell94/PEPPI": {
+      "archived": false,
+      "lastCommit": "2022-02-22",
+      "release": null,
+      "releasedAt": null
+    },
+    "faryabiLab/AnnoSpat": {
+      "archived": false,
+      "lastCommit": "2023-11-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "fcyu/ECL2": {
+      "archived": false,
+      "lastCommit": "2023-12-09",
+      "release": "2.1.9",
+      "releasedAt": "2021-12-22"
+    },
+    "fcyu/PIPI": {
+      "archived": false,
+      "lastCommit": "2023-12-09",
+      "release": "1.4.7",
+      "releasedAt": "2021-12-22"
+    },
+    "FDUguchunhui/GrapePi": {
+      "archived": false,
+      "lastCommit": "2024-12-13",
+      "release": null,
+      "releasedAt": null
+    },
+    "fenderglass/SpectroGene": {
+      "archived": false,
+      "lastCommit": "2015-12-05",
+      "release": null,
+      "releasedAt": null,
+      "movedTo": "mikolmogorov/SpectroGene"
+    },
+    "fgcz/prolfqua": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "v.1.5.0",
+      "releasedAt": "2026-02-25"
+    },
+    "fgcz/rawDiag": {
+      "archived": false,
+      "lastCommit": "2024-04-30",
+      "release": "0.0.41",
+      "releasedAt": "2021-03-23"
+    },
+    "fmicompbio/einprot": {
+      "archived": false,
+      "lastCommit": "2026-08-03",
+      "release": "0.10.2",
+      "releasedAt": "2026-08-03"
+    },
+    "FriedLabJHU/FragPipe-Limited-Proteolysis-Processor": {
+      "archived": false,
+      "lastCommit": "2026-11-06",
+      "release": "flippr-0.3.0",
+      "releasedAt": "2026-05-12"
+    },
+    "ftwkoopmans/msdap": {
+      "archived": false,
+      "lastCommit": "2026-05-09",
+      "release": "1.2.4",
+      "releasedAt": "2026-05-09"
+    },
+    "gagneurlab/Modanovo": {
+      "archived": false,
+      "lastCommit": "2025-12-04",
+      "release": "v1.0.0",
+      "releasedAt": "2025-11-21"
+    },
+    "gagneurlab/PROTRIDER": {
+      "archived": false,
+      "lastCommit": "2026-10-07",
+      "release": null,
+      "releasedAt": null
+    },
+    "Genentech/PepMapViz": {
+      "archived": false,
+      "lastCommit": "2025-06-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "Gevaert-Lab/diareport": {
+      "archived": false,
+      "lastCommit": "2026-09-15",
+      "release": "v0.9.5",
+      "releasedAt": "2026-08-26"
+    },
+    "GoldfarbLab/Altimeter": {
+      "archived": false,
+      "lastCommit": "2025-08-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "google-deepmind/alphafold": {
+      "archived": false,
+      "lastCommit": "2026-04-22",
+      "release": "v2.3.2",
+      "releasedAt": "2023-04-05"
+    },
+    "gtluu/timsconvert": {
+      "archived": false,
+      "lastCommit": "2024-10-06",
+      "release": "v2.0.0",
+      "releasedAt": "2024-10-06"
+    },
+    "guannan-yang/PLSKO": {
+      "archived": false,
+      "lastCommit": "2026-08-29",
+      "release": "v1.0",
+      "releasedAt": "2025-08-15"
+    },
+    "guixiuqi/zMAP": {
+      "archived": false,
+      "lastCommit": "2025-03-06",
+      "release": null,
+      "releasedAt": null
+    },
+    "guomics-lab/batch_server": {
+      "archived": false,
+      "lastCommit": "2020-12-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "guomics-lab/iDIA-QC": {
+      "archived": false,
+      "lastCommit": "2025-02-17",
+      "release": "iDIA-QC_V1.7.0_new.zip",
+      "releasedAt": "2025-02-10"
+    },
+    "guomics-lab/ProteoAutoNet": {
+      "archived": false,
+      "lastCommit": "2026-01-12",
+      "release": "v1.0",
+      "releasedAt": "2026-01-12"
+    },
+    "haddocking/disvis": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v3.4.2",
+      "releasedAt": "2026-11-23"
+    },
+    "hannelorelongin/FLAMS": {
+      "archived": false,
+      "lastCommit": "2026-06-12",
+      "release": "v1.1.7",
+      "releasedAt": "2026-02-04"
+    },
+    "HanyangBISLab/NovoRank": {
+      "archived": false,
+      "lastCommit": "2025-03-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "HanyangBISLab/StrucPTM": {
+      "archived": false,
+      "lastCommit": "2026-05-06",
+      "release": null,
+      "releasedAt": null
+    },
+    "haoqichen20/phuego": {
+      "archived": false,
+      "lastCommit": "2024-05-09",
+      "release": "v1.1.0",
+      "releasedAt": "2023-10-26"
+    },
+    "hbckleikamp/NovoLign": {
+      "archived": false,
+      "lastCommit": "2025-07-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "HeldLab/ProteoClade": {
+      "archived": false,
+      "lastCommit": "2022-05-27",
+      "release": null,
+      "releasedAt": null
+    },
+    "HeldLab/ProteoSushi": {
+      "archived": false,
+      "lastCommit": "2025-07-01",
+      "release": "v1.7.0",
+      "releasedAt": "2025-07-01"
+    },
+    "hgb-bin-proteomics/MSAmanda": {
+      "archived": false,
+      "lastCommit": "2026-02-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "hgb-bin-proteomics/MSAndrea": {
+      "archived": false,
+      "lastCommit": "2026-10-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "hgb-bin-proteomics/MSAnnika": {
+      "archived": false,
+      "lastCommit": "2026-10-29",
+      "release": "v3.1.1",
+      "releasedAt": "2026-04-01"
+    },
+    "hnolCol/instantclue": {
+      "archived": false,
+      "lastCommit": "2026-10-13",
+      "release": "v0.12.2",
+      "releasedAt": "2024-06-27"
+    },
+    "HSU-HPC/HarmonizR": {
+      "archived": false,
+      "lastCommit": "2023-08-08",
+      "release": "v0.99.1",
+      "releasedAt": "2023-07-18"
+    },
+    "huizhanglab-jhu/ms-pycloud": {
+      "archived": false,
+      "lastCommit": "2024-07-30",
+      "release": "v3.1.3",
+      "releasedAt": "2025-10-15"
+    },
+    "HUPO-PSI/mzTab": {
+      "archived": false,
+      "lastCommit": "2026-06-12",
+      "release": "mzTab-M-2.0",
+      "releasedAt": "2019-09-09"
+    },
+    "idekerlab/cellmaps_coembedding": {
+      "archived": false,
+      "lastCommit": "2026-07-10",
+      "release": "v1.5.0",
+      "releasedAt": "2025-10-23"
+    },
+    "ieoresearch/QProMS": {
+      "archived": false,
+      "lastCommit": "2026-06-01",
+      "release": "v1.0.0",
+      "releasedAt": "2026-06-01"
+    },
+    "ikmb/vcf2prot": {
+      "archived": false,
+      "lastCommit": "2023-04-28",
+      "release": "v0.1.4s",
+      "releasedAt": "2022-08-15"
+    },
+    "instadeepai/InstaNovo": {
+      "archived": false,
+      "lastCommit": "2026-06-08",
+      "release": "1.2.2",
+      "releasedAt": "2025-12-05"
+    },
+    "instadeepai/InstaNovo-P": {
+      "archived": false,
+      "lastCommit": "2026-11-02",
+      "release": "v1.0.0",
+      "releasedAt": "2026-05-28"
+    },
+    "IrinaVKuznetsova/OmicsVolcano": {
+      "archived": false,
+      "lastCommit": "2024-05-27",
+      "release": null,
+      "releasedAt": null
+    },
+    "JamesCobley/CysNet": {
+      "archived": false,
+      "lastCommit": "2026-07-06",
+      "release": "v0.1.2",
+      "releasedAt": "2026-07-06"
+    },
+    "JamesGallant/ProVision": {
+      "archived": false,
+      "lastCommit": "2021-07-06",
+      "release": "v1.3.0",
+      "releasedAt": "2020-08-07"
+    },
+    "JaneliaSciComp/peeling": {
+      "archived": false,
+      "lastCommit": "2026-05-18",
+      "release": "v0.2.4",
+      "releasedAt": "2025-06-18"
+    },
+    "jankod/DigestedProteinDB": {
+      "archived": false,
+      "lastCommit": "2026-04-20",
+      "release": null,
+      "releasedAt": null
+    },
+    "jbellamycarter/pepfoot": {
+      "archived": false,
+      "lastCommit": "2024-04-08",
+      "release": "v1.2.1",
+      "releasedAt": "2022-10-16"
+    },
+    "JC-Price/Chalf_public": {
+      "archived": false,
+      "lastCommit": "2025-12-23",
+      "release": "CHalf_v4.3",
+      "releasedAt": "2025-12-23"
+    },
+    "JC-Price/DeuteRater": {
+      "archived": false,
+      "lastCommit": "2025-05-23",
+      "release": "DeuteRater-v7",
+      "releasedAt": "2026-06-27"
+    },
+    "JGM-Lab-UoG/ProteoPlotter": {
+      "archived": false,
+      "lastCommit": "2026-04-28",
+      "release": "v1.0.0",
+      "releasedAt": "2024-10-29"
+    },
+    "Jhsmit/PyHDX": {
+      "archived": false,
+      "lastCommit": "2025-12-17",
+      "release": "v0.4.5",
+      "releasedAt": "2025-12-19"
+    },
+    "jianweishuai/Dear-PSM": {
+      "archived": false,
+      "lastCommit": "2024-06-23",
+      "release": "v1.0.0",
+      "releasedAt": "2024-06-23"
+    },
+    "jinghuazhao/pQTLtools": {
+      "archived": false,
+      "lastCommit": "2026-06-17",
+      "release": "0.4",
+      "releasedAt": "2025-03-08"
+    },
+    "JoachimGoedhart/VolcaNoseR": {
+      "archived": false,
+      "lastCommit": "2025-12-12",
+      "release": "V1.0.3",
+      "releasedAt": "2020-08-26"
+    },
+    "johanneswerner/mPies": {
+      "archived": false,
+      "lastCommit": "2022-09-23",
+      "release": "v1.0",
+      "releasedAt": "2019-11-18"
+    },
+    "jokergoo/ComplexHeatmap": {
+      "archived": false,
+      "lastCommit": "2026-04-02",
+      "release": "1.99.4",
+      "releasedAt": "2018-12-12"
+    },
+    "jPOST-tools/UniScorePrograms20241016": {
+      "archived": false,
+      "lastCommit": "2024-10-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "JuBiotech/peak-performance": {
+      "archived": false,
+      "lastCommit": "2026-02-03",
+      "release": "v0.7.3",
+      "releasedAt": "2026-02-03"
+    },
+    "kentsisresearchgroup/ProteomeGenerator2": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": null,
+      "releasedAt": null,
+      "movedTo": "kentsislab/ProteomeGenerator2"
+    },
+    "kevinkovalchik/RawTools": {
+      "archived": false,
+      "lastCommit": "2022-05-03",
+      "release": "2.0.7",
+      "releasedAt": "2022-05-09"
+    },
+    "KevinMcDonnell6/MSencoding": {
+      "archived": false,
+      "lastCommit": "2022-08-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "klannk/mssuite": {
+      "archived": false,
+      "lastCommit": "2022-03-16",
+      "release": null,
+      "releasedAt": null
+    },
+    "kolocode/Peptide-Visualizer": {
+      "archived": false,
+      "lastCommit": "2026-03-19",
+      "release": "v1.9f",
+      "releasedAt": "2026-03-05"
+    },
+    "komiveslab/DECA": {
+      "archived": false,
+      "lastCommit": "2022-09-05",
+      "release": "1.16",
+      "releasedAt": "2022-09-05"
+    },
+    "Kristian-Karlic/MassSpectrum-Analyzer": {
+      "archived": false,
+      "lastCommit": "2026-11-13",
+      "release": "v.1.2.0",
+      "releasedAt": "2026-11-10"
+    },
+    "kroganlab/mist": {
+      "archived": false,
+      "lastCommit": "2026-07-15",
+      "release": "v1.5",
+      "releasedAt": "2024-05-23"
+    },
+    "kusterlab/curve_curator": {
+      "archived": false,
+      "lastCommit": "2025-05-24",
+      "release": "rel-0-06-0",
+      "releasedAt": "2025-05-23"
+    },
+    "kusterlab/decryptM": {
+      "archived": false,
+      "lastCommit": "2023-09-07",
+      "release": "v0.1.0",
+      "releasedAt": "2023-02-17"
+    },
+    "kylejuetten/MS-TAFI": {
+      "archived": false,
+      "lastCommit": "2024-01-29",
+      "release": null,
+      "releasedAt": null
+    },
+    "lafontaine-uchc/dynalogo": {
+      "archived": false,
+      "lastCommit": "2019-09-28",
+      "release": null,
+      "releasedAt": null
+    },
+    "lagelab/Genoppi": {
+      "archived": false,
+      "lastCommit": "2022-10-12",
+      "release": "v1.0.0",
+      "releasedAt": "2021-02-10"
+    },
+    "LangeLab/HarmonizePy": {
+      "archived": false,
+      "lastCommit": "2026-11-22",
+      "release": "v0.4.0",
+      "releasedAt": "2026-11-22"
+    },
+    "LangeLab/PXAudit": {
+      "archived": false,
+      "lastCommit": "2026-08-31",
+      "release": "v0.6.0",
+      "releasedAt": "2026-08-18"
+    },
+    "LangeLab/pxseek": {
+      "archived": false,
+      "lastCommit": "2026-05-25",
+      "release": null,
+      "releasedAt": null
+    },
+    "LangeLab/SQuAPP": {
+      "archived": false,
+      "lastCommit": "2023-05-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "langholee/XINA": {
+      "archived": false,
+      "lastCommit": "2020-03-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "LavalleeAdamLab/MAGPIE": {
+      "archived": false,
+      "lastCommit": "2024-06-03",
+      "release": null,
+      "releasedAt": null
+    },
+    "lazear/sage": {
+      "archived": false,
+      "lastCommit": "2026-11-15",
+      "release": "v0.14.7",
+      "releasedAt": "2024-03-15"
+    },
+    "lehtiolab/ddamsproteomics": {
+      "archived": false,
+      "lastCommit": "2026-11-18",
+      "release": "release-3.3",
+      "releasedAt": "2026-03-26"
+    },
+    "lemieux-lab/pepid": {
+      "archived": false,
+      "lastCommit": "2024-07-11",
+      "release": "v1.2.0",
+      "releasedAt": "2023-07-12"
+    },
+    "leonern/DeepPD": {
+      "archived": false,
+      "lastCommit": "2024-09-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "levitsky/identipy": {
+      "archived": false,
+      "lastCommit": "2026-03-18",
+      "release": "v0.3.9",
+      "releasedAt": "2024-01-16"
+    },
+    "levitsky/pyteomics": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "v5.0.2",
+      "releasedAt": "2026-10-27"
+    },
+    "LewisResearchGroup/LAMPrEY": {
+      "archived": false,
+      "lastCommit": "2026-11-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "lgatto/synapter": {
+      "archived": true,
+      "lastCommit": "2022-09-27",
+      "release": "1.11.1",
+      "releasedAt": "2015-09-14"
+    },
+    "lileir/mms2plot": {
+      "archived": false,
+      "lastCommit": "2020-06-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "lindsaypino/matrix-matched_calcurves": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "lingjunli-research/HyPep-v1.0": {
+      "archived": false,
+      "lastCommit": "2022-10-01",
+      "release": null,
+      "releasedAt": null,
+      "movedTo": "LingjunLiResearch/HyPep-v1.0"
+    },
+    "liuzan-info/PhosMap": {
+      "archived": false,
+      "lastCommit": "2024-04-10",
+      "release": "1.3.0",
+      "releasedAt": "2024-05-23"
+    },
+    "lkytal/SpecEncoder": {
+      "archived": false,
+      "lastCommit": "2024-08-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "lmsac/DeepMS2-phospho": {
+      "archived": false,
+      "lastCommit": "2021-01-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "lmsac/GproDIA": {
+      "archived": false,
+      "lastCommit": "2024-02-20",
+      "release": "v1.0.0",
+      "releasedAt": "2021-09-09"
+    },
+    "loolab2020/ClipsMS": {
+      "archived": false,
+      "lastCommit": "2022-07-22",
+      "release": "ClipsMS_v2.0.1",
+      "releasedAt": "2022-07-23"
+    },
+    "LoponteHF/GlycoGenius_GUI": {
+      "archived": false,
+      "lastCommit": "2026-11-16",
+      "release": "v1.1.6",
+      "releasedAt": "2026-11-16"
+    },
+    "loukurt/RawVegetable2": {
+      "archived": false,
+      "lastCommit": "2024-03-21",
+      "release": "2.1.2",
+      "releasedAt": "2025-07-15"
+    },
+    "LSMBO/Brownotate": {
+      "archived": false,
+      "lastCommit": "2026-06-04",
+      "release": "1.4.0",
+      "releasedAt": "2026-06-04"
+    },
+    "malovannaya-lab/gpgrouper": {
+      "archived": false,
+      "lastCommit": "2018-09-14",
+      "release": null,
+      "releasedAt": null
+    },
+    "MannLabs/alphapept": {
+      "archived": false,
+      "lastCommit": "2024-04-19",
+      "release": "v0.5.0",
+      "releasedAt": "2023-05-22"
+    },
+    "MannLabs/alphapeptdeep": {
+      "archived": false,
+      "lastCommit": "2026-07-30",
+      "release": "v1.5.1",
+      "releasedAt": "2026-07-30"
+    },
+    "MannLabs/alphapeptstats": {
+      "archived": false,
+      "lastCommit": "2025-11-12",
+      "release": "v0.7.2",
+      "releasedAt": "2025-11-06"
+    },
+    "MannLabs/alphapepttools": {
+      "archived": false,
+      "lastCommit": "2026-11-19",
+      "release": "v0.5.0",
+      "releasedAt": "2026-11-13"
+    },
+    "MannLabs/alphatims": {
+      "archived": false,
+      "lastCommit": "2026-06-03",
+      "release": "v1.1.1",
+      "releasedAt": "2026-06-03"
+    },
+    "MannLabs/CKG": {
+      "archived": false,
+      "lastCommit": "2025-09-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "MannLabs/directlfq": {
+      "archived": false,
+      "lastCommit": "2026-07-15",
+      "release": "v0.3.3",
+      "releasedAt": "2025-11-17"
+    },
+    "MannLabs/OmicLearn": {
+      "archived": false,
+      "lastCommit": "2024-06-10",
+      "release": "v1.4",
+      "releasedAt": "2023-05-10"
+    },
+    "marjanfaizi/MSModDetector": {
+      "archived": false,
+      "lastCommit": "2023-06-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "markmipt/biosaur2": {
+      "archived": false,
+      "lastCommit": "2026-10-22",
+      "release": "v0.3.4",
+      "releasedAt": "2026-10-12"
+    },
+    "markmipt/scavager": {
+      "archived": false,
+      "lastCommit": "2026-09-11",
+      "release": "v0.2.14",
+      "releasedAt": "2025-10-16"
+    },
+    "marseille-proteomique/DIAgui": {
+      "archived": false,
+      "lastCommit": "2026-07-15",
+      "release": "v1.4.10",
+      "releasedAt": "2026-03-03"
+    },
+    "martinry/ProteoMill": {
+      "archived": false,
+      "lastCommit": "2022-04-28",
+      "release": null,
+      "releasedAt": null
+    },
+    "MAS-LNBio/typic": {
+      "archived": false,
+      "lastCommit": "2022-11-22",
+      "release": null,
+      "releasedAt": null
+    },
+    "MASHUOA/HiTMaP": {
+      "archived": false,
+      "lastCommit": "2026-09-28",
+      "release": "1.0.1",
+      "releasedAt": "2021-04-25"
+    },
+    "mateuslab-prot/NovoTax": {
+      "archived": false,
+      "lastCommit": "2026-10-28",
+      "release": "v1.2.0",
+      "releasedAt": "2026-10-28"
+    },
+    "mathiaskalxdorf/IceR": {
+      "archived": false,
+      "lastCommit": "2022-07-30",
+      "release": "0.9.9",
+      "releasedAt": "2021-03-29"
+    },
+    "Matrisome/MatrisomeAnalyzeR": {
+      "archived": false,
+      "lastCommit": "2024-07-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "matsui-lab/glycoTraitR": {
+      "archived": false,
+      "lastCommit": "2026-07-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "MatteoLacki/masstodon": {
+      "archived": false,
+      "lastCommit": "2020-03-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "mblanzillotti/Proteo-SAFARI": {
+      "archived": false,
+      "lastCommit": "2024-11-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "medbioinf/pia": {
+      "archived": false,
+      "lastCommit": "2026-05-26",
+      "release": "1.5.9",
+      "releasedAt": "2026-05-26"
+    },
+    "mfitzp/padua": {
+      "archived": false,
+      "lastCommit": "2019-03-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "mgerault/optTMT": {
+      "archived": false,
+      "lastCommit": "2025-11-13",
+      "release": "v1.1",
+      "releasedAt": "2025-06-19"
+    },
+    "mgtools/MetaProD": {
+      "archived": false,
+      "lastCommit": "2025-11-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "mhoopmann/kojak": {
+      "archived": false,
+      "lastCommit": "2024-11-21",
+      "release": "2.1.0",
+      "releasedAt": "2024-03-28"
+    },
+    "miaecle/PB-Net": {
+      "archived": false,
+      "lastCommit": "2021-07-13",
+      "release": null,
+      "releasedAt": null
+    },
+    "michaelmarty/UniDec": {
+      "archived": false,
+      "lastCommit": "2026-11-16",
+      "release": "v.9.0.2",
+      "releasedAt": "2026-11-13"
+    },
+    "miinslin/ProteoStorm": {
+      "archived": false,
+      "lastCommit": "2023-07-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "Millchmaedchen/Eatomics": {
+      "archived": false,
+      "lastCommit": "2020-09-03",
+      "release": null,
+      "releasedAt": null
+    },
+    "mlocardpaulet/VisioProt-MS": {
+      "archived": false,
+      "lastCommit": "2026-10-30",
+      "release": "v2.2",
+      "releasedAt": "2020-07-03"
+    },
+    "mobiusklein/glycresoft": {
+      "archived": false,
+      "lastCommit": "2025-09-15",
+      "release": "v0.4.0",
+      "releasedAt": "2020-04-20"
+    },
+    "mobiusklein/glypy": {
+      "archived": false,
+      "lastCommit": "2025-05-22",
+      "release": "v0.12.1",
+      "releasedAt": "2018-05-13"
+    },
+    "mobiusklein/psims": {
+      "archived": false,
+      "lastCommit": "2026-08-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "MoTrPAC/motrpac-proteomics-pipeline": {
+      "archived": false,
+      "lastCommit": "2026-08-26",
+      "release": "v1.4.0",
+      "releasedAt": "2026-08-26"
+    },
+    "mpc-bioinformatics/ProtGraph": {
+      "archived": false,
+      "lastCommit": "2026-09-07",
+      "release": "0.3.13",
+      "releasedAt": "2026-09-07"
+    },
+    "MPUSP/snakemake-ms-proteomics": {
+      "archived": false,
+      "lastCommit": "2026-09-25",
+      "release": "v1.1.1",
+      "releasedAt": "2026-09-25"
+    },
+    "MRCIEU/epigraphdb-pqtl": {
+      "archived": false,
+      "lastCommit": "2021-07-03",
+      "release": null,
+      "releasedAt": null
+    },
+    "MSGFPlus/msgfplus": {
+      "archived": false,
+      "lastCommit": "2026-03-26",
+      "release": "v2024.03.26",
+      "releasedAt": "2024-03-26"
+    },
+    "msproteomicstools/msproteomicstools": {
+      "archived": false,
+      "lastCommit": "2021-10-12",
+      "release": "v0.5.0",
+      "releasedAt": "2016-11-01"
+    },
+    "mwalzer/TopDownApp": {
+      "archived": false,
+      "lastCommit": "2023-07-27",
+      "release": null,
+      "releasedAt": null
+    },
+    "mwang87/GNPS_LCMSDashboard": {
+      "archived": false,
+      "lastCommit": "2026-09-02",
+      "release": "0.62",
+      "releasedAt": "2023-10-02",
+      "movedTo": "Wang-Bioinformatics-Lab/GNPS_LCMSDashboard"
+    },
+    "mwgrassgreen/RobNorm": {
+      "archived": false,
+      "lastCommit": "2022-07-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "nadavbra/protein_bert": {
+      "archived": false,
+      "lastCommit": "2026-04-07",
+      "release": null,
+      "releasedAt": null
+    },
+    "NCIP/prot-express": {
+      "archived": true,
+      "lastCommit": "2026-06-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "Nesvilab/DIA-Umpire": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v2.2.8",
+      "releasedAt": "2022-06-08"
+    },
+    "Nesvilab/IonQuant": {
+      "archived": false,
+      "lastCommit": "2026-01-13",
+      "release": null,
+      "releasedAt": null
+    },
+    "Nesvilab/MSBooster": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "v1.3.31",
+      "releasedAt": "2025-09-11"
+    },
+    "Nesvilab/PD-Nodes": {
+      "archived": false,
+      "lastCommit": "2024-04-20",
+      "release": "2.0",
+      "releasedAt": "2023-11-10"
+    },
+    "Nesvilab/PTM-Shepherd": {
+      "archived": false,
+      "lastCommit": "2024-05-29",
+      "release": "v2.0.5",
+      "releasedAt": "2023-04-25"
+    },
+    "nf-core/proteomicslfq": {
+      "archived": true,
+      "lastCommit": "2025-01-13",
+      "release": "1.0.0",
+      "releasedAt": "2020-10-19"
+    },
+    "NIH-CARD/ProtPipe": {
+      "archived": false,
+      "lastCommit": "2025-04-25",
+      "release": null,
+      "releasedAt": null
+    },
+    "nkdailingyun/mineCETSA": {
+      "archived": false,
+      "lastCommit": "2021-02-20",
+      "release": "v1.1.1",
+      "releasedAt": "2023-02-09"
+    },
+    "Noble-Lab/Carafe": {
+      "archived": false,
+      "lastCommit": "2026-10-24",
+      "release": "v2.2.0",
+      "releasedAt": "2026-06-19"
+    },
+    "Noble-Lab/casanovo": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "v5.2.2",
+      "releasedAt": "2026-11-24"
+    },
+    "northomics/pepFunk": {
+      "archived": false,
+      "lastCommit": "2022-06-01",
+      "release": "v1.0",
+      "releasedAt": "2021-01-26"
+    },
+    "nurmians/StructureMapper": {
+      "archived": false,
+      "lastCommit": "2018-02-20",
+      "release": "1.0",
+      "releasedAt": "2018-03-02"
+    },
+    "nwamsley1/Pioneer.jl": {
+      "archived": false,
+      "lastCommit": "2026-11-19",
+      "release": "v0.13.0",
+      "releasedAt": "2026-11-18"
+    },
+    "OmarArias-Gaguancela/QuickProt": {
+      "archived": false,
+      "lastCommit": "2025-06-05",
+      "release": null,
+      "releasedAt": null
+    },
+    "OmicsMining/ExpressVis-docker": {
+      "archived": false,
+      "lastCommit": "2022-05-20",
+      "release": null,
+      "releasedAt": null
+    },
+    "OpenMS/pyopenms_viz": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "v1.2.0",
+      "releasedAt": "2026-09-10"
+    },
+    "orsburn/DIDARSCPQC": {
+      "archived": false,
+      "lastCommit": "2023-09-11",
+      "release": "Publication",
+      "releasedAt": "2022-10-27"
+    },
+    "OrsburnLab-Pitt/SCPViz": {
+      "archived": false,
+      "lastCommit": "2026-04-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "OUWuLab/TheDeuteriumCalculator": {
+      "archived": false,
+      "lastCommit": "2023-02-16",
+      "release": "v1.3.0",
+      "releasedAt": "2022-12-14"
+    },
+    "PayneLab/nifty": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "PayneLab/ProteomicsEducation": {
+      "archived": false,
+      "lastCommit": "2026-01-20",
+      "release": null,
+      "releasedAt": null
+    },
+    "pcdslab/SpeCollate": {
+      "archived": false,
+      "lastCommit": "2026-03-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "peptideforest/peptideForest": {
+      "archived": false,
+      "lastCommit": "2025-09-11",
+      "release": "v3.1.1",
+      "releasedAt": "2025-09-11"
+    },
+    "percolator/percolator": {
+      "archived": false,
+      "lastCommit": "2026-11-19",
+      "release": "rel-4-00-01",
+      "releasedAt": "2026-11-20"
+    },
+    "pFindStudio/pDeepXL": {
+      "archived": false,
+      "lastCommit": "2021-02-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "pFindStudio/pFind3": {
+      "archived": false,
+      "lastCommit": "2026-01-06",
+      "release": "v3.2.3",
+      "releasedAt": "2026-01-05"
+    },
+    "pFindStudio/pGlyco3": {
+      "archived": false,
+      "lastCommit": "2025-02-14",
+      "release": "pGlyco3.1",
+      "releasedAt": "2024-02-05"
+    },
+    "pFindStudio/pLink2": {
+      "archived": false,
+      "lastCommit": "2025-01-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "pfizer-opensource/CoSpred": {
+      "archived": false,
+      "lastCommit": "2025-06-22",
+      "release": null,
+      "releasedAt": null
+    },
+    "PGB-LIV/mzidlib": {
+      "archived": false,
+      "lastCommit": "2022-05-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "PHOENIXcenter/deeprtalign": {
+      "archived": false,
+      "lastCommit": "2023-12-06",
+      "release": "v1.2.2",
+      "releasedAt": "2023-12-06"
+    },
+    "pirovc/dudes": {
+      "archived": false,
+      "lastCommit": "2025-09-15",
+      "release": "v0.10.0",
+      "releasedAt": "2024-02-22"
+    },
+    "PlantProteomes/SpectiCal": {
+      "archived": false,
+      "lastCommit": "2026-03-31",
+      "release": null,
+      "releasedAt": null
+    },
+    "pmartR/PMart_ShinyApp": {
+      "archived": false,
+      "lastCommit": "2026-10-05",
+      "release": null,
+      "releasedAt": null
+    },
+    "pmartR/pmartR": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v2.5.1",
+      "releasedAt": "2025-10-22"
+    },
+    "PNNL-Comp-Mass-Spec/DeconTools": {
+      "archived": false,
+      "lastCommit": "2025-10-23",
+      "release": "v1.1.8658",
+      "releasedAt": "2023-09-15"
+    },
+    "PNNL-Comp-Mass-Spec/Informed-Proteomics": {
+      "archived": false,
+      "lastCommit": "2022-10-05",
+      "release": "v1.1.8305",
+      "releasedAt": "2022-09-27"
+    },
+    "PNNL-Comp-Mass-Spec/Protein-Digestion-Simulator": {
+      "archived": false,
+      "lastCommit": "2026-05-27",
+      "release": "v2.4.8937",
+      "releasedAt": "2024-06-21"
+    },
+    "PNNL-Comp-Mass-Spec/TopPICR": {
+      "archived": false,
+      "lastCommit": "2025-01-21",
+      "release": "V0.0.7",
+      "releasedAt": "2025-01-21"
+    },
+    "PNNL-HubMAP-Proteoform-Suite/IsoMatchMS": {
+      "archived": false,
+      "lastCommit": "2026-02-12",
+      "release": "v0.1.0.1",
+      "releasedAt": "2023-08-01"
+    },
+    "PNNL-m-q/mza": {
+      "archived": false,
+      "lastCommit": "2024-11-16",
+      "release": "v1.26.03.24",
+      "releasedAt": "2026-03-25"
+    },
+    "pnnl-predictive-phenomics/DancePartner": {
+      "archived": false,
+      "lastCommit": "2026-05-18",
+      "release": "v1.2.0",
+      "releasedAt": "2026-05-18"
+    },
+    "PNNL-Predictive-Phenomics/ProteoMeter": {
+      "archived": false,
+      "lastCommit": "2026-07-30",
+      "release": "v0.5.0",
+      "releasedAt": "2026-07-30"
+    },
+    "pnnl/IonToolPack": {
+      "archived": false,
+      "lastCommit": "2026-02-10",
+      "release": "v1.26.02.10",
+      "releasedAt": "2026-02-10"
+    },
+    "PostoenkoVI/IQMMA": {
+      "archived": false,
+      "lastCommit": "2025-11-19",
+      "release": null,
+      "releasedAt": null
+    },
+    "Power-Quant/pGlycoQuant": {
+      "archived": false,
+      "lastCommit": "2022-11-08",
+      "release": "pQuant/pGlycoQuant_v202401",
+      "releasedAt": "2024-01-08"
+    },
+    "PRIDE-Archive/pride-inspector": {
+      "archived": true,
+      "lastCommit": "2022-08-11",
+      "release": "pride-inspector-2.5.2",
+      "releasedAt": "2016-05-17"
+    },
+    "ProGenNo/ProHap": {
+      "archived": false,
+      "lastCommit": "2025-06-19",
+      "release": "v1.1",
+      "releasedAt": "2024-07-16"
+    },
+    "programmablebio/ptm-mamba": {
+      "archived": false,
+      "lastCommit": "2025-05-29",
+      "release": null,
+      "releasedAt": null
+    },
+    "prolfqua/prolfquapp": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "2.0.10",
+      "releasedAt": "2026-02-16"
+    },
+    "Protea-Glycosciences/GlyComboCLI": {
+      "archived": false,
+      "lastCommit": "2026-11-03",
+      "release": "1.0.0",
+      "releasedAt": "2026-08-21"
+    },
+    "proteomicsunitcrg/qcloud2-pipeline": {
+      "archived": false,
+      "lastCommit": "2026-10-20",
+      "release": "frozen-2026-10",
+      "releasedAt": "2026-10-20"
+    },
+    "proteomicsyates/PINT": {
+      "archived": false,
+      "lastCommit": "2024-08-06",
+      "release": null,
+      "releasedAt": null
+    },
+    "PurcellLab/MHCpLogics": {
+      "archived": false,
+      "lastCommit": "2024-03-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "pyQms/pyqms": {
+      "archived": false,
+      "lastCommit": "2022-07-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "Ran485/STAVER": {
+      "archived": false,
+      "lastCommit": "2024-02-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "riley-research/GlycoDiveR": {
+      "archived": false,
+      "lastCommit": "2026-10-30",
+      "release": "v1.3.0",
+      "releasedAt": "2026-06-18"
+    },
+    "riley-research/GlyCounter": {
+      "archived": false,
+      "lastCommit": "2026-11-03",
+      "release": "v1.2.4",
+      "releasedAt": "2026-11-03"
+    },
+    "rki-mf2/MegaPX": {
+      "archived": false,
+      "lastCommit": "2026-11-21",
+      "release": "v.1.0.0",
+      "releasedAt": "2025-11-16"
+    },
+    "Roestlab/DIAlignR": {
+      "archived": false,
+      "lastCommit": "2021-02-24",
+      "release": "v1.1.2",
+      "releasedAt": "2019-12-15"
+    },
+    "Roestlab/DrawAlignR": {
+      "archived": false,
+      "lastCommit": "2020-04-09",
+      "release": "v1.0.1",
+      "releasedAt": "2020-04-09"
+    },
+    "Roestlab/massdash": {
+      "archived": false,
+      "lastCommit": "2026-04-28",
+      "release": "v0.1.1",
+      "releasedAt": "2025-12-11"
+    },
+    "ronalabrcns/FragNFlow": {
+      "archived": false,
+      "lastCommit": "2025-09-20",
+      "release": "v2.0.0",
+      "releasedAt": "2025-09-23"
+    },
+    "Roth-Lab/SpatialSort": {
+      "archived": false,
+      "lastCommit": "2022-05-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "rr-2/PeptideRanger": {
+      "archived": false,
+      "lastCommit": "2023-05-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "russelllab/wesa": {
+      "archived": false,
+      "lastCommit": "2026-10-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "rusteomics/mzcore": {
+      "archived": false,
+      "lastCommit": "2026-11-20",
+      "release": "mzident-0.2.1",
+      "releasedAt": "2026-08-04"
+    },
+    "ryip10903/TeaProt": {
+      "archived": false,
+      "lastCommit": "2022-06-28",
+      "release": null,
+      "releasedAt": null
+    },
+    "saizhanglab/AART": {
+      "archived": false,
+      "lastCommit": "2026-09-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "SamueldelaCamaraFuentes/TraianProt": {
+      "archived": false,
+      "lastCommit": "2026-07-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "sandipchatterjee/blazmass_compil": {
+      "archived": false,
+      "lastCommit": "2016-04-14",
+      "release": "0.983m",
+      "releasedAt": "2015-06-28"
+    },
+    "sarahsamorodnitsky/SPOT": {
+      "archived": false,
+      "lastCommit": "2024-09-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "SchweppeLab/Corona": {
+      "archived": false,
+      "lastCommit": "2026-06-18",
+      "release": "Corona_v1.0.2",
+      "releasedAt": "2026-05-30"
+    },
+    "SchweppeLab/Nova": {
+      "archived": false,
+      "lastCommit": "2026-10-07",
+      "release": "v1.1.0",
+      "releasedAt": "2026-10-07"
+    },
+    "sebastian-gregoricchio/DEprot": {
+      "archived": false,
+      "lastCommit": "2026-09-22",
+      "release": "2.0.0",
+      "releasedAt": "2026-08-10"
+    },
+    "SebVaca/Avant_garde": {
+      "archived": false,
+      "lastCommit": "2021-05-07",
+      "release": null,
+      "releasedAt": null
+    },
+    "shawn-peng/xlms": {
+      "archived": false,
+      "lastCommit": "2024-05-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "shg018/MAGMa": {
+      "archived": false,
+      "lastCommit": "2024-08-26",
+      "release": null,
+      "releasedAt": null
+    },
+    "SimpleNumber/HUMOS": {
+      "archived": false,
+      "lastCommit": "2025-03-10",
+      "release": "v1.1",
+      "releasedAt": "2023-05-26"
+    },
+    "SlavovLab/DART-ID": {
+      "archived": false,
+      "lastCommit": "2025-03-17",
+      "release": "v2.0.7",
+      "releasedAt": "2019-05-06"
+    },
+    "SlavovLab/DO-MS": {
+      "archived": false,
+      "lastCommit": "2026-05-03",
+      "release": "v2.1.0",
+      "releasedAt": "2024-07-18"
+    },
+    "slimsuite/SLiMSuite": {
+      "archived": false,
+      "lastCommit": "2024-09-19",
+      "release": "v1.12.0",
+      "releasedAt": "2024-09-19"
+    },
+    "smdb21/PACOM": {
+      "archived": false,
+      "lastCommit": "2022-03-16",
+      "release": "v1.89",
+      "releasedAt": "2022-03-16"
+    },
+    "smith-chem-wisc/FlashLFQ": {
+      "archived": false,
+      "lastCommit": "2026-11-11",
+      "release": "2.1.5",
+      "releasedAt": "2026-10-02"
+    },
+    "smith-chem-wisc/MetaMorpheus": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "1.1.15",
+      "releasedAt": "2026-11-21"
+    },
+    "smith-chem-wisc/ProteaseGuru": {
+      "archived": false,
+      "lastCommit": "2026-11-20",
+      "release": "1.0.0",
+      "releasedAt": "2026-11-20"
+    },
+    "smith-chem-wisc/ProteoformSuite": {
+      "archived": false,
+      "lastCommit": "2023-03-15",
+      "release": "0.4.1",
+      "releasedAt": "2021-03-17"
+    },
+    "snijderlab/annotator": {
+      "archived": false,
+      "lastCommit": "2026-10-29",
+      "release": "v1.2.1",
+      "releasedAt": "2025-09-01"
+    },
+    "sokrypton/ColabFold": {
+      "archived": false,
+      "lastCommit": "2026-11-09",
+      "release": "v1.6.3",
+      "releasedAt": "2026-09-14"
+    },
+    "sor8sh/SPEQ": {
+      "archived": false,
+      "lastCommit": "2025-03-09",
+      "release": null,
+      "releasedAt": null
+    },
+    "soyoungryu/MetaMSD": {
+      "archived": false,
+      "lastCommit": "2021-01-29",
+      "release": "v1.0",
+      "releasedAt": "2020-05-11"
+    },
+    "SSPuliasis/ProtView": {
+      "archived": false,
+      "lastCommit": "2023-08-26",
+      "release": "v1.0.6",
+      "releasedAt": "2023-08-26"
+    },
+    "stanfill/QC-ART": {
+      "archived": false,
+      "lastCommit": "2018-01-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "statisticalbiotechnology/quandenser": {
+      "archived": false,
+      "lastCommit": "2022-08-20",
+      "release": "rel-0-03-2",
+      "releasedAt": "2022-08-20"
+    },
+    "statisticalbiotechnology/triqler": {
+      "archived": false,
+      "lastCommit": "2026-08-19",
+      "release": "rel-0-09-2",
+      "releasedAt": "2026-08-19"
+    },
+    "statOmics/msqrob2PTMpaper": {
+      "archived": false,
+      "lastCommit": "2023-06-09",
+      "release": null,
+      "releasedAt": null
+    },
+    "SteenOmicsLab/FLEXIQuantLF": {
+      "archived": false,
+      "lastCommit": "2020-06-03",
+      "release": "v1.0.0",
+      "releasedAt": "2020-04-06"
+    },
+    "SteenOmicsLab/multiFLEX-LF": {
+      "archived": false,
+      "lastCommit": "2022-04-06",
+      "release": "v1.1.0",
+      "releasedAt": "2022-04-06"
+    },
+    "stemicha/SpectroPipeR": {
+      "archived": false,
+      "lastCommit": "2026-06-01",
+      "release": "v0.5.1",
+      "releasedAt": "2026-06-01"
+    },
+    "stuchly/MetaMass": {
+      "archived": false,
+      "lastCommit": "2019-11-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "Sun-GlycoLab/StrucGAP": {
+      "archived": false,
+      "lastCommit": "2026-08-04",
+      "release": "v1.1.4",
+      "releasedAt": "2026-02-08"
+    },
+    "Sun-GlycoLab/StrucGP": {
+      "archived": false,
+      "lastCommit": "2021-05-18",
+      "release": "v1.1.1",
+      "releasedAt": "2022-05-12"
+    },
+    "taiyunkim/QCMAP": {
+      "archived": false,
+      "lastCommit": "2019-04-30",
+      "release": null,
+      "releasedAt": null
+    },
+    "TalusBio/nf-encyclopedia": {
+      "archived": false,
+      "lastCommit": "2023-06-12",
+      "release": "v1.1.0",
+      "releasedAt": "2023-04-12"
+    },
+    "Tao-su/Proteoform-predictor": {
+      "archived": false,
+      "lastCommit": "2025-01-16",
+      "release": null,
+      "releasedAt": null
+    },
+    "tariqdaouda/pyGeno": {
+      "archived": false,
+      "lastCommit": "2020-05-02",
+      "release": "1.3.1",
+      "releasedAt": "2017-10-11"
+    },
+    "Tarskin/LaCyTools": {
+      "archived": false,
+      "lastCommit": "2023-06-07",
+      "release": "v1.0.1",
+      "releasedAt": "2016-09-12"
+    },
+    "theGreatHerrLebert/ionmob": {
+      "archived": false,
+      "lastCommit": "2023-10-06",
+      "release": "v0.9.0-revision",
+      "releasedAt": "2023-06-24"
+    },
+    "theomargel/ProtE": {
+      "archived": false,
+      "lastCommit": "2026-10-29",
+      "release": "ProtE",
+      "releasedAt": "2026-06-03"
+    },
+    "toppic-suite/toplib": {
+      "archived": false,
+      "lastCommit": "2026-10-16",
+      "release": "v2.0.2",
+      "releasedAt": "2026-10-20"
+    },
+    "toppic-suite/toprepo": {
+      "archived": false,
+      "lastCommit": "2026-08-31",
+      "release": "v1.2.1",
+      "releasedAt": "2026-08-31"
+    },
+    "touzet/pampa": {
+      "archived": false,
+      "lastCommit": "2026-07-07",
+      "release": "2.0",
+      "releasedAt": "2025-07-01"
+    },
+    "tsutatsuta/rdeamidation": {
+      "archived": false,
+      "lastCommit": "2025-11-19",
+      "release": "v1.0.1",
+      "releasedAt": "2025-11-19"
+    },
+    "tvpham/iq": {
+      "archived": false,
+      "lastCommit": "2026-11-19",
+      "release": "pureR",
+      "releasedAt": "2022-04-27"
+    },
+    "tvpham/msproteomics": {
+      "archived": false,
+      "lastCommit": "2025-03-10",
+      "release": null,
+      "releasedAt": null
+    },
+    "UadKLab/CLIPPER-2.0": {
+      "archived": false,
+      "lastCommit": "2024-10-02",
+      "release": null,
+      "releasedAt": null
+    },
+    "uclahs-cds/package-moPepGen": {
+      "archived": false,
+      "lastCommit": "2025-11-06",
+      "release": "v1.4.6",
+      "releasedAt": "2025-05-21"
+    },
+    "uct-cbio/proteomics-pipelines": {
+      "archived": false,
+      "lastCommit": "2024-12-31",
+      "release": "v1.9.4",
+      "releasedAt": "2022-02-05"
+    },
+    "UKHD-NP/proteopy": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "umutcakir/chimsource": {
+      "archived": false,
+      "lastCommit": "2026-04-29",
+      "release": "v0.1.3",
+      "releasedAt": "2025-08-19"
+    },
+    "UND-Wanglab/SMAP": {
+      "archived": false,
+      "lastCommit": "2021-12-10",
+      "release": null,
+      "releasedAt": null
+    },
+    "ursgal/ursgal": {
+      "archived": false,
+      "lastCommit": "2022-07-08",
+      "release": null,
+      "releasedAt": null
+    },
+    "usiGrabber/usiGrabber": {
+      "archived": false,
+      "lastCommit": "2026-03-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "varjolab/Proteogyver": {
+      "archived": false,
+      "lastCommit": "2026-01-08",
+      "release": "v1.5.4",
+      "releasedAt": "2025-12-19"
+    },
+    "vdemichev/DiaNN": {
+      "archived": false,
+      "lastCommit": "2026-11-24",
+      "release": "2.0",
+      "releasedAt": "2025-01-29"
+    },
+    "verilylifesciences/deepmass": {
+      "archived": true,
+      "lastCommit": "2021-11-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "Villen-Lab/pyAscore": {
+      "archived": false,
+      "lastCommit": "2023-12-15",
+      "release": "v1.0.1",
+      "releasedAt": "2023-12-15"
+    },
+    "Vitek-Lab/MSstatsShiny": {
+      "archived": false,
+      "lastCommit": "2026-11-21",
+      "release": null,
+      "releasedAt": null
+    },
+    "Vitek-Lab/MSstatsTMT": {
+      "archived": false,
+      "lastCommit": "2026-10-05",
+      "release": null,
+      "releasedAt": null
+    },
+    "Vitek-Lab/MSstatsWeightedSummary": {
+      "archived": false,
+      "lastCommit": "2026-03-20",
+      "release": "v0.9.6",
+      "releasedAt": "2025-01-16"
+    },
+    "vsegurar/DeepMSPeptide": {
+      "archived": false,
+      "lastCommit": "2019-08-09",
+      "release": null,
+      "releasedAt": null
+    },
+    "wangshisheng/PTMoreR": {
+      "archived": false,
+      "lastCommit": "2026-05-23",
+      "release": null,
+      "releasedAt": null
+    },
+    "wenbostar/PDV": {
+      "archived": false,
+      "lastCommit": "2026-09-22",
+      "release": "v2.7.0",
+      "releasedAt": "2026-08-14"
+    },
+    "wenbostar/proteoQC": {
+      "archived": false,
+      "lastCommit": "2020-11-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "wfondrie/mokapot": {
+      "archived": false,
+      "lastCommit": "2026-05-30",
+      "release": "v0.10.0",
+      "releasedAt": "2023-09-11"
+    },
+    "wfondrie/ppx": {
+      "archived": false,
+      "lastCommit": "2025-06-19",
+      "release": "v1.5.0",
+      "releasedAt": "2025-06-19"
+    },
+    "whisperH/ProteoNet": {
+      "archived": false,
+      "lastCommit": "2024-09-18",
+      "release": null,
+      "releasedAt": null
+    },
+    "wilhelm-lab/dlomix": {
+      "archived": false,
+      "lastCommit": "2026-11-12",
+      "release": "v0.4.0",
+      "releasedAt": "2026-11-12"
+    },
+    "wilhelm-lab/oktoberfest": {
+      "archived": false,
+      "lastCommit": "2026-11-20",
+      "release": "v1.0.0",
+      "releasedAt": "2026-11-04"
+    },
+    "WLYLab/PepFormer": {
+      "archived": false,
+      "lastCommit": "2021-03-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "wombat-p/WOMBAT-Pipelines": {
+      "archived": false,
+      "lastCommit": "2025-06-04",
+      "release": "0.9.12",
+      "releasedAt": "2025-05-19"
+    },
+    "wtsi-proteomics/DecoyPYrat": {
+      "archived": false,
+      "lastCommit": "2019-10-29",
+      "release": null,
+      "releasedAt": null
+    },
+    "wupengomics/PASS": {
+      "archived": false,
+      "lastCommit": "2019-04-29",
+      "release": null,
+      "releasedAt": null
+    },
+    "xomicsdatascience/pscs_api": {
+      "archived": false,
+      "lastCommit": "2025-07-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "XuejiangGuo/DeepSCP": {
+      "archived": false,
+      "lastCommit": "2023-10-19",
+      "release": null,
+      "releasedAt": null
+    },
+    "YanFuGroup/DiNovo": {
+      "archived": false,
+      "lastCommit": "2026-03-28",
+      "release": "v1.5.0-release",
+      "releasedAt": "2026-03-15"
+    },
+    "yeastrc/proxl-web-app": {
+      "archived": false,
+      "lastCommit": "2026-11-05",
+      "release": "v3.2.1",
+      "releasedAt": "2026-11-05"
+    },
+    "YiCITI/PhosSight": {
+      "archived": false,
+      "lastCommit": "2026-05-28",
+      "release": null,
+      "releasedAt": null
+    },
+    "YixinShiProteomics/softHybridImpute": {
+      "archived": false,
+      "lastCommit": "2026-05-22",
+      "release": null,
+      "releasedAt": null
+    },
+    "yjthu/obaDIA": {
+      "archived": false,
+      "lastCommit": "2021-03-09",
+      "release": null,
+      "releasedAt": null
+    },
+    "YuLab-SMU/clusterProfiler": {
+      "archived": false,
+      "lastCommit": "2026-11-21",
+      "release": null,
+      "releasedAt": null
+    },
+    "Yuqiu-rgb/ProtSyntax": {
+      "archived": false,
+      "lastCommit": "2026-09-27",
+      "release": "1",
+      "releasedAt": "2026-08-04"
+    },
+    "yuyiwen-yiyuwen/Disc_Hub": {
+      "archived": false,
+      "lastCommit": "2025-08-01",
+      "release": null,
+      "releasedAt": null
+    },
+    "yyi17/DeepGlyco": {
+      "archived": false,
+      "lastCommit": "2024-02-20",
+      "release": "1.0.0",
+      "releasedAt": "2024-02-20"
+    },
+    "Zeirdo/TopMGFast": {
+      "archived": false,
+      "lastCommit": "2023-03-15",
+      "release": null,
+      "releasedAt": null
+    },
+    "Zeirdo/TopMGQuant": {
+      "archived": false,
+      "lastCommit": "2024-12-24",
+      "release": null,
+      "releasedAt": null
+    },
+    "zfyuan/EpiProfile2.0_Family": {
+      "archived": false,
+      "lastCommit": "2025-02-04",
+      "release": null,
+      "releasedAt": null
+    },
+    "ZiluYe/Glyco-DIA": {
+      "archived": false,
+      "lastCommit": "2022-11-02",
+      "release": null,
+      "releasedAt": null
+    },
+    "zimmerlab/MS-EmpiRe": {
+      "archived": false,
+      "lastCommit": "2020-02-11",
+      "release": null,
+      "releasedAt": null
+    },
+    "zqq121017/PEARL": {
+      "archived": false,
+      "lastCommit": "2026-03-31",
+      "release": "1.0",
+      "releasedAt": "2026-04-29"
+    }
+  },
+  "missing": []
+}

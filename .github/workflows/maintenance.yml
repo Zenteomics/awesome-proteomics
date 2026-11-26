@@ -1,0 +1,107 @@
+name: Maintenance
+
+# Weekly upkeep that needs the network: repository facts for the site, and a link check of
+# the list. Neither runs on pull requests, so no contributed code ever runs with a write token.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+
+jobs:
+  repo-facts:
+    name: Refresh repository facts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read Node version
+        id: toolchain
+        run: echo "node=$(sed -nE 's/^node = \{ version = "([0-9.]+)".*/\1/p' site/mise.toml)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.toolchain.outputs.node }}
+
+      # The script has no dependencies; it reads README.md and calls the GitHub GraphQL API.
+      - name: Fetch archived state, last commit and latest release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node site/scripts/repo-meta.mjs --report "$RUNNER_TEMP/report.md"
+
+      # Only the dates of the check changed: nothing to propose.
+      - name: Detect changes
+        id: diff
+        run: |
+          if git diff --numstat -I '"checked"' -- site/src/data/repo-meta.json | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/repo-facts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add site/src/data/repo-meta.json
+          git commit -m "chore: refresh repository facts"
+          git push --force origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --head "$BRANCH" --title "chore: refresh repository facts" --body-file "$RUNNER_TEMP/report.md"
+          fi
+
+  links:
+    name: Check links in the list
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config site/lychee.toml --no-progress
+            README.md 'guides/*.md' 'workflows/*.md' CONTRIBUTING.md GOVERNANCE.md
+          output: ${{ runner.temp }}/links.md
+          fail: false
+
+      # One standing issue holds the latest report; it is reopened when links break again.
+      - name: Update the broken-links issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Broken links in the list"
+        run: |
+          number=$(gh issue list --state all --search "in:title \"$TITLE\"" --json number,title -q ".[] | select(.title == env.TITLE) | .number" | head -1)
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/links.md"
+            gh issue reopen "$number" 2>/dev/null || true
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/links.md"
+          fi

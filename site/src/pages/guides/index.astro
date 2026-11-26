@@ -1,0 +1,6 @@
+---
+import ArticleIndex from "../../components/ArticleIndex.astro"
+import { getGuides } from "../../lib/docs"
+---
+
+<ArticleIndex kind="guides" articles={getGuides()} />

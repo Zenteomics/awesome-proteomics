@@ -1,0 +1,84 @@
+---
+import "../styles/global.css"
+import { Font } from "astro:assets"
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import SearchPalette from "../components/SearchPalette.astro"
+import { ogImageFor } from "../lib/og"
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const {
+  title,
+  description = "A curated list of tools, resources, and knowledge for mass spectrometry-based proteomics, with guides and end-to-end workflows.",
+} = Astro.props
+
+const fullTitle = title === "Awesome Proteomics" ? title : `${title} | Awesome Proteomics`
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const ogPath = ogImageFor(Astro.url.pathname)
+const ogImage = new URL(ogPath, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Set the theme before CSS loads so the page never flashes the wrong one. -->
+    <script is:inline>
+      ;(function () {
+        let theme = null
+        try {
+          theme = localStorage.getItem("theme")
+        } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+        }
+        document.documentElement.setAttribute("data-theme", theme)
+      })()
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Awesome Proteomics" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={ogPath === "/og-image.png" ? "1280" : "1200"} />
+    <meta property="og:image:height" content={ogPath === "/og-image.png" ? "640" : "630"} />
+    <meta property="og:image:alt" content={`${title}, awesome-proteomics by Zenteomics`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Awesome Proteomics: changes"
+      href="/feed.xml"
+    />
+
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="skip-link">
+      Skip to main content
+    </a>
+    <Header />
+    <main class="flex-1" id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <SearchPalette />
+  </body>
+</html>

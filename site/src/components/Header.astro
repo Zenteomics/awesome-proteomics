@@ -1,0 +1,164 @@
+---
+import { GITHUB_REPO } from "../lib/repo"
+
+const links = [
+  { href: "/browse/", label: "Browse" },
+  { href: "/finder/", label: "Finder" },
+  { href: "/list/", label: "Sections" },
+  { href: "/guides/", label: "Guides" },
+  { href: "/workflows/", label: "Workflows" },
+  { href: "/contributing/", label: "Contribute" },
+]
+
+const { pathname } = Astro.url
+const isActive = (href: string) => pathname === href || pathname.startsWith(href)
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-surface/85 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <a href="/" class="flex items-center gap-2.5" aria-label="Awesome Proteomics home">
+      <img
+        src="/brand/awesome-proteomics-glyph-32.svg"
+        alt=""
+        width="32"
+        height="32"
+        class="theme-dark-only h-8 w-8"
+      />
+      <img
+        src="/brand/awesome-proteomics-glyph-32-light.svg"
+        alt=""
+        width="32"
+        height="32"
+        class="theme-light-only h-8 w-8"
+      />
+      <span class="font-mono text-sm font-medium tracking-tight whitespace-nowrap text-ink sm:text-[0.95rem]">
+        awesome<span class="text-accent">-</span>proteomics
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class="nav-link py-1" aria-current={isActive(l.href) ? "page" : undefined}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <a
+        href="/browse/"
+        data-palette-open
+        class="hidden h-9 items-center gap-2 rounded-lg border border-border-strong px-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink lg:flex"
+        aria-label="Search (Ctrl+K)"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="pr-6">Search…</span>
+        <kbd class="font-mono text-[0.7rem]">Ctrl K</kbd>
+      </a>
+      <a href="/browse/" data-palette-open class="icon-btn lg:hidden" aria-label="Search">
+        <svg
+          class="h-[1.15rem] w-[1.15rem]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
+        </svg>
+      </a>
+      <a href={GITHUB_REPO} class="icon-btn" aria-label="awesome-proteomics on GitHub">
+        <svg
+          class="h-[1.15rem] w-[1.15rem]"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
+        </svg>
+      </a>
+      <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme">
+        <svg
+          class="h-[1.15rem] w-[1.15rem]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path
+            stroke-linecap="round"
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          ></path>
+        </svg>
+      </button>
+      <details class="relative md:hidden">
+        <summary class="icon-btn cursor-pointer list-none" aria-label="Menu">
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </summary>
+        <nav class="card absolute right-0 mt-2 flex w-48 flex-col p-2" aria-label="Main (mobile)">
+          {links.map((l) => (
+            <a href={l.href} class="nav-link rounded-md px-3 py-2 hover:bg-accent-soft">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement
+  const toggle = document.getElementById("theme-toggle")
+  // The label names the theme a click switches to.
+  const label = () =>
+    toggle?.setAttribute(
+      "aria-label",
+      root.getAttribute("data-theme") === "light"
+        ? "Switch to dark theme"
+        : "Switch to light theme",
+    )
+  label()
+  toggle?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light"
+    root.setAttribute("data-theme", next)
+    label()
+    try {
+      localStorage.setItem("theme", next)
+    } catch {}
+  })
+
+  // The mobile menu closes on Escape and once a link is chosen.
+  const menu = document.querySelector<HTMLDetailsElement>("header details")
+  menu?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false
+      menu.querySelector("summary")?.focus()
+    }
+  })
+  menu
+    ?.querySelectorAll("nav a")
+    .forEach((a) => a.addEventListener("click", () => (menu.open = false)))
+</script>

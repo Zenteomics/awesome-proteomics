@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+import EntryFilter from "../components/EntryFilter.astro"
+import EntryItem from "../components/EntryItem.astro"
+import PageHeader from "../components/PageHeader.astro"
+import { filterTagCounts, getList } from "../lib/list"
+
+const { sections, entries } = getList()
+---
+
+<BaseLayout
+  title="Browse and search"
+  description={`Search and filter all ${entries.length} entries of Awesome Proteomics by name, description, interface, data type, status, and platform.`}
+>
+  <PageHeader
+    eyebrow="Browse"
+    title="Every entry, one page"
+    lead="Type to search names and descriptions. Combine tags to narrow down: a tag must match every chip you press. Filtered views keep their URL, so you can share them."
+  />
+  <div class="mx-auto max-w-6xl px-5 pt-8">
+    <EntryFilter
+      tags={[...filterTagCounts(getList().entries)]}
+      sections={sections.map((s) => ({ slug: s.slug, title: s.title, count: s.count }))}
+      total={entries.length}
+      placeholder="Search entries"
+      autofocus
+      views
+    >
+      {sections.map((s) => (
+        <section class="cv-auto mt-10" data-filter-group>
+          <h2 class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <a href={s.route} class="text-lg font-semibold text-ink hover:text-accent">
+              {s.title}
+            </a>
+            <span class="font-mono text-xs text-muted">{s.count}</span>
+          </h2>
+          <ul>
+            {entries
+              .filter((e) => e.sectionSlug === s.slug)
+              .map((e) => (
+                <EntryItem entry={e} showSection anchored={false} />
+              ))}
+          </ul>
+        </section>
+      ))}
+    </EntryFilter>
+  </div>
+</BaseLayout>

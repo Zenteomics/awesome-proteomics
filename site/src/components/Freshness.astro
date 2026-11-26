@@ -1,0 +1,33 @@
+---
+import { freshnessFlag } from "../lib/freshness"
+
+interface Props {
+  /** "Q2 2026" as written in the README. */
+  verified: string
+}
+
+const { verified } = Astro.props
+// Rendered for the build date; the script below moves it to the reader's date,
+// so a page built months ago does not keep calling a section current.
+const flag = freshnessFlag(verified, new Date())
+---
+
+<span
+  class="flag"
+  data-level={flag.level}
+  data-verified={verified}
+  title={`Last verified ${verified}`}
+>
+  {flag.text}
+</span>
+
+<script>
+  import { freshnessFlag } from "../lib/freshness"
+
+  const now = new Date()
+  for (const el of document.querySelectorAll<HTMLElement>(".flag[data-verified]")) {
+    const flag = freshnessFlag(el.dataset.verified!, now)
+    el.dataset.level = flag.level
+    el.textContent = flag.text
+  }
+</script>
