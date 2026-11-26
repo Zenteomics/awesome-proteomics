@@ -1486,6 +1486,8 @@ Three tracks: **list entries** (tools, resources), **mini-guides** (500-word foc
 
 To the extent possible under law, [Zenteomics](https://github.com/zenteomics) has waived all copyright and related or neighboring rights to this work.
 
+Two exceptions are not part of this dedication: the Zenteomics and Awesome Proteomics names and logos, including the files in `media/` and the website's brand files, are © Zenteomics, all rights reserved; and the [Code of Conduct](CODE_OF_CONDUCT.md) is adapted from the Contributor Covenant under CC BY-SA 4.0. Linked tools and resources keep their own licenses.
+
 ---
 
 <p align="center">

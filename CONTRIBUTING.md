@@ -72,6 +72,7 @@ The description is the hardest part to get right. It should be **technical, fact
 - Name specific capabilities, formats, or algorithms
 - No superlatives ("best", "fastest", "leading", "revolutionary")
 - No marketing copy. If it reads like an ad, rewrite it.
+- Write it in your own words. Do not paste a project's tagline, a paper's abstract, or vendor text (see [Licensing of contributions](#licensing-of-contributions)).
 - One sentence only. If you need two, the first one is your description.
 
 ### Choosing the right section
@@ -240,6 +241,7 @@ Before submitting your PR, confirm:
 - [ ]  For software: the repo shows signs of maintenance or has an established user base
 - [ ]  Entry is not already listed (checked cross-references too)
 - [ ]  Description is one line, factual, and follows the format guide
+- [ ]  Description is in my own words, and I dedicate my contribution under CC0
 - [ ]  Entry is in the correct section, alphabetically placed
 - [ ]  License marked: 🎓 free for academic use only, 💰 paid
 - [ ]  Vendor affiliation disclosed with `[Vendor Contributed]` header (if applicable)
@@ -275,6 +277,12 @@ AI tools (LLMs, code assistants, grammar checkers) are **allowed** for drafting 
 Reviewers and maintainers volunteer their time to keep this resource reliable. A well-reviewed submission, whether AI-assisted or not, respects that time. A submission with unchecked hallucinations or copy-pasted AI output creates extra work for everyone involved.
 
 AI is a drafting aid, not a contributor. The value of this list comes from expert human judgment: the kind of judgment that knows *why* Tool A is better than Tool B for a specific use case, not just that both exist.
+
+---
+
+## Licensing of Contributions
+
+By contributing, you dedicate your contribution to the public domain under [CC0 1.0](LICENSE), like the rest of the list. Contribute only text you wrote yourself or are free to dedicate this way: the waiver can only cover rights you hold. Changes to the [Code of Conduct](CODE_OF_CONDUCT.md) stay under its CC BY-SA 4.0 license.
 
 ---
 

@@ -30,6 +30,7 @@ Closes #___
 - [ ] For software: the repo shows signs of maintenance or has an established user base
 - [ ] Entry is not already listed (I checked cross-references too)
 - [ ] Description is one line, factual, and follows the [format guide](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#entry-format)
+- [ ] Description is in my own words, and I dedicate my contribution under [CC0](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#licensing-of-contributions)
 - [ ] Entry is placed in the correct section, alphabetically
 - [ ] Cross-references added for multi-category tools (if applicable)
 - [ ] License marked: 🎓 free for academic use only, 💰 paid
