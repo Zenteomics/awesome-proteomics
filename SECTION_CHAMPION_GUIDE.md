@@ -64,7 +64,7 @@ Before the community launch, the maintainer reaches out to researchers with deep
 
 After launch, anyone can volunteer to champion a section:
 
-1. Check whether the section already has an active champion. Look at the README or ask in GitHub Discussions.
+1. Check whether the section already has an active champion in the [Current Champions](./GOVERNANCE.md#current-champions) list, or ask in GitHub Discussions.
 2. Open an issue titled "Volunteer: Section Champion for [Section Name]" with a brief description of your background and why you are a good fit.
 3. The maintainer reviews the request and, if approved, walks you through the section's current state and any known gaps.
 
@@ -77,12 +77,12 @@ You do not need to be a professor or a senior researcher. What matters is that y
 New champions start with a **3-month warm-up period.** During this time:
 
 - You have all the responsibilities and review privileges of a full champion.
-- You are **not yet listed publicly** in the README as the section's champion.
+- You are **not yet listed publicly** as the section's champion.
 - The maintainer checks in informally to see how things are going.
 
-After 3 months of active participation (meeting the commitments above), the maintainer adds your name to the README as the section's champion.
+After 3 months of active participation (meeting the commitments above), the maintainer adds your name to the [Current Champions](./GOVERNANCE.md#current-champions) list.
 
-The warm-up period exists to protect both the project and you. For the project: a name on the README with no activity behind it sends the wrong signal. For you: it gives you time to settle into the role without the pressure of being the public face of a section right away. Think of it as a trial run where the only thing being evaluated is whether the role fits your schedule and interests.
+The warm-up period exists to protect both the project and you. For the project: a listed name with no activity behind it sends the wrong signal. For you: it gives you time to settle into the role without the pressure of being the public face of a section right away. Think of it as a trial run where the only thing being evaluated is whether the role fits your schedule and interests.
 
 ---
 
@@ -90,8 +90,8 @@ The warm-up period exists to protect both the project and you. For the project: 
 
 Championing a section is volunteer work, and the project makes sure that work is visible:
 
-- **README attribution.** After the warm-up period, your name and GitHub handle appear next to your section in the README. Example: `## Quantitative Proteomics - *championed by [@username](https://github.com/username)*`
-- **Zenodo co-authorship.** Champions who meet the major contributor threshold (10+ accepted entries or a published guide) are listed as co-authors on the Zenodo DOI record. This is a citable academic credit.
+- **Public attribution.** After the warm-up period, your name and GitHub handle appear next to your section in the [Current Champions](./GOVERNANCE.md#current-champions) list.
+- **Citation authorship.** Champions who meet the major contributor threshold (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists.
 - **Guide authorship.** Champions are encouraged to write guides in their area of expertise. Guide authors receive full attribution in the frontmatter and the guides index.
 - **Launch co-authorship.** Pre-launch champions are co-authors of the launch announcement thread.
 - **GitHub contributor graph.** All your PRs and reviews show up in the standard GitHub contributor metrics.
@@ -127,7 +127,7 @@ If you and another champion both touch a tool that spans multiple sections (e.g.
 
 ## Your Section's Health
 
-The project tracks a maintenance scorecard (see [GOVERNANCE.md](./GOVERNANCE.md)) that includes a "Last Review" date and stale entry count for each section. As a champion, you directly influence these numbers. A quarterly scan of your section naturally keeps the scorecard healthy, and an honest scorecard is better than a flattering one. If your section has stale entries, that is not a failure. Flagging them is the job.
+Each section carries the quarter it was last verified, and the website labels it current, due, or overdue for review (see [Health Signals](./GOVERNANCE.md#health-signals)). The weekly link check and repository facts flag dead links and archived projects. As a champion, you directly influence these signals. A quarterly scan of your section keeps its date current, and an honest date is better than a flattering one. If your section has stale entries, that is not a failure. Flagging them is the job.
 
 ---
 
@@ -141,7 +141,7 @@ If you know you can no longer meet the commitments:
 
 1. Let the maintainer know (a quick message or issue is fine).
 2. If you have any PRs mid-review, hand them off. A comment like "I am stepping down as champion; @maintainer, this PR needs a reviewer" is enough.
-3. The maintainer updates the README and begins recruiting a replacement.
+3. The maintainer updates the [Current Champions](./GOVERNANCE.md#current-champions) list and begins recruiting a replacement.
 
 Voluntary step-downs are respected and appreciated. Giving notice is far better than going quiet, and you are always welcome to return later or contribute as a regular contributor.
 
@@ -151,7 +151,7 @@ If a champion stops meeting the commitments without notice, the project follows 
 
 1. **Around 3 months of inactivity:** The maintainer reaches out privately (GitHub, email, whatever channel works) to see how things are going. No judgment. The goal is to understand whether you plan to continue, need a lighter load, or want to step down.
 2. **Around 6 months of inactivity:** The maintainer sends a public ping via GitHub (issue or mention) noting that the role will be reassigned if there is no response within 30 days.
-3. **Around 9 months with no response:** The role is reassigned. Your name is removed from the README, and the section reverts to maintainer-managed status until a new champion is found.
+3. **Around 9 months with no response:** The role is reassigned. Your name is removed from the [Current Champions](./GOVERNANCE.md#current-champions) list, and the section reverts to maintainer-managed status until a new champion is found.
 
 If the section has high volume, the maintainer posts a "Seeking Champion" note in GitHub Discussions and actively recruits a replacement.
 
@@ -169,7 +169,7 @@ A quick reference for the rhythm of the role:
 
 - **When a PR arrives in your section:** Review it within 2 weeks. Check that the link works, the description is factual, the entry is not a duplicate, and it meets the quality bar in [CONTRIBUTING.md](./CONTRIBUTING.md). Approve, request changes, or comment.
 - **When you discover a new tool:** Add it yourself via PR, or open an issue if you want to discuss placement first.
-- **When a tool goes unmaintained:** Check whether it still has active users. If it has a clear successor, write an obituary and move it to the Deprecated / Legacy section. If it is just stale but still useful, leave it listed.
+- **When a tool goes unmaintained:** Check whether it still has active users. If it has a clear successor, write an obituary and move it to the Deprecated & Legacy section. If it is just stale but still useful, leave it listed.
 - **When someone asks a question in Discussions:** If it falls in your area, respond. If the conversation leads to a tool recommendation, that is a natural candidate for the Discussion-to-PR pipeline.
 - **When a Community Note is submitted:** Review it for accuracy and tone. Community Notes should be factual and concise, not opinions or mini-reviews.
 - **Once a quarter:** Scan your section for gaps, stale entries, and outdated descriptions. Submit a PR or open issues for anything that needs attention.

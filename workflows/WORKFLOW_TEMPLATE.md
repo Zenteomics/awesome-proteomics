@@ -84,7 +84,7 @@ Example Nextflow config:
 
 ```groovy
 process {
-    container = 'ghcr.io/zenteomics/awesome-proteomics-dda:latest'
+    container = 'ghcr.io/your-org/your-image:1.0.0'  // placeholder: pin the image your workflow uses
     cpus = 8
     memory = '32 GB'
 }

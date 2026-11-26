@@ -19,7 +19,7 @@ When contributors disagree, we welcome competing guides. Both stay in the direct
 
 | Guide | Type | Status | Description |
 | --- | --- | --- | --- |
-| [Beginner's Guide to Proteomics Data Analysis](beginners-guide.md) | Full | Current | Zero-jargon intro: data formats, experiment types, first tools, where to learn more. Merges the former getting-started.md entry point. |
+| [Beginner's Guide to Proteomics Data Analysis](beginners-guide.md) | Full | Current | Zero-jargon intro: data formats, experiment types, first tools, where to learn more. |
 | [File Format Cheat Sheet](file-format-cheat-sheet.md) | Reference | Current | Every common proteomics file family (raw vendor, open spectrum, identification, quantification, libraries, FASTA) plus a Rosetta Stone conversion table. |
 | [Tool Compatibility Matrix](compatibility-matrix.md) | Reference | Current | Which tools read which vendor formats? |
 
@@ -55,4 +55,4 @@ Frontmatter fields:
 - **tags**: Topic tags for categorization
 - **status**: `current`, `outdated`, or `superseded_by: [link]`
 
-The `status` field enables programmatic handling. A future website can display banners automatically, and stale detection becomes a script rather than a manual check.
+The website shows each guide's `last_reviewed` date. The `status` field records whether a guide is current, outdated, or superseded.

@@ -12,6 +12,7 @@ body:
         - Mass Spectrometry Fundamentals
         - Sample Preparation
         - Discovery Proteomics
+        - Top-Down Proteomics
         - Quantitative Proteomics
         - Post-Translational Modifications
         - Single-Cell Proteomics
@@ -21,8 +22,9 @@ body:
         - Protein Databases & Knowledge Bases
         - Multi-Omics Integration
         - Frontier & Niche Techniques
+        - Deprecated & Legacy
         - Community & Organizations
-        - Deprecated / Legacy
+        - Research Labs & Software Portals
         - Not sure
     validations:
       required: true

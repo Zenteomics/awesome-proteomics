@@ -6,6 +6,12 @@ For contribution guidelines (formats, checklists, quality bar), see [CONTRIBUTIN
 
 ---
 
+## Where the Project Stands
+
+Awesome Proteomics is run by one maintainer today, and there are no section champions yet: the role is open (see [Section Champions](#section-champions)). The rules below apply now wherever one person can carry them out, from review and the entry lifecycle to conflict resolution. The parts that need more people, such as champion review, start as soon as those people join.
+
+---
+
 ## Project Roles
 
 ### Maintainer
@@ -15,8 +21,7 @@ The maintainer has final authority on all editorial and structural decisions. Re
 - Reviewing and merging pull requests
 - Managing the taxonomy (sections, merges, splits)
 - Enforcing the Code of Conduct
-- Publishing Zenodo DOI snapshots
-- Maintaining CI workflows and the maintenance scorecard
+- Running the weekly link check and repository-facts updates, and keeping the website building
 - Recruiting and onboarding section champions
 
 The maintainer is currently [Enes K. Ergin](https://github.com/eneskemalergin) (Zenteomics).
@@ -41,9 +46,13 @@ When a champion leaves or is removed for inactivity, their section reverts to ma
 
 Full details on credit, probation, and removal are in [SECTION_CHAMPION_GUIDE.md](./SECTION_CHAMPION_GUIDE.md).
 
+#### Current Champions
+
+None yet. Every section is maintainer-managed until a champion has been active for 3 months. To volunteer, see [How to Become a Section Champion](./SECTION_CHAMPION_GUIDE.md#how-to-become-a-section-champion).
+
 ### Contributors
 
-Anyone who submits a PR, opens an issue, or participates in Discussions is a contributor. All contributors appear in GitHub's contributor graph. Major contributors (10+ accepted entries or a published guide) are listed as co-authors on the Zenodo DOI record.
+Anyone who submits a PR, opens an issue, or participates in Discussions is a contributor. All contributors appear in GitHub's contributor graph. Major contributors (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists (see [Citation](#citation)).
 
 ---
 
@@ -69,7 +78,7 @@ The goal is rough consensus, not unanimous agreement. When consensus cannot be r
 
 ### Minimum Viable Taxonomy (MVT)
 
-The list launches with 14 consolidated sections. Sparse subfields are grouped under umbrella headings rather than given empty standalone sections. A fully filled 14-section list looks credible; a patchy 20-section list looks abandoned.
+Sparse subfields are grouped under umbrella headings rather than given empty standalone sections. A few full sections serve readers better than many patchy ones.
 
 ### The 30/10 Rule
 
@@ -81,7 +90,7 @@ The trigger mechanism for splitting a consolidated section:
 
 Anyone can invoke the 30/10 Rule by opening an issue with the current entry counts. The maintainer reviews and approves or defers the split.
 
-**Example:** "Quantitative Proteomics" consolidates DIA and Targeted. When DIA alone reaches 10+ entries and the total section exceeds 30, DIA becomes its own section.
+**Example:** "Quantitative Proteomics" holds DIA, Targeted and Label-Based sub-sections. Once DIA has 10+ entries and the section 30+, splitting DIA into its own section is evaluated.
 
 ### Merging Sections
 
@@ -110,8 +119,8 @@ Every entry in the list moves through a lifecycle:
 
 - **Active:** Tool is maintained, link works, resource is current. Standard listing.
 - **Stale:** Tool has not been updated in 2+ years but still works and has users. Remains listed without special marking unless a successor exists.
-- **Superseded:** A widely adopted successor exists *and* the original tool's author has stopped development or explicitly recommends the alternative. Moved to the "Deprecated / Legacy" section with a tool obituary (see [CONTRIBUTING.md](./CONTRIBUTING.md) for the obituary format).
-- **Dead:** Link broken, repo deleted, or resource gone. Removed on the next maintenance pass. CI catches most of these automatically.
+- **Superseded:** A widely adopted successor exists *and* the original tool's author has stopped development or explicitly recommends the alternative. Moved to the "Deprecated & Legacy" section with a tool obituary (see [CONTRIBUTING.md](./CONTRIBUTING.md) for the obituary format).
+- **Dead:** Link broken, repo deleted, or resource gone. Removed on the next maintenance pass. The weekly link check reports most of these in a single GitHub issue.
 
 The distinction between Stale and Superseded matters. A tool that has not been updated but still has active users and no clear replacement (e.g., a stable command-line converter) stays listed. A tool whose author has publicly archived the repo and pointed users to a successor gets an obituary.
 
@@ -121,7 +130,7 @@ When a tool's license changes:
 
 - Change its mark: none (free for everyone), 🎓 (free for academic and non-profit use) or 💰 (paid for everyone).
 - Keep it listed; paid tools follow the commercial tool policy in [CONTRIBUTING.md](CONTRIBUTING.md#commercial-tool-policy).
-- Document the change in the "Recently Added" changelog.
+- The website's changes page records the change once it is merged.
 
 ### Version Tag Policy
 
@@ -129,31 +138,25 @@ The maintainer will reject PRs that add routine version numbers to entries. Vers
 
 ---
 
-## Maintenance Scorecard
+## Health Signals
 
-The maintenance scorecard is a markdown table in the repo that tracks the health of each section:
+The list shows its own state, so readers can judge how fresh each part is:
 
-```markdown
-| Section | Last Review | Entries | Stale Flagged |
-| --- | --- | --- | --- |
-| Discovery Proteomics | 2026-06 | 12 | 1 |
-| Quantitative Proteomics | 2026-06 | 9 | 0 |
-| Bioinformatics & Computational Tools | 2026-05 | 28 | 3 |
-| ... | ... | ... | ... |
-```
+- Each section carries the quarter it was last verified, and the website labels it current, due, or overdue for review.
+- The website's About page shows when the list last changed and when the repository facts were last fetched.
+- A weekly link check keeps one GitHub issue, "Broken links in the list", up to date with the links that fail.
+- A weekly job fetches, for every linked GitHub repository, whether it is archived, its last commit, and its latest release, and proposes the update as a pull request. Entries show archived repositories and long-quiet ones.
 
-Updated monthly via script or manual pass. The scorecard is valuable precisely because it is honest about what has not been touched recently. Sections with stale dates are not a failure; they are a transparent signal.
-
-A companion stale-entry report script uses GitHub API data to flag entries whose linked repos have not been updated, helping prioritize manual reviews.
+Sections with old dates are not a failure; they are a transparent signal.
 
 ---
 
 ## Maintenance Cadence
 
-- **Weekly:** Review open PRs and issues. Keep response time short to encourage repeat contributors.
-- **Monthly:** Scan for new tools from recent publications and conferences. Update the "Recently Added" changelog. Update the maintenance scorecard. Post a social update.
-- **Quarterly:** Full link audit (in addition to CI catches). Prune dead or superseded entries. Review section balance.
-- **Annually** (beginning after the community launch)**:** Major taxonomy review. Update [CONTRIBUTING.md](./CONTRIBUTING.md) with lessons learned. Publish the "State of Proteomics Tools" annual review on Zenodo.
+- **Weekly:** Review open PRs and issues, and keep response time short to encourage repeat contributors. Triage the broken-links issue. Merge the repository-facts pull request once the site check passes.
+- **Monthly:** Merge dependency updates. Scan recent publications and conferences for new tools.
+- **Quarterly:** Review sections and refresh their "Last Verified" quarter. Prune dead or superseded entries. Check section balance.
+- **Annually** (January)**:** Taxonomy review. Update [CONTRIBUTING.md](./CONTRIBUTING.md) with lessons learned.
 
 ---
 
@@ -162,8 +165,8 @@ A companion stale-entry report script uses GitHub API data to flag entries whose
 Guides use a YAML `status` field in their frontmatter: `current`, `outdated`, or `superseded_by: guides/replacement.md`.
 
 - A guide is marked **"Outdated"** after **18 months** without review.
-- The "Last Reviewed" date in the frontmatter is the reference point. CI can flag guides approaching the 18-month threshold.
-- Outdated guides are not removed. They remain in the directory with a visible banner so readers know the content may no longer reflect current best practices.
+- The "Last Reviewed" date in the frontmatter is the reference point, and the website shows it on each guide.
+- Outdated guides are not removed. They remain in the directory with their status set to `outdated`, so readers know the content may no longer reflect current best practices.
 - Anyone can submit an update PR to refresh an outdated guide and reset the review date.
 - If a guide is fully replaced by a newer one, set its status to `superseded_by` with a link to the replacement.
 
@@ -175,7 +178,7 @@ Guides use a YAML `status` field in their frontmatter: `current`, `outdated`, or
 
 Inclusion of a commercial tool does not constitute endorsement. Descriptions state technical capabilities and supported formats only. Comparative claims and marketing language are not permitted in list entries.
 
-Vendor employees may contribute, but must disclose their affiliation using the `[Vendor Contributed]` transparency header. All vendor-submitted entries undergo the same quality review as any other PR. The full commercial tool policy is in [CONTRIBUTING.md](./CONTRIBUTING.md).
+Vendor employees may contribute, but must disclose their affiliation in the Disclosure section of the pull request template. All vendor-submitted entries undergo the same quality review as any other PR. The full commercial tool policy is in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ### Community Notes
 
@@ -231,7 +234,7 @@ For interpersonal conflicts or conduct concerns, follow the reporting process in
 
 GitHub Discussions is the informal space for tool recommendations, "what should I use for X?" questions, and community conversation. When a Discussion yields a clear, actionable tool recommendation:
 
-1. Tag the Discussion with the **"Discussion to PR"** label.
+1. Tag the Discussion with the `discussion-to-pr` label.
 2. The recommender (or any contributor) opens a PR adding the tool in the correct format.
 3. The PR undergoes the same quality review as any other contribution. The Discussion thread serves as provenance.
 
@@ -241,31 +244,13 @@ This pipeline closes the loop between passive Q&A and active curation. It also g
 
 ## Project Health and Transparency
 
-### Project Health Summary
+### Changes
 
-The README displays a one-line Project Health summary below the badges:
+The website's changes page and its RSS feed list every addition, removal, and edit, read from the repository's history. Returning visitors can see what moved without a hand-kept changelog.
 
-```markdown
-Links Verified: [Date] | New Tools this Month: N | Stale Entries Pruned: N
-```
+### Citation
 
-This is updated monthly via the maintenance scorecard process.
-
-### "Recently Added" Changelog
-
-New entries are logged at the top of the README with dates:
-
-```markdown
-YYYY-MM-DD: [Tool Name](url) - One-line description.
-```
-
-This doubles as raw material for the RSS feed and social posts. It shows returning visitors that the list is actively maintained.
-
-Entries remain in "Recently Added" for **3 months**, then are removed during the monthly maintenance pass. This keeps the section useful without letting it become a wall of old additions.
-
-### Zenodo DOI
-
-The repository is archived on Zenodo with a citable DOI. The archive is updated at major milestones. Beginning after the community launch, the annual "State of Proteomics Tools" review receives its own DOI version each year, with all contributors listed as co-authors.
+A citation file and an archived release with a DOI are planned. Major contributors will be listed as authors.
 
 ---
 
@@ -276,7 +261,7 @@ This project is designed to remain useful even if active maintenance slows or st
 If the repository enters an extended quiet period:
 
 - The "Last Verified" dates on each section tell visitors exactly how fresh the content is.
-- The maintenance scorecard shows which sections have been reviewed recently and which have not.
+- The website's section labels and About page show which parts were checked recently and which were not.
 - The CC0 1.0 license allows anyone to fork and continue the work without restriction.
 - Guides marked "Outdated" remain accessible with clear banners.
 

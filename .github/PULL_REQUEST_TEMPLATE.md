@@ -31,18 +31,18 @@ Closes #___
 - [ ] Entry is not already listed (I checked cross-references too)
 - [ ] Description is one line, factual, and follows the [format guide](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#entry-format)
 - [ ] Description is in my own words, and I dedicate my contribution under [CC0](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#licensing-of-contributions)
-- [ ] Entry is placed in the correct section, alphabetically
+- [ ] Entry is placed in the correct section, in that section's order
 - [ ] Cross-references added for multi-category tools (if applicable)
 - [ ] License marked: 🎓 free for academic use only, 💰 paid
-- [ ] CI passes (link check + awesome-lint + spell-check)
+- [ ] The `Site` check passes
 
 ## Checklist for guides and workflows
 
 <!-- If this PR adds a guide or workflow, complete this checklist instead. -->
 
 - [ ] YAML frontmatter is complete (title, author, last_reviewed, tags, status)
-- [ ] Guide proposal was approved via issue (required for full guides, not mini-guides)
-- [ ] Word count is within limits (≤500 for mini-guides, ≤1,500 for full guides)
+- [ ] Guide proposal was approved via issue (full guides only)
+- [ ] Word count is within limits (300-500 for mini-guides, 1,000-1,500 for full guides)
 - [ ] Facts are cited; opinions are clearly marked
 - [ ] Cross-links to relevant README entries are included
 - [ ] `guides/README.md` or `workflows/README.md` index is updated

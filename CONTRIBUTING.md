@@ -47,9 +47,9 @@ With optional metadata tags:
 - 🏭 → Production-grade / high-throughput
 - 🧪 → Experimental / research-stage
 
-**Capability tags** (Bioinformatics & tools-heavy sections only):
+**Capability tags**: the README [Legend](README.md#legend) is the reference, and the website's build refuses any other tag:
 
-- Data type: `[TMT]` `[Label-Free]` `[DIA]` `[PTM]`
+- Data type: `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[SILAC]` `[Targeted]`
 - Interface: `[CLI]` `[GUI]` `[API]`
 - Platform: 🐧 🪟 🍎 (Linux / Windows / macOS). Use **only** when platform support is non-obvious or restricted
 
@@ -120,11 +120,7 @@ Commercial tools are welcome; real labs use them, and excluding them would make 
 
 1. **Mark the license:** 🎓 when the tool is free for academic and non-profit use but commercial use needs a license (registration is fine); 💰 when everyone pays, or the tool runs only inside paid software, such as a Proteome Discoverer node. A tool free for everyone carries no mark.
 2. **Technical descriptions only:** state capabilities and supported formats (e.g., "Supports TMTpro 18-plex quantification, DIA, and Thermo .raw input"). No comparative claims, no marketing language.
-3. **Vendor employees must disclose:** if you work for or are affiliated with the tool's vendor, your PR must include the `[Vendor Contributed]` transparency header at the top of your PR description:
-
-    ```txt
-    [Vendor Contributed] I work at / am affiliated with [Company Name].
-    ```
+3. **Vendor employees must disclose:** if you work for or are affiliated with the tool's vendor, tick **[Vendor Contributed]** in the Disclosure section of the pull request template and name the company.
 
 4. **Same quality review:** vendor-submitted entries undergo the exact same review as any other PR. Disclosure is about transparency, not penalty.
 5. **No benchmarking claims:** do not include comparative performance claims in descriptions. Let the community handle "is it worth it?" in GitHub Discussions.
@@ -132,9 +128,9 @@ Commercial tools are welcome; real labs use them, and excluding them would make 
 
 ---
 
-## Deprecated / Legacy Tool Contributions
+## Deprecated & Legacy Tool Contributions
 
-We maintain a "Deprecated / Legacy" section documenting tools that have been superseded, abandoned, or are no longer recommended. If you've spent weeks debugging an unmaintained tool only to discover a modern alternative exists, this section is for you.
+We maintain a "Deprecated & Legacy" section documenting tools that have been superseded, abandoned, or are no longer recommended. If you've spent weeks debugging an unmaintained tool only to discover a modern alternative exists, this section is for you.
 
 ### Obituary format
 
@@ -160,8 +156,8 @@ Guides live in the `guides/` directory. They are **opinionated deep-dives,** not
 
 ### Types of guides
 
-- **Full guide** (≤1,500 words): decision-tree format. "If your sample size is n < 10, use X; if n > 100, use Y." Covers a topic with depth and judgment.
-- **Mini-guide** (~500 words): a focused comparison or a quick-start recommendation. Lower barrier, great for first-time contributors.
+- **Full guide** (1,000-1,500 words): decision-tree format. "If your sample size is n < 10, use X; if n > 100, use Y." Covers a topic with depth and judgment.
+- **Mini-guide** (300-500 words): a focused comparison or a quick-start recommendation. Lower barrier, great for first-time contributors.
 - **Starter Pack** (1 page): a subtype of mini-guide. "If a PhD student starts tomorrow, what 3 tools do they need?" Scenario-based, immediately actionable.
 
 If your guide exceeds 1,500 words, it's a paper, not a guide. Consider splitting it. Word limits are checked during review.
@@ -182,7 +178,7 @@ status: current  # current | outdated | superseded_by: guides/replacement.md
 
 ### Guide proposal process
 
-1. **Open an issue** with the topic, a short abstract, and a rough outline. This prevents duplicate work.
+1. **For a full guide, open a [guide proposal](https://github.com/zenteomics/awesome-proteomics/issues/new?template=guide-proposal.yaml)** with the topic, a short abstract, and a rough outline. This prevents duplicate work. Mini-guides and starter packs can go straight to a pull request.
 2. **Wait for approval,** the maintainer will confirm scope and fit.
 3. **Write in a PR branch** using the template above.
 4. **Review,** one reviewer checks for accuracy, clarity, and tone.
@@ -242,16 +238,16 @@ Before submitting your PR, confirm:
 - [ ]  Entry is not already listed (checked cross-references too)
 - [ ]  Description is one line, factual, and follows the format guide
 - [ ]  Description is in my own words, and I dedicate my contribution under CC0
-- [ ]  Entry is in the correct section, alphabetically placed
+- [ ]  Entry is in the correct section, in that section's order (see [ordering](#choosing-the-right-section))
 - [ ]  License marked: 🎓 free for academic use only, 💰 paid
-- [ ]  Vendor affiliation disclosed with `[Vendor Contributed]` header (if applicable)
-- [ ]  CI passes (link check + awesome-lint)
+- [ ]  Vendor affiliation disclosed in the pull request's Disclosure section (if applicable)
+- [ ]  The `Site` check passes
 
 ### For guides and workflows
 
 - [ ]  YAML frontmatter is complete (title, author, last_reviewed, tags, status)
-- [ ]  Guide proposal was approved via issue (for full guides)
-- [ ]  Word count is within limits (≤500 for mini-guides, ≤1,500 for full guides)
+- [ ]  Guide proposal was approved via issue (full guides only)
+- [ ]  Word count is within limits (300-500 for mini-guides, 1,000-1,500 for full guides)
 - [ ]  Facts are cited; opinions are clearly marked
 - [ ]  Cross-links to relevant README entries are included
 - [ ]  `guides/README.md` or `workflows/README.md` index is updated
@@ -286,22 +282,16 @@ By contributing, you dedicate your contribution to the public domain under [CC0 
 
 ---
 
-## Spell-Check and Formatting
+## Format Check
 
-CI runs spell-check with a custom dictionary for scientific and tool-specific terms. If your contribution includes a term that the spell-checker doesn't recognize:
-
-1. Check if it's a genuine scientific/tool term
-2. If so, add it to the custom dictionary file via PR
-3. The dictionary is published in the repo, anyone can expand it
-
-All entries must pass `awesome-lint` formatting validation.
+Every pull request runs the `Site` check, which builds the website from the README. It fails on an entry that does not follow the [entry format](#entry-format), an unknown tag, a malformed "Last Verified" date, or a link to a README heading that does not exist, and names the line. To run it locally, see [site/README.md](site/README.md#local-development).
 
 ---
 
 ## Recognition and Credit
 
-- **Section champions** are named in the README as section maintainers (after a 3-month active probation period). See [SECTION_CHAMPION_GUIDE.md](./SECTION_CHAMPION_GUIDE.md) for details.
-- **Major contributors** (10+ accepted entries or a published guide) are listed as co-authors on the Zenodo DOI record. In academia, citations are the only currency that matters, we want contributors to get real credit.
+- **Section champions** are named in the [Current Champions](GOVERNANCE.md#current-champions) list (after a 3-month active probation period). See [SECTION_CHAMPION_GUIDE.md](./SECTION_CHAMPION_GUIDE.md) for details.
+- **Major contributors** (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists (see [Citation](GOVERNANCE.md#citation)). In academia, citations are the currency that matters; we want contributors to get real credit.
 - **Guide authors** receive full attribution in their guide's frontmatter and in the guides index.
 - **All contributors** appear in GitHub's contributor graph.
 
