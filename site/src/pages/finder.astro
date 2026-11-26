@@ -82,6 +82,15 @@ const data = [
       ["api", "From code"],
     ],
   },
+  {
+    name: "cost",
+    legend: "What you can pay",
+    options: [
+      ["", "Any"],
+      ["academic", "Free for academics"],
+      ["free", "Free for everyone"],
+    ],
+  },
 ] as const
 
 const presets = [
@@ -90,7 +99,7 @@ const presets = [
   { label: "TMT statistics in R or Python", query: "data=tmt&ui=api" },
   {
     label: "Free QC tools",
-    query: `free=1&task=${encodeURIComponent("Bioinformatics & Computational Tools / Quality Control")}`,
+    query: `cost=free&task=${encodeURIComponent("Bioinformatics & Computational Tools / Quality Control")}`,
   },
 ]
 
@@ -137,10 +146,6 @@ const tagMeta = Object.fromEntries(
           </div>
         </fieldset>
       ))}
-      <label class="flex cursor-pointer items-center gap-3 text-sm text-subtle">
-        <input type="checkbox" name="free" value="1" class="h-4 w-4 accent-[var(--color-accent)]" />
-        Free to use only (hide 💰 commercial tools)
-      </label>
       <fieldset>
         <legend class="eyebrow mb-2">What you need to do</legend>
         <div class="max-h-[22rem] space-y-3 overflow-y-auto pr-1">
@@ -225,20 +230,21 @@ const tagMeta = Object.fromEntries(
       data: String(f.get("data") ?? ""),
       os: String(f.get("os") ?? ""),
       ui: String(f.get("ui") ?? ""),
-      free: f.get("free") === "1",
+      cost: String(f.get("cost") ?? ""),
       tasks: f.getAll("task").map(String),
     }
   }
 
   function writeForm(params: URLSearchParams) {
-    for (const name of ["data", "os", "ui"]) {
+    // Links from before the cost question used free=1 for "free for everyone".
+    if (params.get("free") === "1" && !params.has("cost")) params.set("cost", "free")
+    for (const name of ["data", "os", "ui", "cost"]) {
       const value = params.get(name) ?? ""
       const input = form.querySelector<HTMLInputElement>(
         `input[name="${name}"][value="${CSS.escape(value)}"]`,
       )
       if (input) input.checked = true
     }
-    form.querySelector<HTMLInputElement>('input[name="free"]')!.checked = params.get("free") === "1"
     const wanted = new Set((params.get("task") ?? "").split("|").filter(Boolean))
     for (const box of form.querySelectorAll<HTMLInputElement>('input[name="task"]'))
       box.checked = wanted.has(box.value)
@@ -248,7 +254,9 @@ const tagMeta = Object.fromEntries(
     const tags = row[5].split(" ")
     if (q.data && !tags.includes(q.data)) return false
     if (q.ui && !tags.includes(q.ui)) return false
-    if (q.free && tags.includes("commercial")) return false
+    // 💰 is paid for everyone; 🎓 is free for academics only.
+    if (q.cost && tags.includes("commercial")) return false
+    if (q.cost === "free" && tags.includes("academic")) return false
     // An entry without platform marks runs on all of them.
     if (q.os && tags.some((t) => PLATFORMS.includes(t)) && !tags.includes(q.os)) return false
     if (q.tasks.length && !q.tasks.includes(row[2])) return false
@@ -299,7 +307,7 @@ const tagMeta = Object.fromEntries(
     if (q.data) parts.push(label("data"))
     if (q.os) parts.push(`on ${label("os")}`)
     if (q.ui) parts.push(label("ui").toLowerCase())
-    if (q.free) parts.push("free")
+    if (q.cost) parts.push(label("cost").toLowerCase())
     return parts.length ? ` for ${parts.join(", ")}` : ""
   }
 
@@ -347,8 +355,7 @@ const tagMeta = Object.fromEntries(
     }
 
     const params = new URLSearchParams()
-    for (const k of ["data", "os", "ui"] as const) if (q[k]) params.set(k, q[k])
-    if (q.free) params.set("free", "1")
+    for (const k of ["data", "os", "ui", "cost"] as const) if (q[k]) params.set(k, q[k])
     if (q.tasks.length) params.set("task", q.tasks.join("|"))
     const url = `${location.pathname}${params.size ? `?${params}` : ""}`
     if (push) history.replaceState(null, "", url)

@@ -37,24 +37,25 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 - 🔄 **Convert to `mzML` first** (typically with ProteoWizard MSConvert)
 - 🟡 **Partial / version- or module-dependent** (see notes)
 - — Not supported, or not a typical input
-- 💰 Commercial or paid license (a free academic tier may exist)
+- 🎓 Free for academic and non-profit use; commercial use needs a license
+- 💰 Paid for everyone
 
 ## Matrix 1 - Native raw-format support
 
-| Tool                   | Thermo `.raw` | Bruker `.d` (timsTOF) | SCIEX `.wiff` | Agilent `.d` | Waters `.raw` | Open `.mzML` |
-| ---------------------- | :-----------: | :-------------------: | :-----------: | :----------: | :-----------: | :----------: |
-| FragPipe / MSFragger   |      ✅       |         ✅ ^1         |      🔄       |      🔄      |      🔄       |      ✅      |
-| DIA-NN 💰              |      ✅       |          ✅           |     ✅ ^2     |      🔄      |      🔄       |      ✅      |
-| MaxQuant               |      ✅       |          ✅           |      ✅       |      ✅      |      🔄       |      ✅      |
-| MetaMorpheus           |      ✅       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^3     |
-| Sage                   |     🟡 ^4     |         🟡 ^4         |      🔄       |      🔄      |      🔄       |    ✅ ^5     |
-| Comet                  |      🔄       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^6     |
-| OpenMS                 |     🔄 ^7     |          🔄           |      🔄       |      🔄      |      🔄       |      ✅      |
-| AlphaPept / AlphaDIA   |      ✅       |          ✅           |      🔄       |      🔄      |      🔄       |      ✅      |
-| Skyline                |      ✅       |          ✅           |      ✅       |      ✅      |      ✅       |    ✅ ^9     |
-| Spectronaut 💰         |      ✅       |          ✅           |      ✅       |      —       |      ✅       |    ✅ ^8     |
-| Proteome Discoverer 💰 |      ✅       |        🟡 ^10         |      🟡       |      🟡      |      🟡       |      ✅      |
-| PEAKS Studio 💰        |      ✅       |          ✅           |      ✅       |      ✅      |      ✅       |    ✅ ^11    |
+| Tool                    | Thermo `.raw` | Bruker `.d` (timsTOF) | SCIEX `.wiff` | Agilent `.d` | Waters `.raw` | Open `.mzML` |
+| ----------------------- | :-----------: | :-------------------: | :-----------: | :----------: | :-----------: | :----------: |
+| FragPipe / MSFragger 🎓 |      ✅       |         ✅ ^1         |      🔄       |      🔄      |      🔄       |      ✅      |
+| DIA-NN 🎓               |      ✅       |          ✅           |     ✅ ^2     |      🔄      |      🔄       |      ✅      |
+| MaxQuant                |      ✅       |          ✅           |      ✅       |      ✅      |      🔄       |      ✅      |
+| MetaMorpheus            |      ✅       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^3     |
+| Sage                    |     🟡 ^4     |         🟡 ^4         |      🔄       |      🔄      |      🔄       |    ✅ ^5     |
+| Comet                   |      🔄       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^6     |
+| OpenMS                  |     🔄 ^7     |          🔄           |      🔄       |      🔄      |      🔄       |      ✅      |
+| AlphaPept / AlphaDIA    |      ✅       |          ✅           |      🔄       |      🔄      |      🔄       |      ✅      |
+| Skyline                 |      ✅       |          ✅           |      ✅       |      ✅      |      ✅       |    ✅ ^9     |
+| Spectronaut 💰          |      ✅       |          ✅           |      ✅       |      —       |      ✅       |    ✅ ^8     |
+| Proteome Discoverer 💰  |      ✅       |        🟡 ^10         |      🟡       |      🟡      |      🟡       |      ✅      |
+| PEAKS Studio 💰         |      ✅       |          ✅           |      ✅       |      ✅      |      ✅       |    ✅ ^11    |
 
 **Notes**
 
@@ -72,20 +73,20 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 
 ## Matrix 2 - Platforms and interface
 
-| Tool                   | Windows | Linux | macOS | Interface              | License         |
-| ---------------------- | :-----: | :---: | :---: | ---------------------- | --------------- |
-| FragPipe / MSFragger   |   ✅    |  ✅   |  🟡   | GUI + CLI              | Free (academic) |
-| DIA-NN 💰              |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Paid Enterprise; limited free Academia |
-| MaxQuant               |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Free            |
-| MetaMorpheus           |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
-| Sage                   |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
-| Comet                  |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
-| OpenMS                 |   ✅    |  ✅   |  ✅   | CLI + TOPPView GUI     | Open source     |
-| AlphaPept / AlphaDIA   |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
-| Spectronaut 💰         |   ✅    |   —   |   —   | GUI                    | Commercial      |
-| Skyline                |   ✅    |  🟡   |   —   | GUI + CLI (SkylineCmd) | Free            |
-| Proteome Discoverer 💰 |   ✅    |   —   |   —   | GUI                    | Commercial      |
-| PEAKS Studio 💰        |   ✅    |   —   |  🟡   | GUI                    | Commercial      |
+| Tool                    | Windows | Linux | macOS | Interface              | License         |
+| ----------------------- | :-----: | :---: | :---: | ---------------------- | --------------- |
+| FragPipe / MSFragger 🎓 |   ✅    |  ✅   |  🟡   | GUI + CLI              | Free (academic) |
+| DIA-NN 🎓               |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Paid Enterprise; limited free Academia |
+| MaxQuant                |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Free            |
+| MetaMorpheus            |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
+| Sage                    |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
+| Comet                   |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
+| OpenMS                  |   ✅    |  ✅   |  ✅   | CLI + TOPPView GUI     | Open source     |
+| AlphaPept / AlphaDIA    |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
+| Spectronaut 💰          |   ✅    |   —   |   —   | GUI                    | Commercial      |
+| Skyline                 |   ✅    |  🟡   |   —   | GUI + CLI (SkylineCmd) | Free            |
+| Proteome Discoverer 💰  |   ✅    |   —   |   —   | GUI                    | Commercial      |
+| PEAKS Studio 💰         |   ✅    |   —   |  🟡   | GUI                    | Commercial      |
 
 - DIA-NN licensing checked on: 2026-09-27. Enterprise is paid; the free Academia edition has limited features and is restricted to non-profit academic research. See the [official edition and licensing information](https://github.com/vdemichev/DiaNN#dia-nn).
 - MaxQuant runs as a GUI on Windows and from the command line on Linux (via .NET/Mono).
@@ -135,7 +136,7 @@ This matrix is **not exhaustive**. It covers widely used tools and the most comm
 ## Caveats
 
 - "Native" here means the tool opens the format without a separate conversion step. It does not promise every acquisition mode (DDA, DIA/PASEF, MS3, ion mobility) is equally supported - check the tool's mode-specific docs.
-- For commercial tools (💰), check which formats and features are included in your edition and licensed modules.
+- For 🎓 and 💰 tools, check which formats and features are included in your edition and licensed modules.
 - Converting to `mzML` is safe and universal, but it can be lossy or bulky for ion-mobility data; for timsTOF, prefer keeping native `.d` when the tool supports it.
 - This page focuses on **bottom-up** discovery tools. Targeted (SRM/PRM) and top-down workflows have their own tooling and compatibility quirks.
 

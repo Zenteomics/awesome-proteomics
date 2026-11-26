@@ -53,7 +53,8 @@ body:
     attributes:
       label: Applicable tags
       options:
-        - label: "Commercial tool (paid license required)"
+        - label: "Free for academic use only; commercial use needs a license (🎓)"
+        - label: "Paid for everyone, or runs only inside paid software (💰)"
         - label: "Containerized (Docker/Singularity available)"
         - label: "I am affiliated with this tool (vendor, author, contributor)"
   - type: textarea

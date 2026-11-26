@@ -88,10 +88,17 @@ export const TAGS: TagDef[] = [
     group: "data",
   },
   {
+    slug: "academic",
+    marker: "🎓",
+    label: "🎓 Academic",
+    meaning: "Free for academic and non-profit use; commercial use needs a license",
+    group: "status",
+  },
+  {
     slug: "commercial",
     marker: "💰",
     label: "💰 Commercial",
-    meaning: "Commercial or paid license (a free academic tier may exist)",
+    meaning: "Paid for everyone, or runs only inside paid software",
     group: "status",
   },
   {

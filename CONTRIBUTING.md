@@ -41,7 +41,8 @@ With optional metadata tags:
 
 **Status tags** (all sections):
 
-- 💰 → Commercial (requires paid license for core functionality)
+- 🎓 → Free for academic and non-profit use; commercial use needs a license
+- 💰 → Paid for everyone, or runs only inside paid software
 - 📦 → Containerized (Docker/Singularity available)
 - 🏭 → Production-grade / high-throughput
 - 🧪 → Experimental / research-stage
@@ -116,7 +117,7 @@ The same format and quality bar apply. All non-tool entries should be genuinely 
 
 Commercial tools are welcome; real labs use them, and excluding them would make the list dishonest. However:
 
-1. **Mark with 💰** all commercial entries must carry the commercial tag.
+1. **Mark the license:** 🎓 when the tool is free for academic and non-profit use but commercial use needs a license (registration is fine); 💰 when everyone pays, or the tool runs only inside paid software, such as a Proteome Discoverer node. A tool free for everyone carries no mark.
 2. **Technical descriptions only:** state capabilities and supported formats (e.g., "Supports TMTpro 18-plex quantification, DIA, and Thermo .raw input"). No comparative claims, no marketing language.
 3. **Vendor employees must disclose:** if you work for or are affiliated with the tool's vendor, your PR must include the `[Vendor Contributed]` transparency header at the top of your PR description:
 
@@ -126,7 +127,7 @@ Commercial tools are welcome; real labs use them, and excluding them would make 
 
 4. **Same quality review:** vendor-submitted entries undergo the exact same review as any other PR. Disclosure is about transparency, not penalty.
 5. **No benchmarking claims:** do not include comparative performance claims in descriptions. Let the community handle "is it worth it?" in GitHub Discussions.
-6. **Licensing changes:** if a free tool becomes commercial, update its entry with a `[now commercial]` tag. Remove only if fully paywalled with no free tier.
+6. **Licensing changes:** when a tool's license changes, change its mark (none, 🎓 or 💰) in the same pull request.
 
 ---
 
@@ -240,7 +241,7 @@ Before submitting your PR, confirm:
 - [ ]  Entry is not already listed (checked cross-references too)
 - [ ]  Description is one line, factual, and follows the format guide
 - [ ]  Entry is in the correct section, alphabetically placed
-- [ ]  Commercial tools marked with 💰
+- [ ]  License marked: 🎓 free for academic use only, 💰 paid
 - [ ]  Vendor affiliation disclosed with `[Vendor Contributed]` header (if applicable)
 - [ ]  CI passes (link check + awesome-lint)
 

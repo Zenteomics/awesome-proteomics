@@ -117,11 +117,10 @@ The distinction between Stale and Superseded matters. A tool that has not been u
 
 ### Licensing Change Policy
 
-When a previously free tool becomes commercial:
+When a tool's license changes:
 
-- Update its entry with a `[now commercial]` tag.
-- Keep it listed as long as a free tier or meaningful trial exists.
-- Remove only if the tool becomes fully paywalled with no free access.
+- Change its mark: none (free for everyone), 🎓 (free for academic and non-profit use) or 💰 (paid for everyone).
+- Keep it listed; paid tools follow the commercial tool policy in [CONTRIBUTING.md](CONTRIBUTING.md#commercial-tool-policy).
 - Document the change in the "Recently Added" changelog.
 
 ### Version Tag Policy

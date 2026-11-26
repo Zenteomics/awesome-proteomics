@@ -148,4 +148,19 @@ describe("parseReadme", () => {
     expect(windows).toEqual(["gui", "windows"])
     expect(database).toEqual([])
   })
+
+  it("reads the academic and commercial license marks", () => {
+    const list = parseReadme(
+      readme(
+        [
+          "- [Academic Tool](https://a.example.org) - Free for labs. `[CLI]` 🎓 🐧",
+          "- [Paid Tool](https://p.example.org) - Paid for everyone. `[GUI]` 💰",
+        ].join("\n"),
+      ),
+    )
+    expect(list.entries.map((e) => e.tags)).toEqual([
+      ["cli", "academic", "linux"],
+      ["gui", "commercial"],
+    ])
+  })
 })

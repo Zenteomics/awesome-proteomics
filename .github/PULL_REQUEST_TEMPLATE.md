@@ -32,7 +32,7 @@ Closes #___
 - [ ] Description is one line, factual, and follows the [format guide](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#entry-format)
 - [ ] Entry is placed in the correct section, alphabetically
 - [ ] Cross-references added for multi-category tools (if applicable)
-- [ ] Commercial tools are marked with 💰
+- [ ] License marked: 🎓 free for academic use only, 💰 paid
 - [ ] CI passes (link check + awesome-lint + spell-check)
 
 ## Checklist for guides and workflows
