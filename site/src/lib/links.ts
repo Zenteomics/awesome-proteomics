@@ -28,6 +28,7 @@ export const DOC_ROUTES: Record<string, string> = {
   "GOVERNANCE.md": "/governance/",
   "CODE_OF_CONDUCT.md": "/code-of-conduct/",
   "SECTION_CHAMPION_GUIDE.md": "/section-champions/",
+  "SECURITY.md": "/security/",
   "guides/README.md": "/guides/",
   "workflows/README.md": "/workflows/",
 }

@@ -91,6 +91,12 @@ export const COMMUNITY_DOCS: CommunityDoc[] = [
     label: "Code of conduct",
     blurb: "How we treat each other here.",
   },
+  {
+    slug: "security",
+    repoPath: "SECURITY.md",
+    label: "Security",
+    blurb: "How the site is protected and how to report a problem.",
+  },
 ]
 
 /** The intro document of a folder (`guides/README.md`), without its title. */
