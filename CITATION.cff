@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Awesome Proteomics, please cite it as below."
+title: "Awesome Proteomics"
+type: dataset
+abstract: >-
+  A curated list of tools, resources, and knowledge for mass spectrometry-based proteomics,
+  covering both bottom-up (peptide-centric) and top-down (proteoform-centric) approaches.
+authors:
+  - name: Zenteomics
+  - family-names: Ergin
+    given-names: Enes K.
+repository-code: "https://github.com/Zenteomics/awesome-proteomics"
+url: "https://awesome.zenteomics.com"
+license: CC0-1.0
+keywords:
+  - proteomics
+  - mass spectrometry
+  - bioinformatics
+  - awesome list

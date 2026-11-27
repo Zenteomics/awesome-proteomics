@@ -52,7 +52,7 @@ None yet. Every section is maintainer-managed until a champion has been active f
 
 ### Contributors
 
-Anyone who submits a PR, opens an issue, or participates in Discussions is a contributor. All contributors appear in GitHub's contributor graph. Major contributors (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists (see [Citation](#citation)).
+Anyone who submits a PR, opens an issue, or participates in Discussions is a contributor. All contributors appear in GitHub's contributor graph. Major contributors (10+ accepted entries or a published guide) will be listed as authors in the project's citation file, `CITATION.cff` (see [Citation](#citation)).
 
 ---
 
@@ -250,7 +250,7 @@ The website's changes page and its RSS feed list every addition, removal, and ed
 
 ### Citation
 
-A citation file and an archived release with a DOI are planned. Major contributors will be listed as authors.
+The repository's [`CITATION.cff`](./CITATION.cff) says how to cite the list, and GitHub's "Cite this repository" button turns it into APA or BibTeX. Major contributors are added to it as authors. An archived release with a DOI is planned.
 
 ---
 

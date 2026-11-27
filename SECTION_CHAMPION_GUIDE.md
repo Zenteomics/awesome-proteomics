@@ -91,7 +91,7 @@ The warm-up period exists to protect both the project and you. For the project: 
 Championing a section is volunteer work, and the project makes sure that work is visible:
 
 - **Public attribution.** After the warm-up period, your name and GitHub handle appear next to your section in the [Current Champions](./GOVERNANCE.md#current-champions) list.
-- **Citation authorship.** Champions who meet the major contributor threshold (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists.
+- **Citation authorship.** Champions who meet the major contributor threshold (10+ accepted entries or a published guide) will be listed as authors in the project's citation file, `CITATION.cff`.
 - **Guide authorship.** Champions are encouraged to write guides in their area of expertise. Guide authors receive full attribution in the frontmatter and the guides index.
 - **Launch co-authorship.** Pre-launch champions are co-authors of the launch announcement thread.
 - **GitHub contributor graph.** All your PRs and reviews show up in the standard GitHub contributor metrics.
