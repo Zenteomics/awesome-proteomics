@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import PageHeader from "../components/PageHeader.astro"
 import { COMMUNITY_DOCS } from "../lib/docs"
 import { listHistory } from "../lib/history"
-import { getList, REPO_FACTS_CHECKED } from "../lib/list"
+import { getList, LINKS_CHECKED, REPO_FACTS_CHECKED } from "../lib/list"
 import { GITHUB_BLOB, GITHUB_REPO } from "../lib/repo"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
@@ -63,10 +63,12 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
       <p>
         The list last changed on <a href="/changes/">{lastChange ?? "n/a"}</a>. Every week a link
         check runs over the list, the guides and the workflows, and keeps one{" "}
-        <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. The same week,
-        GitHub is asked whether each linked repository is archived, when it last saw a commit and
-        what its latest release is; those facts were last fetched on {REPO_FACTS_CHECKED}. Each
-        section shows the quarter it was last verified.
+        <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. An entry whose
+        link failed two checks in a row carries a "Link failing" flag
+        {LINKS_CHECKED ? `; the last check ran on ${LINKS_CHECKED}` : ""}. The same week, GitHub is
+        asked whether each linked repository is archived, when it last saw a commit and what its
+        latest release is; those facts were last fetched on {REPO_FACTS_CHECKED}. Each section shows
+        the quarter it was last verified.
       </p>
 
       <h2 id="how-this-site-works">How this site works</h2>

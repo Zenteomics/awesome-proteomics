@@ -1,7 +1,8 @@
 name: Maintenance
 
-# Weekly upkeep that needs the network: repository facts for the site, and a link check of
-# the list. Neither runs on pull requests, so no contributed code ever runs with a write token.
+# Weekly upkeep that needs the network: repository facts and link health for the site, and the
+# broken-links issue. It runs only on schedule or by hand, never on pull requests, so no
+# contributed code ever runs with a write token.
 on:
   schedule:
     - cron: "0 6 * * 1"
@@ -15,13 +16,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  repo-facts:
-    name: Refresh repository facts
+  upkeep:
+    name: Refresh repository facts and link health
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     permissions:
       contents: write
       pull-requests: write
+      issues: write
 
     steps:
       - uses: actions/checkout@v7
@@ -34,17 +36,51 @@ jobs:
         with:
           node-version: ${{ steps.toolchain.outputs.node }}
 
-      # The script has no dependencies; it reads README.md and calls the GitHub GraphQL API.
+      # The scripts have no dependencies; this one reads README.md and calls the GitHub GraphQL API.
       - name: Fetch archived state, last commit and latest release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node site/scripts/repo-meta.mjs --report "$RUNNER_TEMP/report.md"
+        run: node site/scripts/repo-meta.mjs --report "$RUNNER_TEMP/repo-report.md"
 
-      # Only the dates of the check changed: nothing to propose.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config site/lychee.toml --no-progress
+            README.md 'guides/*.md' 'workflows/*.md' CONTRIBUTING.md GOVERNANCE.md
+            SECTION_CHAMPION_GUIDE.md CODE_OF_CONDUCT.md SECURITY.md
+          format: json
+          output: ${{ runner.temp }}/links.json
+          fail: false
+          jobSummary: false
+
+      # Failing links, and whether each also failed last week, for the entry flags.
+      - name: Record link health
+        run: node site/scripts/link-health.mjs "$RUNNER_TEMP/links.json" --report "$RUNNER_TEMP/links-report.md"
+
+      - name: Update the broken-links issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Broken links in the list"
+        run: |
+          failing=$(node -e 'console.log(Object.keys(require("./site/src/data/link-health.json").failing).length)')
+          number=$(gh issue list --state all --search "in:title \"$TITLE\"" --json number,title -q ".[] | select(.title == env.TITLE) | .number" | head -1)
+          if [ "$failing" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/links-report.md"
+              gh issue reopen "$number" 2>/dev/null || true
+            else
+              gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/links-report.md"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All links passed the check on $(date -u +%F)." 2>/dev/null || true
+          fi
+
+      # Only the dates of the checks changed: nothing to propose.
       - name: Detect changes
         id: diff
         run: |
-          if git diff --numstat -I '"checked"' -- site/src/data/repo-meta.json | grep -q .; then
+          if git diff --numstat -I '"checked"' -- site/src/data/repo-meta.json site/src/data/link-health.json | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -56,52 +92,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BRANCH: automation/repo-facts
         run: |
+          { cat "$RUNNER_TEMP/repo-report.md"; printf '\n## Link health\n\n'; cat "$RUNNER_TEMP/links-report.md"; } > "$RUNNER_TEMP/body.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          git add site/src/data/repo-meta.json
-          git commit -m "chore: refresh repository facts"
+          git add site/src/data/repo-meta.json site/src/data/link-health.json
+          git commit -m "chore: refresh repository facts and link health"
           git push --force origin "$BRANCH"
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
           else
-            gh pr create --head "$BRANCH" --title "chore: refresh repository facts" --body-file "$RUNNER_TEMP/report.md"
-          fi
-
-  links:
-    name: Check links in the list
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      issues: write
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Check links
-        id: lychee
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: >-
-            --config site/lychee.toml --no-progress
-            README.md 'guides/*.md' 'workflows/*.md' CONTRIBUTING.md GOVERNANCE.md
-          output: ${{ runner.temp }}/links.md
-          fail: false
-
-      # One standing issue holds the latest report; it is reopened when links break again.
-      - name: Update the broken-links issue
-        if: steps.lychee.outputs.exit_code != 0
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TITLE: "Broken links in the list"
-        run: |
-          number=$(gh issue list --state all --search "in:title \"$TITLE\"" --json number,title -q ".[] | select(.title == env.TITLE) | .number" | head -1)
-          if [ -n "$number" ]; then
-            gh issue edit "$number" --body-file "$RUNNER_TEMP/links.md"
-            gh issue reopen "$number" 2>/dev/null || true
-          else
-            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/links.md"
+            gh pr create --head "$BRANCH" --title "chore: refresh repository facts and link health" --body-file "$RUNNER_TEMP/body.md"
           fi

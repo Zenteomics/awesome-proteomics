@@ -3,6 +3,7 @@ import { cleanSlug, README_NON_SECTIONS } from "./links"
 import { htmlToText, renderBlock, renderInline } from "./markdown"
 import { cachedOn, readRepoFile } from "./repo"
 import { sortTags, TAGS } from "./tags"
+import linkHealth from "../data/link-health.json"
 import repoMeta from "../data/repo-meta.json"
 
 export interface Entry {
@@ -26,6 +27,15 @@ export interface Entry {
   line: number
   /** Repository facts when the link is a GitHub repository (src/data/repo-meta.json). */
   repo?: RepoFacts
+  /** Set when the link failed two weekly link checks in a row (src/data/link-health.json). */
+  linkFailing?: LinkFailing
+}
+
+export interface LinkFailing {
+  /** ISO date of the first failed check. */
+  since: string
+  /** HTTP status code, or "timeout" or "error". */
+  status: string
 }
 
 export interface RepoFacts {
@@ -38,6 +48,15 @@ export interface RepoFacts {
 const REPOS = repoMeta.repos as Record<string, RepoFacts>
 /** The date the repository facts were fetched; ages are measured from it. */
 export const REPO_FACTS_CHECKED = repoMeta.checked
+
+const FAILING = linkHealth.failing as Record<string, LinkFailing & { confirmed: boolean }>
+/** The date of the last link check, or null before the first one. */
+export const LINKS_CHECKED: string | null = linkHealth.checked
+
+function linkFailing(url: string): LinkFailing | undefined {
+  const f = FAILING[url]
+  return f?.confirmed ? { since: f.since, status: f.status } : undefined
+}
 
 function repoFacts(url: string): RepoFacts | undefined {
   const m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/.exec(url)
@@ -205,6 +224,7 @@ export function parseReadme(source: string): List {
       legacy: section.anchor === "deprecated--legacy",
       line,
       repo: repoFacts(url),
+      linkFailing: linkFailing(url),
     }
     const last = lastBlock()
     if (last?.kind === "entries" && last.label === label) last.entries.push(entry)

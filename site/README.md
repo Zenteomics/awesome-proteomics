@@ -52,14 +52,23 @@ The build refuses a README it cannot read as `CONTRIBUTING.md` describes and lis
 GITHUB_TOKEN=$(gh auth token) node scripts/repo-meta.mjs --report report.md
 ```
 
+## Link health
+
+`src/data/link-health.json` records the links that failed the weekly link check: since when, with what status, and whether they also failed the check before. An entry whose link failed two checks in a row shows a "Link failing" flag, so a host that is down for an afternoon is not reported. `scripts/link-health.mjs` builds the file from lychee's JSON report and refuses to write when more than half the links fail, which points at the runner's network rather than the links. To run it locally:
+
+```sh
+lychee --config lychee.toml --format json --output links.json ../README.md '../guides/*.md' '../workflows/*.md'
+node scripts/link-health.mjs links.json --report report.md
+```
+
 ## Automation
 
-| Workflow      | When                   | What it does                                      |
-| ------------- | ---------------------- | ------------------------------------------------- |
-| `Site`        | pull requests, `main`  | format, type check, unit tests, build, audit      |
-| `Lighthouse`  | pull requests, monthly | 0.95 minimum in each Lighthouse category          |
-| `Maintenance` | weekly                 | repository facts pull request; broken-links issue |
-| Dependabot    | weekly npm, monthly CI | grouped dependency updates                        |
+| Workflow      | When                   | What it does                                    |
+| ------------- | ---------------------- | ----------------------------------------------- |
+| `Site`        | pull requests, `main`  | format, type check, unit tests, build, audit    |
+| `Lighthouse`  | pull requests, monthly | 0.95 minimum in each Lighthouse category        |
+| `Maintenance` | weekly                 | facts and link health pull request; links issue |
+| Dependabot    | weekly npm, monthly CI | grouped dependency updates                      |
 
 - The `Maintenance` workflow opens pull requests with the repository token. GitHub does not start other workflows for those, so run `Site` on them by hand or push a commit before merging.
 - It needs "Allow GitHub Actions to create and approve pull requests" enabled under Settings, Actions, General.

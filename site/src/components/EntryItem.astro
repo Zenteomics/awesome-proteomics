@@ -62,8 +62,17 @@ const chip = (t: (typeof tags)[number]) =>
     )}
   </div>
   <p class="entry-desc" set:html={entry.descHtml} />
-  {(archived || inactive || release) && (
+  {(archived || inactive || release || entry.linkFailing) && (
     <p class="entry-meta">
+      {entry.linkFailing && (
+        <span
+          class="flag"
+          data-level="warn"
+          title={`Failed the weekly link check twice in a row (${entry.linkFailing.status})`}
+        >
+          ▲ Link failing since {entry.linkFailing.since}
+        </span>
+      )}
       {archived && (
         <span class="flag" data-level="fail">
           ■ Archived on GitHub
