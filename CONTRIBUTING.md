@@ -293,7 +293,7 @@ Every pull request runs the `Site` check, which builds the website from the READ
 - **Section champions** are named in the [Current Champions](GOVERNANCE.md#current-champions) list (after a 3-month active probation period). See [SECTION_CHAMPION_GUIDE.md](./SECTION_CHAMPION_GUIDE.md) for details.
 - **Major contributors** (10+ accepted entries or a published guide) will be listed as authors in the project's citation record once it exists (see [Citation](GOVERNANCE.md#citation)). In academia, citations are the currency that matters; we want contributors to get real credit.
 - **Guide authors** receive full attribution in their guide's frontmatter and in the guides index.
-- **All contributors** appear in GitHub's contributor graph.
+- **All contributors** appear in GitHub's contributor graph, and the website's changes page names who made each change: the commit's author and anyone in a `Co-authored-by:` line. AI assistants and bots are not credited, even when a tool adds them as co-authors; see [Use of AI-Assisted Tools](#use-of-ai-assisted-tools).
 
 ---
 

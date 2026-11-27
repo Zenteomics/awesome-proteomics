@@ -21,6 +21,7 @@ const monthName = (key: string) =>
     year: "numeric",
     timeZone: "UTC",
   })
+const contributors = new Set(changes.flatMap((c) => c.people.map((p) => p.name))).size
 const total = (k: "added" | "removed" | "updated", list = changes) =>
   list.reduce((n, c) => n + c[k].length, 0)
 // A commit touching this many entries is an import or a restructure; its names fold away.
@@ -34,11 +35,15 @@ const FOLD = 40
   <PageHeader
     eyebrow="Changelog"
     title="Recent changes"
-    lead="Every change to the list is a commit in the public repository. This page reads that history: what was added, removed, or edited, and when."
+    lead="Every change to the list is a commit in the public repository. This page reads that history: what was added, removed, or edited, when, and by whom."
   >
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
       <span>
         <span class="text-ink">{changes.length}</span> updates
+      </span>
+      <span>
+        <span class="text-ink">{contributors}</span>
+        {contributors === 1 ? " contributor" : " contributors"}
       </span>
       <span>
         <span class="text-ink">+{total("added")}</span> added
@@ -124,6 +129,22 @@ const FOLD = 40
                     ]
                       .filter(Boolean)
                       .join(" · ")}
+                    {c.people.length > 0 && " · by "}
+                    {c.people.map((p, i) => (
+                      <>
+                        {i > 0 && ", "}
+                        {p.login ? (
+                          <a
+                            href={`https://github.com/${p.login}`}
+                            class="text-ink hover:text-accent"
+                          >
+                            {p.name}
+                          </a>
+                        ) : (
+                          <span class="text-ink">{p.name}</span>
+                        )}
+                      </>
+                    ))}
                   </span>
                   <a href={`${GITHUB_REPO}/commit/${c.sha}`} class="hover:text-accent">
                     {c.sha.slice(0, 7)} ↗
