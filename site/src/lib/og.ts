@@ -39,7 +39,7 @@ const FONTS = [
     style: "normal" as const,
   },
 ]
-const MARK = `data:image/svg+xml;base64,${readFileSync(path.join(SITE, "public", "brand", "zenteomics-mark-on-dark.svg")).toString("base64")}`
+const MARK = `data:image/svg+xml;base64,${readFileSync(path.join(SITE, "public", "brand", "awesome-proteomics-mark-on-dark.svg")).toString("base64")}`
 
 // Brand Toolchain colours on the dark surface.
 const C = {
@@ -80,7 +80,7 @@ function card(c: OgCard): Node {
     [
       h("div", { display: "flex", alignItems: "center", justifyContent: "space-between" }, [
         h("div", { display: "flex", alignItems: "center", gap: 18 }, [
-          h("img", { width: 98, height: 48 }, undefined, { src: MARK, width: 98, height: 48 }),
+          h("img", { width: 147, height: 72 }, undefined, { src: MARK, width: 147, height: 72 }),
           h("span", { fontFamily: "Mono", fontSize: 28, color: C.ink }, "awesome-proteomics"),
         ]),
         h(

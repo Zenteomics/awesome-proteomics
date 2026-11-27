@@ -90,7 +90,7 @@ mise exec -- pnpm build    # static site in dist/
 Logos, favicons, and colour tokens are copies from the Zenteomics brand kit. Do not edit them here; replace them with a fresh export from the kit. The names and logos are © Zenteomics, all rights reserved, and not covered by the repository's CC0 dedication.
 
 - `public/brand/awesome-proteomics-*`, `public/favicon.*`, `public/apple-touch-icon.png`: the Awesome Proteomics logo
-- `public/brand/zenteomics-*`: the Zenteomics lockup in the footer and the mark on the per-page link previews
+- `public/brand/zenteomics-*`: the Zenteomics lockup in the footer, crediting the maintainer
 - `src/styles/zenteomics-tokens.css`
 - `public/og-image.png`, the site's link preview, exported from the kit's `awesome-proteomics` social card
 
