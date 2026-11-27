@@ -166,7 +166,7 @@ Guides use a YAML `status` field in their frontmatter: `current`, `outdated`, or
 
 - A guide is marked **"Outdated"** after **18 months** without review.
 - The "Last Reviewed" date in the frontmatter is the reference point, and the website shows it on each guide.
-- Outdated guides are not removed. They remain in the directory with their status set to `outdated`, so readers know the content may no longer reflect current best practices.
+- Outdated guides are not removed. They remain in the directory with their status set to `outdated`, and the website shows a banner on them, so readers know the content may no longer reflect current best practices. A superseded guide's banner links to its replacement.
 - Anyone can submit an update PR to refresh an outdated guide and reset the review date.
 - If a guide is fully replaced by a newer one, set its status to `superseded_by` with a link to the replacement.
 

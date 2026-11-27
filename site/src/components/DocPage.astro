@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import { resolveHref } from "../lib/links"
 import type { Heading } from "../lib/markdown"
 import { GITHUB_BLOB, GITHUB_EDIT } from "../lib/repo"
 
@@ -31,6 +32,12 @@ const {
   tags = [],
 } = Astro.props
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
+// Status from the front matter: current, outdated, or "superseded_by: guides/replacement.md".
+const supersededBy = /^superseded_by:\s*(.+)$/.exec(status ?? "")?.[1]
+// The path is written from the repository root, as in GOVERNANCE.md.
+const replacement = supersededBy ? resolveHref(supersededBy, "README.md") : undefined
+const outdated = status === "outdated"
+const statusLabel = supersededBy ? "Superseded" : status
 // "@handle" or "Name (@handle)" become a link to the GitHub profile.
 const handle = author ? /@([A-Za-z0-9-]+)/.exec(author)?.[1] : undefined
 const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
@@ -65,9 +72,9 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
             Reviewed <span class="text-ink">{lastReviewed}</span>
           </span>
         )}
-        {status && (
+        {statusLabel && (
           <span class="tag" data-group="status">
-            {status}
+            {statusLabel}
           </span>
         )}
         <a href={`${GITHUB_EDIT}/${repoPath}`} class="hover:text-accent">
@@ -87,6 +94,34 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
     </div>
   </div>
 
+  {(outdated || replacement) && (
+    <div class="mx-auto max-w-6xl px-5 pt-6">
+      <p
+        class="max-w-3xl rounded-lg border border-border-strong bg-accent-soft px-5 py-4 text-sm text-ink"
+        role="note"
+      >
+        {replacement ? (
+          <>
+            This page is superseded. Read{" "}
+            <a href={replacement} class="text-accent underline">
+              its replacement
+            </a>{" "}
+            instead; this one stays for reference.
+          </>
+        ) : (
+          <>
+            This page is marked outdated
+            {lastReviewed ? `: it was last reviewed on ${lastReviewed}` : ""}, and may no longer
+            reflect current practice.{" "}
+            <a href={`${GITHUB_EDIT}/${repoPath}`} class="text-accent underline">
+              An update is welcome
+            </a>
+            .
+          </>
+        )}
+      </p>
+    </div>
+  )}
   <div class="mx-auto grid max-w-6xl gap-12 px-5 pt-4 lg:grid-cols-[1fr_14rem]">
     <article class="prose min-w-0 max-w-3xl pt-6" set:html={html} />
     {toc.length > 1 && (
