@@ -4,7 +4,7 @@ on:
   # Pull requests that can change what the site serves.
   pull_request:
     paths:
-      - "README.md"
+      - "*.md"
       - "guides/**"
       - "workflows/**"
       - "site/**"

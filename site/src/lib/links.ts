@@ -88,6 +88,8 @@ export function resolveHref(href: string, fromRepoPath: string): string {
   const target = hashAt === -1 ? href : href.slice(0, hashAt)
   const hash = hashAt === -1 ? "" : href.slice(hashAt + 1)
 
+  // A bare "#" points at the page itself.
+  if (target === "" && hash === "") return "#"
   if (target === "")
     return fromRepoPath === "README.md" ? readmeRoute(hash, fromRepoPath) : `#${hash}`
 

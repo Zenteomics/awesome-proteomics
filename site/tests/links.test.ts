@@ -4,6 +4,7 @@ import { cleanSlug, resolveHref } from "../src/lib/links"
 describe("resolveHref", () => {
   it.each([
     ["https://example.org/x", "README.md", "https://example.org/x"],
+    ["#", "README.md", "#"],
     ["guides/beginners-guide.md", "README.md", "/guides/beginners-guide/"],
     ["guides/", "README.md", "/guides/"],
     [

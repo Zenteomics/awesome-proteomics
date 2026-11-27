@@ -127,6 +127,22 @@ function wrapTables(html: string): string {
     .replace(/<\/table>/g, "</table></div>")
 }
 
+/** Drops a trailing `# comment`, but not a `#` inside a quoted value. */
+function stripComment(line: string): string {
+  let quote = ""
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]
+    if (quote) {
+      if (ch === quote) quote = ""
+    } else if (ch === '"' || ch === "'") {
+      quote = ch
+    } else if (ch === "#" && /\s/.test(line[i - 1] ?? "")) {
+      return line.slice(0, i).trimEnd()
+    }
+  }
+  return line
+}
+
 /** Splits YAML-style front matter of flat keys, strings and lists from a Markdown body. */
 export function splitFrontMatter(src: string): {
   meta: Record<string, string | string[]>
@@ -137,7 +153,7 @@ export function splitFrontMatter(src: string): {
   if (!m) return { meta, body: src }
   let listKey: string | undefined
   for (const raw of m[1].split("\n")) {
-    const line = raw.replace(/\s+#.*$/, "")
+    const line = stripComment(raw)
     const item = /^\s+-\s+(.+)$/.exec(line)
     if (item && listKey) {
       ;(meta[listKey] as string[]).push(unquote(item[1]))
@@ -173,7 +189,12 @@ export function renderDoc(src: string, fromRepoPath: string): Doc {
   const { meta, body } = splitFrontMatter(src)
   let title = typeof meta.title === "string" ? meta.title : ""
   const lines = body.split("\n")
-  const h1 = lines.findIndex((l) => /^# /.test(l))
+  // The first level-1 heading outside a code block is the title.
+  let fence = false
+  const h1 = lines.findIndex((l) => {
+    if (l.startsWith("```")) fence = !fence
+    return !fence && /^# /.test(l)
+  })
   if (h1 !== -1) {
     if (!title) title = lines[h1].slice(2).trim()
     lines.splice(h1, 1)
