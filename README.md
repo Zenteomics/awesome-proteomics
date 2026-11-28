@@ -267,6 +267,7 @@ _Last Verified: Q4 2026_
 - [OpenDVP](https://github.com/CosciaLab/openDVP) - Open-source deep visual proteomics framework linking imaging (QuPath/Napari/MCMICRO) with SpatialData/AnnData and label-free proteomics ([preprint](https://doi.org/10.1101/2025.07.13.662099)). `[API]`
 - [HiTMaP](https://github.com/MASHUOA/HiTMaP) - R package for FDR-controlled peptide mass fingerprinting annotation and spatial visualization of MALDI imaging proteomics data ([paper](https://doi.org/10.1038/s41467-021-23461-w)). `[API]` 📦
 - [Corona](https://github.com/SchweppeLab/Corona) - Virtual mass spectrometer that replays scans in real time over Thermo IAPI / Helios so developers can build and test real-time MS instrument apps without hardware. `[GUI]`
+- [XNova](https://github.com/xLinkKnight/XNova) - Crosslink search engine built on Sage for whole-proteome XL-MS searches with non-cleavable crosslinkers. `[CLI]` 🧪
 
 > Native and intact-protein MS deconvolution is covered by UniDec under [Top-Down Proteomics](#top-down-proteomics); diaPASEF ion-mobility DIA is supported within [FragPipe](#discovery-proteomics) and [DIA-NN](#dia-tools).
 
@@ -393,7 +394,7 @@ _Last Verified: Q4 2026_
 - [EncyclopeDIA](https://bitbucket.org/searleb/encyclopedia) - Library search engine for DIA using chromatogram and DDA-based spectral libraries; Walnut implements PECAN-style library-free FASTA search; also ships Scribe, listed under [Deprecated & Legacy](#deprecated--legacy). `[DIA]` `[CLI]` `[GUI]`
 - [nf-encyclopedia](https://github.com/TalusBio/nf-encyclopedia) - Nextflow pipeline connecting MSConvert, EncyclopeDIA, and MSstats for DIA with or without chromatogram libraries ([paper](https://doi.org/10.1021/acs.jproteome.2c00613)). `[DIA]` `[CLI]` 📦
 - [Carafe2](https://github.com/Noble-Lab/Carafe) - Deep learning tool that builds experiment-specific in silico spectral libraries by fine-tuning RT, fragment intensity, and (for timsTOF) ion mobility models on DIA data, including native Bruker .d ([preprint](https://doi.org/10.64898/2026.03.27.714846)). `[DIA]` `[CLI]` `[GUI]` 🧪
-- [Pioneer](https://github.com/nwamsley1/Pioneer.jl) - Julia tool for quantitative analysis of DIA and DDA data ([preprint](https://doi.org/10.64898/2026.02.16.706201)). `[DDA]` `[DIA]` 🎓 🧪
+- [Pioneer](https://pioneeromics.bio/) - Identifies and quantifies peptides and proteins from DIA and DDA runs with spectrum-centric search of Altimeter/Koina predicted libraries, on a desktop or a cluster ([source](https://github.com/nwamsley1/Pioneer.jl), [preprint](https://doi.org/10.64898/2026.02.16.706201)). `[DDA]` `[DIA]` `[CLI]` `[GUI]` 🎓
 - [Disc-Hub](https://github.com/yuyiwen-yiyuwen/Disc_Hub) - Python package for benchmarking DIA target-decoy ML strategies (semi/fully supervised/k-fold × LDA/SVM/XGBoost/MLP) ([paper](https://doi.org/10.1093/bioadv/vbaf232)). `[DIA]` `[API]`
 - [DIAlignR](https://github.com/Roestlab/DIAlignR) - R package for retention time alignment across DIA and SWATH runs for consistent quantification ([paper](https://doi.org/10.1074/mcp.TIR118.001132)). `[DIA]` `[API]`
 - [Calib-RT](https://github.com/chenghui03/Calib_RT) - Peptide retention-time calibration for DIA spectral libraries (PyPI: pycalib-rt) ([paper](https://doi.org/10.1093/bioinformatics/btae417)). `[DIA]` `[API]`
@@ -401,6 +402,7 @@ _Last Verified: Q4 2026_
 - [specL](https://bioconductor.org/packages/specL) - Bioconductor package that builds MRM spectral assay libraries from BiblioSpec (Spectronaut export) ([paper](https://doi.org/10.1093/bioinformatics/btv105)). `[DIA]` `[Targeted]` `[API]`
 - [STAVER](https://github.com/Ran485/STAVER) - Uses standardized reference DIA datasets to reduce non-biological variation and noise in large-scale hybrid spectral-library DIA quantification ([paper](https://doi.org/10.1093/bib/bbae553)). `[DIA]` `[CLI]` `[API]`
 - [DIA-Umpire](https://github.com/Nesvilab/DIA-Umpire) - Untargeted DIA analysis that generates pseudo-MS/MS spectra ([paper](https://doi.org/10.1038/nmeth.3255)). `[DIA]` `[CLI]` ([benchmark](https://doi.org/10.1038/nbt.3685))
+- [MuMDIA](https://github.com/CompOmics/MuMDIA) - Rust DIA search engine for Orbitrap, Astral and diaPASEF data, with optional DeepLC, MS2PIP and IM2Deep predictions and target-decoy FDR control. `[DIA]` `[Label-Free]` `[CLI]` `[GUI]` 🧪
 
 ### Targeted / SRM / PRM
 
@@ -869,6 +871,7 @@ _Last Verified: Q4 2026_
 - [compareMS2](https://github.com/524D/compareMS2) - Computes global similarity and distance between MS/MS datasets in MGF format for QC, phylogenetics and species authentication ([paper](https://doi.org/10.1021/acs.jproteome.2c00457)). `[CLI]` `[GUI]`
 - [CAT-APP](https://www.bloodecosystem.com/tools/CAT-APP/) - Web platform that detects and corrects erythrocyte/platelet/coagulation contamination in plasma proteomics matrices ([preprint](https://doi.org/10.1101/2025.07.08.663798)). `[GUI]`
 - [proteoQC](https://github.com/wenbostar/proteoQC) - R package that writes HTML quality reports for MS/MS search results. `[API]`
+- [QC-espresso](https://github.com/lanfredig/QC-espresso_DIA) - Quality-control reports for DIA-NN results, read from report.parquet and the FASTA, covering contaminants, LC performance and quantification ([preprint](https://doi.org/10.64898/2026.10.29.762921)). `[DIA]` `[GUI]` 🧪
 
 ### Pipelines & Frameworks
 
@@ -897,6 +900,7 @@ _Last Verified: Q4 2026_
 - [Ursgal](https://github.com/ursgal/ursgal) - Python module providing a unified interface to run, combine, and post-process results from multiple bottom-up search engines. `[CLI]` `[API]`
 - [ProteomIQon](https://csbiology.github.io/ProteomIQon/) - Command-line tools for building MS proteomics pipelines, from mzML conversion to protein inference and quantification ([Zenodo](https://doi.org/10.5281/zenodo.6335068)). `[CLI]`
 - [ProtPipe](https://github.com/NIH-CARD/ProtPipe) - Singularity pipeline, run from the command line or SLURM, for DIA-NN, Spectronaut and FragPipe output: QC, differential abundance, enrichment, AP-MS and immunopeptidomics ([paper](https://doi.org/10.1093/gpbjnl/qzae083)). `[CLI]` `[GUI]` 📦
+- [quantmsdiann](https://github.com/bigbio/quantmsdiann) - Nextflow pipeline that runs DIA-NN from SDRF metadata through library prediction, search and quantification, with containers for HPC and cloud. `[DDA]` `[DIA]` `[CLI]` 🎓 📦
 
 ### Cloud & HPC
 
@@ -1252,6 +1256,7 @@ _Last Verified: Q4 2026_
 - [MegaPX](https://github.com/rki-mf2/MegaPX) - Multi-index tool that assigns de novo peptide sequences to large protein databases with an IBF index ([paper](https://doi.org/10.1093/bioinformatics/btag134)). `[CLI]` 🐧
 - [TaxIt](https://gitlab.com/mkuhring/TaxIt) - Iterative pipeline for untargeted strain-level identification from single-organism MS/MS of pathogens, with a species screen followed by strain proteomes and abundance weighting ([paper](https://doi.org/10.1021/acs.jproteome.9b00714)). `[CLI]`
 - [NovoLign](https://github.com/hbckleikamp/NovoLign) - DIAMOND alignment of de novo sequenced peptides for metaproteomic taxonomic profiling, database-search QC, and reference-DB construction ([paper](https://doi.org/10.1093/ismeco/ycae121)).
+- [glaDIAtor-nf](https://github.com/elolab/glaDIAtor-nf) - Nextflow workflow for metaproteomics DDA and DIA data on workstations and HPC clusters. `[DDA]` `[DIA]` `[CLI]` 📦
 
 ### Proteogenomics
 
