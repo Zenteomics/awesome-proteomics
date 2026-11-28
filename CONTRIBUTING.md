@@ -118,7 +118,12 @@ The same format and quality bar apply. All non-tool entries should be genuinely 
 
 Commercial tools are welcome; real labs use them, and excluding them would make the list dishonest. However:
 
-1. **Mark the license:** 🎓 when the tool is free for academic and non-profit use but commercial use needs a license (registration is fine); 💰 when everyone pays, or the tool runs only inside paid software, such as a Proteome Discoverer node. A tool free for everyone carries no mark.
+1. **Mark the license:** 🎓 when the tool is free for academic and non-profit use but commercial use needs a license (registration is fine); 💰 when everyone pays, or the tool runs only inside paid software, such as a Proteome Discoverer node. A tool free for everyone carries no mark. The same rule settles the harder cases:
+    - No license stated on the project's pages: no mark.
+    - Databases and other data resources follow the same marks; non-commercial terms such as CC BY-NC get 🎓.
+    - Open code whose trained models or weights are for non-commercial use only: 🎓.
+    - A tool that needs a 🎓 or 💰 tool to run carries that mark.
+    - Pages that contradict each other: the stricter mark, until the project says otherwise.
 2. **Technical descriptions only:** state capabilities and supported formats (e.g., "Supports TMTpro 18-plex quantification, DIA, and Thermo .raw input"). No comparative claims, no marketing language.
 3. **Vendor employees must disclose:** if you work for or are affiliated with the tool's vendor, tick **[Vendor Contributed]** in the Disclosure section of the pull request template and name the company.
 
@@ -135,9 +140,10 @@ We maintain a "Deprecated & Legacy" section documenting tools that have been sup
 ### Obituary format
 
 ```markdown
-~~[Tool Name](url)~~ - Superseded by [Successor](url). Original contribution: X.
-Reason for deprecation: Y. Last usable version: vN.N (YYYY).
+- [Tool Name](url) - What it contributed. Superseded by [Successor](url): why it was superseded. Last version vN.N (YYYY).
 ```
+
+An obituary is one line, like every entry. Without a successor, write `No successor: <why>.` instead; leave out the last-version sentence when the version is not known.
 
 Include:
 
