@@ -29,12 +29,12 @@ A quick triage before the tables:
 
 ## 1. Raw vendor (instrument) formats
 
-Proprietary formats written directly by the mass spectrometer. Many modern tools read them natively, though often only on Windows because vendor libraries are Windows-only. Convert when your tool, operating system, or archive requires it.
+Proprietary formats written directly by the mass spectrometer. Many modern tools read them natively. For most vendors that works only on Windows, because their reader libraries are Windows-only; Thermo `.raw` and Bruker timsTOF `.d` are the exceptions. Convert when your tool, operating system, or archive requires it.
 
 | Format | Extension | Vendor | Notes |
 | --- | --- | --- | --- |
-| Thermo RAW | `.raw` (single file) | Thermo Fisher | The most common raw format in practice. Read natively by FragPipe, MaxQuant, and MetaMorpheus on Windows; converted cross-platform by ThermoRawFileParser. |
-| Bruker | `.d` (folder) | Bruker | A folder holding `analysis.tdf` (timsTOF, with TIMS ion-mobility data), `analysis.tsf` (timsTOF fleX MALDI, no ion mobility), or `analysis.baf` (QTOF). The `.tdf`/`.tsf` files are SQLite-based. Read natively by DIA-NN and FragPipe. |
+| Thermo RAW | `.raw` (single file) | Thermo Fisher | The most common raw format in practice. Read natively by FragPipe, MaxQuant, and MetaMorpheus on Windows and Linux, since Thermo's RawFileReader is a .NET library that also runs under .NET or Mono; converted on any platform by ThermoRawFileParser. |
+| Bruker | `.d` (folder) | Bruker | A folder holding `analysis.tdf` (timsTOF, with TIMS ion-mobility data), `analysis.tsf` (timsTOF fleX MALDI, no ion mobility), or `analysis.baf` (QTOF). The `.tdf`/`.tsf` files are SQLite-based. Read natively by DIA-NN; FragPipe reads timsTOF ddaPASEF `.d` directly and diaPASEF through diaTracer, and other Bruker `.d` acquisitions after conversion to mzML. |
 | SCIEX WIFF | `.wiff` + `.wiff.scan`, `.wiff2` | SCIEX | Always travels with its companion `.scan` file. Conversion needs vendor DLLs on Windows. |
 | Agilent | `.d` (folder) | Agilent | Same extension as Bruker but a different internal layout (MassHunter `.bin`/`.xml` files). |
 | Waters | `.raw` (folder) | Waters | A folder despite the name (MassLynx `_FUNC`/`.dat` files). Can also hold ion-mobility (IMS) data on Synapt instruments. |
@@ -121,7 +121,7 @@ The mapping that answers "I have X, how do I get to something my tool reads?" Wa
 | Agilent `.d` | msconvert (Windows) | mzML | most search engines |
 | Waters `.raw` | msconvert (Windows) | mzML | most search engines |
 | Overlapping / staggered DIA (any vendor) | msconvert with demultiplexing | demuxed mzML | DIA search tools |
-| mzML / mzXML | search engine (MSFragger, Comet, Sage) | pepXML / mzIdentML | Percolator, TPP, Philosopher |
+| mzML / mzXML | search engine (MSFragger, Comet) | pepXML / mzIdentML | Percolator, TPP, Philosopher |
 | pepXML | TPP (PeptideProphet, ProteinProphet) | protXML | protein inference and reporting |
 | mzML | DIA-NN | report.tsv / .parquet | MSstats, R/Python stats |
 
@@ -133,7 +133,7 @@ Conversion tools live under [Data Repositories & Standards](../README.md#data-re
 
 ## Caveats
 
-Native vendor reading often depends on the operating system (Windows for most Thermo, SCIEX, Agilent, and Waters libraries), so the same tool may behave differently on Linux or macOS. Format support also changes between tool versions. When in doubt, mzML is the safest interchange target. This sheet reflects the common state of the field as of the last reviewed date.
+Native vendor reading often depends on the operating system (Windows for most SCIEX, Agilent, and Waters libraries; Thermo's and Bruker's timsTOF readers also run on Linux), so the same tool may behave differently on Linux or macOS. Format support also changes between tool versions. When in doubt, mzML is the safest interchange target. This sheet reflects the common state of the field as of the last reviewed date.
 
 ## Links
 

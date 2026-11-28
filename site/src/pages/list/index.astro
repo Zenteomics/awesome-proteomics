@@ -8,6 +8,10 @@ const { sections, entries } = getList()
 const pad = (n: number) => String(n).padStart(2, "0")
 // Bars share one scale: the largest section fills the track.
 const max = Math.max(...sections.map((s) => s.count))
+const sizeLabel = (n: number) =>
+  n === max
+    ? `${n} entries, the largest section`
+    : `${n} entries, ${Math.round((n / max) * 100)}% of the largest section`
 ---
 
 <BaseLayout
@@ -44,14 +48,11 @@ const max = Math.max(...sections.map((s) => s.count))
             )}
           </div>
           <div class="font-mono text-xs text-muted">
-            <p class="flex items-baseline justify-between">
-              <span>
-                <span class="text-ink">{s.count}</span> entries
-              </span>
-              <span>{Math.round((s.count / entries.length) * 100)}%</span>
+            <p>
+              <span class="text-ink">{s.count}</span> entries
             </p>
-            <svg class="bar mt-2" role="img" aria-label={`${s.count} of ${entries.length} entries`}>
-              <title>{`${s.count} of ${entries.length} entries`}</title>
+            <svg class="bar mt-2" role="img" aria-label={sizeLabel(s.count)}>
+              <title>{sizeLabel(s.count)}</title>
               <rect class="bar-track" width="100%" height="8" rx="4"></rect>
               <rect
                 class="bar-fill"

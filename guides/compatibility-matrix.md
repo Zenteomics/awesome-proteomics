@@ -48,7 +48,7 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 | DIA-NN 🎓               |      ✅       |          ✅           |     ✅ ^2     |      🔄      |      🔄       |      ✅      |
 | MaxQuant                |      ✅       |          ✅           |      ✅       |      ✅      |      🔄       |      ✅      |
 | MetaMorpheus            |      ✅       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^3     |
-| Sage                    |     🟡 ^4     |         🟡 ^4         |      🔄       |      🔄      |      🔄       |    ✅ ^5     |
+| Sage                    |      🔄       |         🟡 ^4         |      🔄       |      🔄      |      🔄       |    ✅ ^5     |
 | Comet                   |      🔄       |          🔄           |      🔄       |      🔄      |      🔄       |    ✅ ^6     |
 | OpenMS                  |     🔄 ^7     |          🔄           |      🔄       |      🔄      |      🔄       |      ✅      |
 | AlphaPept / AlphaDIA    |      ✅       |          ✅           |      🔄       |      🔄      |      🔄       |      ✅      |
@@ -62,7 +62,7 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 1. FragPipe reads Bruker `.d` natively for ddaPASEF (timsTOF). Other Bruker `.d` acquisitions should be converted to `mzML`. timsTOF reading on Windows needs the Visual C++ 2017 redistributable installed.
 2. DIA-NN reads SCIEX `.wiff` only on **Windows**, and only after copying the ProteoWizard SCIEX/Clearcore `.dll` files into the DIA-NN folder. On native Linux builds DIA-NN supports `.d`, `.raw`, `.mzML`, and its own `.dia` only (no `.wiff`).
 3. MetaMorpheus also accepts `.mgf`. `.mzML` must be centroided.
-4. Sage began as an `mzML`-only engine; recent versions add direct Thermo `.raw` and Bruker `.d` (`.tdf`) reading. If you are on an older build or hit trouble, fall back to `mzML`.
+4. Sage began as an `mzML`-only engine; recent versions read Bruker timsTOF `.d` directly. Thermo `.raw` still needs converting to `mzML` first. If you are on an older build or hit trouble with `.d`, fall back to `mzML`.
 5. Sage also reads `mzMLb` (HDF5-backed mzML) and can stream compressed spectra from cloud storage.
 6. Comet also reads `mzXML`, `.mgf`, and `.ms2`.
 7. OpenMS works on `mzML` natively; convert vendor formats with MSConvert or ThermoRawFileParser first. It also ships its own conversion tools.
@@ -115,7 +115,7 @@ Practical rule: when in doubt, convert to **centroided `mzML`** with MSConvert a
 
 Two vendor formats travel off Windows cleanly, which matters for cluster and cloud pipelines:
 
-- **Thermo `.raw`** can be read on Linux/macOS without Windows through **ThermoRawFileParser** (.NET, cross-platform). This is why tools like MetaMorpheus read Thermo `.raw` directly on Linux, and why Thermo conversion works in Docker.
+- **Thermo `.raw`** is read on Linux and macOS through Thermo's **RawFileReader**, a .NET library that runs under .NET or Mono. Tools that embed it, such as MetaMorpheus, FragPipe and MaxQuant, read `.raw` directly there, and **ThermoRawFileParser** uses it to convert `.raw` to `mzML` on any platform.
 - **Bruker timsTOF `.tdf`/`.tsf`** are readable on Linux because Bruker's **TDF-SDK** ships Windows _and_ Linux builds. This is what lets DIA-NN, FragPipe, and MaxQuant read Bruker `.d` natively on Linux servers. Note TDF-SDK does **not** read the older `.baf`.
 
 Everything else - SCIEX `.wiff`, Agilent `.d`, Waters `.raw` - depends on **Windows-only** vendor DLLs. On Linux/macOS, convert to `mzML` first (typically on a Windows box or via the ProteoWizard Docker image).
