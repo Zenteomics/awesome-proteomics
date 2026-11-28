@@ -109,13 +109,6 @@ export const TAGS: TagDef[] = [
     group: "status",
   },
   {
-    slug: "production",
-    marker: "🏭",
-    label: "🏭 Production",
-    meaning: "Production-grade / built for high throughput",
-    group: "status",
-  },
-  {
     slug: "experimental",
     marker: "🧪",
     label: "🧪 Experimental",

@@ -15,20 +15,20 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC0_1.0-9B59B6?style=flat-square" alt="CC0 1.0"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-27AE60?style=flat-square" alt="Contributions Welcome"></a>
+  <a href="LICENSE"><img src="media/badges/awesome-proteomics-badge-license.png" height="20" alt="CC0 1.0"></a>
+  <a href="CONTRIBUTING.md"><img src="media/badges/awesome-proteomics-badge-contributions.png" height="20" alt="Contributions Welcome"></a>
 </p>
 
 <p align="center">
-  <a href="guides/"><img src="https://img.shields.io/badge/guides-deep--dives-8E44AD?style=flat-square" alt="Guides"></a>
-  <a href="workflows/"><img src="https://img.shields.io/badge/workflows-pipelines-2980B9?style=flat-square" alt="Workflows"></a>
-  <a href="GOVERNANCE.md"><img src="https://img.shields.io/badge/governance-how_we_run-16A085?style=flat-square" alt="Governance"></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code_of_conduct-Contributor_Covenant-E74C3C?style=flat-square" alt="Code of Conduct"></a>
+  <a href="guides/"><img src="media/badges/awesome-proteomics-badge-guides.png" height="20" alt="Guides"></a>
+  <a href="workflows/"><img src="media/badges/awesome-proteomics-badge-workflows.png" height="20" alt="Workflows"></a>
+  <a href="GOVERNANCE.md"><img src="media/badges/awesome-proteomics-badge-governance.png" height="20" alt="Governance"></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="media/badges/awesome-proteomics-badge-code-of-conduct.png" height="20" alt="Code of Conduct"></a>
 </p>
 
 > **New to proteomics data?** [Start here &rarr;](guides/beginners-guide.md)
 
-**Project Health** &middot; Links Checked: `2026-09-27` (internal links and updated sources) | New Tools this Month: `na` | Stale Entries Pruned: `na`
+**Website:** [awesome.zenteomics.com](https://awesome.zenteomics.com) to search, filter and browse the list; the whole list as JSON at [/list.json](https://awesome.zenteomics.com/list.json).
 
 _Inclusion does not constitute endorsement. Tools free only for academic use are marked with 🎓, paid tools with 💰. See the [contribution guidelines](CONTRIBUTING.md) for entry format and quality bar._
 
@@ -91,8 +91,6 @@ _Inclusion does not constitute endorsement. Tools free only for academic use are
 - [Community \& Organizations](#community--organizations)
 - [Research Labs \& Software Portals](#research-labs--software-portals)
 - [Guides \& Workflows](#guides--workflows)
-- [Contributing](#contributing)
-- [License](#license)
 
 ---
 
@@ -126,7 +124,6 @@ Each entry follows the format `[Name](link) - One-line description.` with option
 | 🎓    | Free for academic and non-profit use; commercial use needs a license |
 | 💰    | Paid for everyone, or runs only inside paid software                 |
 | 📦    | Containerized image available (Docker / Singularity)                 |
-| 🏭    | Production-grade / built for high throughput                         |
 | 🧪    | Experimental / research-stage                                        |
 
 **Platform** - shown only when support is non-obvious or restricted:

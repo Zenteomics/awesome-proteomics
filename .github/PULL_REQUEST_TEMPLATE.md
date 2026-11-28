@@ -16,7 +16,7 @@ Closes #___
 
 - [ ] New list entry (tool, resource, paper, dataset, etc.)
 - [ ] Update to an existing entry (description, link, tags)
-- [ ] Deprecated / legacy tool obituary
+- [ ] Deprecated & Legacy obituary
 - [ ] New guide or mini-guide
 - [ ] New or updated workflow
 - [ ] Other (describe below)

@@ -44,10 +44,9 @@ With optional metadata tags:
 - 🎓 → Free for academic and non-profit use; commercial use needs a license
 - 💰 → Paid for everyone, or runs only inside paid software
 - 📦 → Containerized (Docker/Singularity available)
-- 🏭 → Production-grade / high-throughput
 - 🧪 → Experimental / research-stage
 
-**Capability tags**: the README [Legend](README.md#legend) is the reference, and the website's build refuses any other tag:
+**Interface and data-type tags**: the README [Legend](README.md#legend) is the reference, and the website's build refuses any other tag:
 
 - Data type: `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[SILAC]` `[Targeted]`
 - Interface: `[CLI]` `[GUI]` `[API]`
