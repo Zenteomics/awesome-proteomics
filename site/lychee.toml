@@ -12,5 +12,6 @@ exclude = [
   '^https?://(www\.)?example\.(org|com)',
   '^url$',
   '^link$',
+  '^https://doi\.org/\.\.\.$',
 ]
 exclude_path = ["site", "plan"]
