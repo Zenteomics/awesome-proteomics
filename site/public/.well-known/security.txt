@@ -1,4 +1,5 @@
 Contact: mailto:hello@zenteomics.com
+Contact: https://github.com/zenteomics/awesome-proteomics/security/advisories/new
 Expires: 2027-11-26T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://awesome.zenteomics.com/.well-known/security.txt

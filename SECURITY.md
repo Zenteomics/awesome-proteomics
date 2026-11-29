@@ -4,7 +4,7 @@ This repository holds a curated list and the code of its website, awesome.zenteo
 
 ## Reporting a vulnerability
 
-Email **hello@zenteomics.com** with "Security" in the subject. Please do not open a public issue for a vulnerability. Include the page or file, what you observed, and how to reproduce it. You will get a reply within 7 days.
+Report it privately through [GitHub's vulnerability reporting](https://github.com/zenteomics/awesome-proteomics/security/advisories/new), or email **hello@zenteomics.com** with "Security" in the subject. Please do not open a public issue for a vulnerability. Include the page or file, what you observed, and how to reproduce it. You will get a reply within 7 days.
 
 In scope:
 
