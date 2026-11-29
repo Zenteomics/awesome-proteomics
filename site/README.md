@@ -54,10 +54,10 @@ GITHUB_TOKEN=$(gh auth token) node scripts/repo-meta.mjs --report report.md
 
 ## Link health
 
-`src/data/link-health.json` records the links that failed the weekly link check: since when, with what status, and whether they also failed the check before. An entry whose link failed two checks in a row shows a "Link failing" flag, so a host that is down for an afternoon is not reported. `scripts/link-health.mjs` builds the file from lychee's JSON report and refuses to write when more than half the links fail, which points at the runner's network rather than the links. To run it locally:
+`src/data/link-health.json` records the links that failed the weekly link check: since when, with what status, and whether they also failed the check before. An entry whose link failed two checks in a row shows a "Link failing" flag, so a host that is down for an afternoon is not reported. `scripts/link-health.mjs` builds the file from lychee's JSON report and refuses to write when more than half the links fail, which points at the runner's network rather than the links. A link that fails on its certificate (expired, or a chain that lacks an intermediate, which browsers still load) is listed in the report under its own heading and never flagged. To run it locally:
 
 ```sh
-lychee --config lychee.toml --format json --output links.json ../README.md '../guides/*.md' '../workflows/*.md'
+lychee --config lychee.toml --cookie-jar cookies.json --format json --output links.json ../README.md '../guides/*.md' '../workflows/*.md'
 node scripts/link-health.mjs links.json --report report.md
 ```
 

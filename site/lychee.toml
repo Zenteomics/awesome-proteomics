@@ -1,5 +1,6 @@
 # Link check settings for the weekly Maintenance workflow and local runs:
-#   lychee --config site/lychee.toml README.md 'guides/*.md' 'workflows/*.md'
+#   lychee --config site/lychee.toml --cookie-jar COOKIES.json README.md 'guides/*.md' 'workflows/*.md'
+# Some publishers redirect in a loop until the client keeps their cookies, hence the cookie jar.
 
 # Publishers and some lab sites refuse automated requests; a 403 or 429 is not a dead link.
 accept = ["200..=299", "403", "429"]

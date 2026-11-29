@@ -47,6 +47,7 @@ jobs:
         with:
           args: >-
             --config site/lychee.toml --no-progress
+            --cookie-jar ${{ runner.temp }}/lychee-cookies.json
             README.md 'guides/*.md' 'workflows/*.md' CONTRIBUTING.md GOVERNANCE.md
             SECTION_CHAMPION_GUIDE.md CODE_OF_CONDUCT.md SECURITY.md
           format: json
@@ -63,7 +64,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TITLE: "Broken links in the list"
         run: |
-          failing=$(node -e 'console.log(Object.keys(require("./site/src/data/link-health.json").failing).length)')
+          # Every link the report lists, failing or with a certificate problem, starts a line with "- ".
+          failing=$(grep -c '^- ' "$RUNNER_TEMP/links-report.md" || true)
           number=$(gh issue list --state all --search "in:title \"$TITLE\"" --json number,title -q ".[] | select(.title == env.TITLE) | .number" | head -1)
           if [ "$failing" -gt 0 ]; then
             if [ -n "$number" ]; then

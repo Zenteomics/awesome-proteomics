@@ -5,9 +5,12 @@
 // Writes src/data/link-health.json: every link that failed this run, the date it first failed,
 // and whether it also failed the run before (`confirmed`). Entries flag only confirmed links, so
 // a host that is down for an afternoon is not reported. Links that pass are dropped.
+// A link that fails on its certificate is reported apart and never flagged: the site is up,
+// and most such sites load in a browser.
 import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { certificateProblem } from "./lychee-status.mjs"
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const OUT = path.join(SITE, "src", "data", "link-health.json")
@@ -21,25 +24,30 @@ if (!input || (flag && flag !== "--report")) {
 const run = JSON.parse(await readFile(input, "utf8"))
 if (!run.total) throw new Error(`${input} checked no links; not writing ${OUT}`)
 
-/** url -> { status, files } for every failure and timeout in this run. */
+/** url -> { status, files } for every failure and timeout in this run; certificate failures apart. */
 const failing = new Map()
+const certificate = new Map()
 for (const [map, fallback] of [
   [run.error_map, "error"],
   [run.timeout_map, "timeout"],
 ]) {
   for (const [file, rows] of Object.entries(map ?? {})) {
     for (const row of rows) {
-      const status = row.status?.code ? String(row.status.code) : fallback
-      const seen = failing.get(row.url) ?? { status, files: new Set() }
+      const problem = certificateProblem(row.status)
+      const status = problem ?? (row.status?.code ? String(row.status.code) : fallback)
+      const into = problem ? certificate : failing
+      const seen = into.get(row.url) ?? { status, files: new Set() }
       seen.files.add(file)
-      failing.set(row.url, seen)
+      into.set(row.url, seen)
     }
   }
 }
 
 // More failures than successes means the runner's network failed, not the links.
-if (failing.size > run.total / 2) {
-  throw new Error(`${failing.size} of ${run.total} links failed; not writing ${OUT}`)
+if (failing.size + certificate.size > run.total / 2) {
+  throw new Error(
+    `${failing.size + certificate.size} of ${run.total} links failed; not writing ${OUT}`,
+  )
 }
 
 let previous = { failing: {} }
@@ -63,6 +71,7 @@ const confirmed = Object.entries(out.failing).filter(([, f]) => f.confirmed)
 const fresh = Object.entries(out.failing).filter(([, f]) => !f.confirmed)
 const line = ([url, f]) =>
   `- ${url} (${f.status}, failing since ${f.since}) in ${[...failing.get(url).files].join(", ")}`
+const certificateLine = ([url, f]) => `- ${url} (${f.status}) in ${[...f.files].join(", ")}`
 const report = [
   `Checked ${run.total} links on ${today}: ${failing.size} failing.`,
   "",
@@ -74,8 +83,14 @@ const report = [
   "",
   ...(fresh.length ? fresh.map(line) : ["None."]),
   "",
-  "Entries on the website flag the links in the first group.",
+  `### Certificate problems (${certificate.size})`,
+  "",
+  ...(certificate.size ? [...certificate].sort().map(certificateLine) : ["None."]),
+  "",
+  "Entries on the website flag the links in the first group. A certificate problem is never flagged: the site answers, and an incomplete certificate chain still loads in a browser; an expired certificate is worth telling its authors about.",
   "",
 ].join("\n")
 if (reportPath) await writeFile(reportPath, report)
-console.log(`${failing.size} failing (${confirmed.length} confirmed); wrote ${OUT}`)
+console.log(
+  `${failing.size} failing (${confirmed.length} confirmed), ${certificate.size} certificate problems; wrote ${OUT}`,
+)
