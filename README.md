@@ -287,6 +287,7 @@ _Last Verified: Q4 2026_
 - [PTMselect](https://sites.google.com/site/fredsoftwares/products/ptm-select) - Julia script that simulates protease combinations to maximize MS coverage of global or targeted PTM sites ([paper](https://doi.org/10.1038/s41598-019-40873-3)). `[CLI]`
 - [Rapid Peptides Generator (RPG)](https://gitlab.pasteur.fr/nmaillet/rpg) - Command-line tool that predicts protease cleavage sites with support for multiple enzymes and custom rules. `[CLI]`
 - [DigestedProteinDB](https://github.com/jankod/DigestedProteinDB) - Mass-indexed in silico peptide digest database (Java/RocksDB) with web and REST search by mass or sequence ([portal](https://digestedproteindb.pbf.hr/)). `[CLI]` `[API]`
+- [pepVet](https://github.com/LangeLab/pepVet) - R package that simulates digests with 40 enzyme rules, scores each peptide set for length, coverage, count, hydrophobicity and charge, and ranks enzymes per protein or across a proteome, with Skyline-ready peptide export ([docs](https://langelab.github.io/pepVet/)). `[API]`
 
 > Tissue and cell lysis, enrichment, and labeling steps are also handled within the suites under [Discovery Proteomics](#discovery-proteomics); PTM enrichment resources are listed under [Post-Translational Modifications](#post-translational-modifications).
 
@@ -479,6 +480,7 @@ _Last Verified: Q4 2026_
 - [PTMoreR](https://github.com/wangshisheng/PTMoreR) - Motif-window cross-species PTM ortholog mapper for comparative phosphoproteomics, enrichment, and kinase-substrate networks ([paper](https://doi.org/10.1016/j.crmeth.2024.100859)). `[GUI]`
 - [InstaNovo-P](https://github.com/instadeepai/InstaNovo-P) - Phosphorylation-specialized InstaNovo de novo sequencer for phosphopeptide identification and site localization beyond database search ([paper](https://doi.org/10.1038/s41467-026-75138-x)). `[CLI]` `[API]`
 - [MoMo (MEME Suite)](https://meme-suite.org/meme/doc/momo.html) - Discovers sequence motifs associated with modification sites, reimplementing motif-x and MoDL with a web server and source code. `[CLI]` `[GUI]` 🎓
+- [RoLiM](https://github.com/LangeLab/RoLiM_Standalone) - Finds enriched sequence motifs around modification or cleavage sites in peptide lists or sequences against a proteome background; the hosted server is offline, the standalone version runs locally with MySQL. `[CLI]`
 - [KSEA App](https://github.com/casecpb/KSEA) - Shiny web app for Kinase-Substrate Enrichment Analysis to infer changes in kinase activity from phosphoproteomics data. `[GUI]` 🎓
 - [KEA3](https://maayanlab.cloud/kea3/) - Web tool inferring upstream kinases whose putative substrates are enriched in a query protein or phosphoprotein list. `[GUI]` `[API]`
 - [GPS 6.0](http://gps.biocuckoo.cn/) - Kinase-specific phosphorylation-site predictor (~577 models covering ~44k kinases in 185 species) with multi-resource result annotation ([paper](https://doi.org/10.1093/nar/gkad383)). `[GUI]`
@@ -876,6 +878,7 @@ _Last Verified: Q4 2026_
 - [psm_utils](https://github.com/compomics/psm_utils) - Reads, writes and converts peptide-spectrum match files from many search engines ([paper](https://doi.org/10.1021/acs.jproteome.2c00609)). `[CLI]` `[GUI]` `[API]`
 - [Nova](https://github.com/SchweppeLab/Nova) - C# library for reading, writing and managing MS spectra and data for real-time applications ([paper](https://doi.org/10.1021/jasms.5c00141)). `[API]`
 - [mzcore (rustyms)](https://github.com/rusteomics/mzcore) - Rust (and Python) libraries for ProForma peptidoforms, theoretical fragmentation, and spectrum matching across complex PTM/XL/glyco cases ([paper](https://doi.org/10.1021/acs.analchem.5c02832)). `[API]`
+- [zmz](https://github.com/eneskemalergin/zmz) - Zig library that streams, indexes and writes mzML 1.0 and 1.1 in flat memory, decoding zlib and MS-Numpress arrays and keeping every controlled-vocabulary parameter as written. `[API]`
 - [Philosopher](https://philosopher.nesvilab.org/) - Command-line toolkit for proteomics validation, protein inference, FDR filtering and quantification, wrapping PeptideProphet and ProteinProphet ([paper](https://doi.org/10.1038/s41592-020-0912-y)). `[CLI]`
 - [PIA](https://github.com/medbioinf/pia) - Protein inference from one or several search engine results, run from the command line, Docker or Bioconda ([2015](https://doi.org/10.1021/acs.jproteome.5b00121); [2018](https://doi.org/10.1021/acs.jproteome.8b00723)). `[CLI]` 📦
 - [Trans-Proteomic Pipeline (TPP)](https://tppms.systemsbiology.net/) - Open-source suite for identification, validation, quantification, and visualization ([paper](https://doi.org/10.1021/acs.jproteome.2c00624)). `[CLI]` `[GUI]`
@@ -971,6 +974,9 @@ _Last Verified: Q4 2026_
 - [jPOST](https://jpostdb.org/) - Japan-based ProteomeXchange environment with jPOSTrepo ([repository](https://repository.jpostdb.org/)) for data deposition and jPOSTdb for uniformly reprocessed results.
 - [MassIVE](https://massive.ucsd.edu/) - Repository for MS proteomics data that supports reanalysis.
 - [MZA](https://github.com/PNNL-m-q/mza) - Converter from Agilent, Bruker TIMS, Thermo and mzML multidimensional MS data into a simple HDF5 layout that Python and R scripts read ([paper](https://doi.org/10.1021/acs.jproteome.2c00313)). `[CLI]`
+- [mzarc](https://github.com/eneskemalergin/mzarc) - Research compression codec that archives mzML losslessly byte for byte, or with bounded lossy m/z and intensity quantization; its archive format is still in development. `[CLI]` 🧪
+- [mzDiff](https://github.com/eneskemalergin/mzDiff) - Compares two mzML files by content rather than bytes: pairs spectra in any order, ignores converter bookkeeping, and grades each difference as critical, major or minor, with an HTML diff view. `[CLI]`
+- [mzValidate](https://github.com/eneskemalergin/mzValidate) - Native mzML validator that checks XML syntax, structure, binary arrays, index offsets, controlled-vocabulary terms and references in one streaming pass, with text or JSON reports. `[CLI]`
 - [Panorama Public](https://panoramaweb.org/home/wiki-page.view?name=panorama_public) - See [Targeted / SRM / PRM](#targeted--srm--prm).
 - [ppx](https://github.com/wfondrie/ppx) - Python interface to find and download files and metadata from ProteomeXchange repositories. `[API]`
 - [PRIDE](https://www.ebi.ac.uk/pride/) - Repository for mass spectrometry proteomics data hosted at EMBL-EBI, and a founding member of the ProteomeXchange consortium.
@@ -1377,7 +1383,7 @@ _Last Verified: Q4 2026_
 - [Heck Lab](https://www.hecklab.com/software/) - Utrecht biomolecular MS/proteomics software portal (XlinkX PD nodes, PhosphoDB, and related tools).
 - [IMP PD-Nodes](https://pd-nodes.org/) - Institute of Molecular Pathology (Mechtler) collection of Thermo Proteome Discoverer nodes (MS Amanda, MS Annika, and related tools). 💰
 - [Kuster Lab](https://www.mls.ls.tum.de/proteomics/home/) - TUM Proteomics and Bioanalytics software and resources (ProteomicsDB contributions, CurveCurator, and related tools) ([GitHub](https://github.com/kusterlab)).
-- [Lange Lab](https://github.com/LangeLab) - Quantitative proteomics and proteoform analysis tools (SQuAPP, ProteoForge, and related analysis resources).
+- [Lange Lab](https://github.com/LangeLab) - Quantitative proteomics, proteoform and PTM analysis tools (SQuAPP, HarmonizePy, pepVet, RoLiM, PXAudit, pxseek).
 - [Lehtiö Lab](https://github.com/lehtiolab) - Clinical proteomics and systems biology software (SubCellBarCode and related analysis packages).
 - [MacCoss Lab](https://skyline.ms/) - University of Washington hub for Skyline, Panorama, and related targeted / quantitative proteomics desktop and server tools.
 - [Mann Labs](https://github.com/MannLabs) - Max Planck and Copenhagen software group (AlphaPept, AlphaPeptDeep, AlphaTims, directLFQ, alphapepttools, and related packages).
