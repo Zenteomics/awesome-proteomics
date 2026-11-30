@@ -127,7 +127,7 @@ The mapping that answers "I have X, how do I get to something my tool reads?" Wa
 
 FragPipe, DIA-NN and MaxQuant read Thermo `.raw` and Bruker timsTOF `.d` directly; convert only for tools that need `mzML`.
 
-Conversion tools live under [Data Repositories & Standards](../README.md#data-repositories--standards): [ThermoRawFileParser](../README.md#data-repositories--standards) is cross-platform for Thermo data, and [ProteoWizard](../README.md#data-repositories--standards) (msconvert) covers nearly every vendor but needs Windows for most vendor libraries. For Bruker timsTOF handling, see also AlphaTims under [Advanced MS Applications](../README.md#advanced-ms-applications).
+Conversion tools live under [Data Formats & Conversion](../README.md#data-formats--conversion): [ThermoRawFileParser](../README.md#data-formats--conversion) is cross-platform for Thermo data, and [ProteoWizard](../README.md#data-formats--conversion) (msconvert) covers nearly every vendor but needs Windows for most vendor libraries. For Bruker timsTOF handling, see also AlphaTims under [Advanced MS Applications](../README.md#advanced-ms-applications).
 
 ## A note on completeness
 
@@ -140,7 +140,8 @@ Native vendor reading often depends on the operating system (Windows for most SC
 ## Links
 
 - [Beginner's Guide to Proteomics Data Analysis](beginners-guide.md) - where these formats fit in the workflow
-- [Data Repositories & Standards](../README.md#data-repositories--standards) - converters, repositories, and format specs
+- [Data Formats & Conversion](../README.md#data-formats--conversion) - converters, format libraries, and validators
+- [Data Repositories & Standards](../README.md#data-repositories--standards) - repositories and format specs
 - [Discovery Proteomics](../README.md#discovery-proteomics) - DDA search and quantification suites
 - [DIA Tools](../README.md#dia-tools) - DIA software that consumes these formats
 - [Targeted / SRM / PRM](../README.md#targeted--srm--prm) - Skyline and targeted assay tools

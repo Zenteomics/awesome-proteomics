@@ -116,7 +116,7 @@ export const TAGS: TagDef[] = [
     slug: "experimental",
     marker: "🧪",
     label: "🧪 Experimental",
-    meaning: "Experimental: beta, prototype, or no release or paper yet",
+    meaning: "Experimental: beta, prototype, or neither a release nor a paper",
     group: "status",
   },
   { slug: "linux", marker: "🐧", label: "🐧 Linux", meaning: "Linux", group: "platform" },

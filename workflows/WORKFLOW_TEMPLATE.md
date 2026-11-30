@@ -23,11 +23,11 @@ Raw files --> [Step 1: Convert] --> mzML --> [Step 2: Search] --> pepXML --> [St
 
 ## Step 1: Raw data conversion
 
-- **Tool**: [ThermoRawFileParser](../README.md#data-repositories--standards)
+- **Tool**: [ThermoRawFileParser](../README.md#data-formats--conversion)
 - **Input**: `.raw` files
 - **Output**: `.mzML` files
 
-**Alternatives**: [ProteoWizard msconvert](../README.md#data-repositories--standards) (GUI available, broader format support)
+**Alternatives**: [ProteoWizard msconvert](../README.md#data-formats--conversion) (GUI available, broader format support)
 
 ## Step 2: Database search
 

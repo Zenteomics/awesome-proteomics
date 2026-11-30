@@ -53,7 +53,7 @@ Choosing tags:
 - Acquisition (`[DDA]`, `[DIA]`) and quantification (`[Label-Free]`, `[TMT]`, `[SILAC]`) are separate properties: a DIA tool that quantifies without labels carries `[DIA]` `[Label-Free]`. Spectral counting is label-free. Leave data-type tags off a tool that works the same for any acquisition mode or labeling.
 - `[Targeted]` covers SRM (also called MRM) and PRM. `[SILAC]` means SILAC only; name other metabolic labeling (15N, heavy water) in the description.
 - `[CLI]` is for terminal tools and shell scripts; `[API]` for libraries, functions or notebooks you run from R, Python or MATLAB code, and for documented web APIs. Databases get `[API]` when they document programmatic access, and never `[GUI]`.
-- 📦 needs an official container image or an author-maintained Dockerfile. 🧪 is for tools their authors call beta or a prototype, or that have neither a release nor a paper.
+- 📦 needs an official container image or an author-maintained Dockerfile. 🧪 is for tools their authors call beta or a prototype, or that have neither a release nor a peer-reviewed paper (a preprint is not enough).
 - Deprecated & Legacy entries carry no tags.
 
 **Benchmark links**: where a peer-reviewed or widely accepted benchmarking study exists, append `([benchmark](url))`. Exclude preprint-only or single-author comparisons.
@@ -81,15 +81,17 @@ The description is the hardest part to get right. It should be **technical, fact
 ### Choosing the right section
 
 - Place each entry in the section matching its **primary use case**.
-- If a tool spans multiple sections, list the full entry in the primary section and add a terse cross-reference in the other:
+- If a tool spans multiple sections, list the full entry in the primary section and add a pointer line in the other:
 
 ```markdown
-*See also: [MaxQuant](#discovery-proteomics) (multi-purpose quantification suite)*
+- [MaxQuant](https://maxquant.org/) - See [Discovery Proteomics](#discovery-proteomics).
 ```
+
+- Each section and sub-section opens with one sentence saying what belongs there. An entry goes where that sentence fits; if no sentence fits, propose a new sub-section in an issue instead of stretching one.
 
 - Never duplicate the full description in multiple sections.
 
-> **Ordering within a section:** Tool and software sections are ordered by curated importance (the most essential and widely used entries first), reflecting this list's "judgment over aggregation" philosophy. Database and reference sections (Protein Databases & Knowledge Bases, Data Repositories & Standards, Community & Organizations, and Research Labs & Software Portals) and Deprecated & Legacy are ordered alphabetically for predictable lookup.
+> **Ordering within a section:** Tool and software sections are ordered by curated importance (the most essential and widely used entries first), reflecting this list's "judgment over aggregation" philosophy. Database and reference sections (Protein Databases & Knowledge Bases, Data Repositories & Standards, Community & Organizations, and Research Labs & Software Portals) and Deprecated & Legacy are ordered alphabetically, within each group where a section has groups, for predictable lookup.
 
 > **Groups inside a sub-section:** a long sub-section may split its entries into groups, each opened by a bold label on its own line (`**Search engines**`). Groups are ordered by the reader's workflow; entries inside a group follow the section's ordering rule.
 

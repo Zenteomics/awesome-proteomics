@@ -51,7 +51,7 @@ Here is the nuance most beginners miss: many modern tools read these vendor form
 - `mzTab` is the HUPO-PSI standard for reporting identifications and quantities in one readable table.
 - Most tools also emit their own tables (for example MaxQuant text output, or the DIA-NN report) that you load directly into R, Python, or a stats tool.
 
-When you do convert, the two standard tools are [ThermoRawFileParser](../README.md#data-repositories--standards) for Thermo data (cross-platform, so it works on Linux and macOS) and [ProteoWizard](../README.md#data-repositories--standards) (msconvert), which handles nearly every vendor but relies on Windows-only vendor libraries for most formats. Both are listed under Data Repositories & Standards.
+When you do convert, the two standard tools are [ThermoRawFileParser](../README.md#data-formats--conversion) for Thermo data (cross-platform, so it works on Linux and macOS) and [ProteoWizard](../README.md#data-formats--conversion) (msconvert), which handles nearly every vendor but relies on Windows-only vendor libraries for most formats. Both are listed under Data Repositories & Standards.
 
 ## Know your acquisition type
 
@@ -106,7 +106,8 @@ This guide covers bottom-up (peptide-centric) proteomics, the most common starti
 
 ## Links
 
-- [Data Repositories & Standards](../README.md#data-repositories--standards) - converters, repositories, and format specs
+- [Data Formats & Conversion](../README.md#data-formats--conversion) - converters, format libraries, and validators
+- [Data Repositories & Standards](../README.md#data-repositories--standards) - repositories and format specs
 - [Discovery Proteomics](../README.md#discovery-proteomics) - DDA search and quantification suites
 - [Quantitative Proteomics](../README.md#quantitative-proteomics) - DIA and targeted quantification
 - [Bioinformatics & Computational Tools](../README.md#bioinformatics--computational-tools) - the full computational toolbox
