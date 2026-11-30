@@ -59,7 +59,7 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 
 **Notes**
 
-1. FragPipe reads Bruker `.d` natively for ddaPASEF (timsTOF). Other Bruker `.d` acquisitions should be converted to `mzML`. timsTOF reading on Windows needs the Visual C++ 2017 redistributable installed.
+1. FragPipe reads Bruker timsTOF `.d` directly for ddaPASEF and through its diaTracer module for diaPASEF. Other Bruker `.d` acquisitions should be converted to `mzML`. timsTOF reading on Windows needs the Visual C++ 2017 redistributable installed.
 2. DIA-NN reads SCIEX `.wiff` only on **Windows**, and only after copying the ProteoWizard SCIEX/Clearcore `.dll` files into the DIA-NN folder. On native Linux builds DIA-NN supports `.d`, `.raw`, `.mzML`, and its own `.dia` only (no `.wiff`).
 3. MetaMorpheus also accepts `.mgf`. `.mzML` must be centroided.
 4. Sage began as an `mzML`-only engine; recent versions read Bruker timsTOF `.d` directly. Thermo `.raw` still needs converting to `mzML` first. If you are on an older build or hit trouble with `.d`, fall back to `mzML`.
@@ -77,19 +77,22 @@ It does **not** rank tools by quality or sensitivity - that belongs in tool-spec
 | ----------------------- | :-----: | :---: | :---: | ---------------------- | --------------- |
 | FragPipe / MSFragger 🎓 |   ✅    |  ✅   |  🟡   | GUI + CLI              | Free (academic) |
 | DIA-NN 🎓               |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Paid Enterprise; limited free Academia |
-| MaxQuant                |   ✅    |  ✅   |   —   | GUI (Win) + CLI        | Free            |
+| MaxQuant                |   ✅    |  🟡   |   —   | GUI (Win) + CLI        | Free            |
 | MetaMorpheus            |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
 | Sage                    |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
 | Comet                   |   ✅    |  ✅   |  ✅   | CLI                    | Open source     |
 | OpenMS                  |   ✅    |  ✅   |  ✅   | CLI + TOPPView GUI     | Open source     |
-| AlphaPept / AlphaDIA    |   ✅    |  ✅   |  ✅   | GUI + CLI              | Open source     |
-| Spectronaut 💰          |   ✅    |   —   |   —   | GUI                    | Commercial      |
-| Skyline                 |   ✅    |  🟡   |   —   | GUI + CLI (SkylineCmd) | Free            |
+| AlphaPept / AlphaDIA    |   ✅    |  🟡   |  🟡   | GUI + CLI              | Open source     |
+| Spectronaut 💰          |   ✅    |  🟡   |   —   | GUI (Win) + CLI        | Commercial      |
+| Skyline                 |   ✅    |   —   |   —   | GUI + CLI (SkylineCmd) | Free            |
 | Proteome Discoverer 💰  |   ✅    |   —   |   —   | GUI                    | Commercial      |
-| PEAKS Studio 💰         |   ✅    |   —   |  🟡   | GUI                    | Commercial      |
+| PEAKS Studio 💰         |   ✅    |   —   |   —   | GUI                    | Commercial      |
 
 - DIA-NN licensing checked on: 2026-09-27. Enterprise is paid; the free Academia edition has limited features and is restricted to non-profit academic research. See the [official edition and licensing information](https://github.com/vdemichev/DiaNN#dia-nn).
+- Platform columns checked against each vendor's own pages on: 2026-11-30.
 - MaxQuant runs as a GUI on Windows and from the command line on Linux (via .NET/Mono).
+- Spectronaut runs as a GUI on Windows; on Linux (Ubuntu 22.04 LTS) it runs from the command line only.
+- AlphaPept ships a Windows installer; on Linux and macOS it installs with pip and, in its own words, is not heavily tested. Thermo files there need Mono.
 - FragPipe and MetaMorpheus run on macOS, but native **vendor** reading is most reliable on Windows/Linux; on macOS, plan to work from `mzML`.
 - Skyline is a Windows application; Linux/macOS use is typically through containers or remote Windows, not a native build.
 
@@ -107,7 +110,7 @@ When native support runs out, almost everyone routes through **ProteoWizard MSCo
 | Shimadzu          | `LCD` (except ITOF)                             |
 | AB                | `T2D`                                           |
 
-It writes `mzML`, `mzXML`, `MGF`, and (recent versions) `txt`. **The vendor readers require Windows** and Microsoft .NET 4.8 or higher. On Linux/macOS, MSConvert is usually run via the official ProteoWizard Docker image (Wine under the hood).
+It writes `mzML`, `mzXML`, `MGF`, and (recent versions) `txt`. **MSConvert's vendor readers require Windows**, even for formats that other tools read on Linux, and Microsoft .NET 4.8 or higher. On Linux/macOS, MSConvert is usually run via the official ProteoWizard Docker image (Wine under the hood).
 
 Practical rule: when in doubt, convert to **centroided `mzML`** with MSConvert and feed that to any tool above.
 
@@ -123,7 +126,7 @@ Everything else - SCIEX `.wiff`, Agilent `.d`, Waters `.raw` - depends on **Wind
 ## Quick decision guide
 
 - **"I have Thermo `.raw`"** - open it directly in FragPipe, DIA-NN, MaxQuant, MetaMorpheus, Spectronaut, Skyline, Proteome Discoverer, or PEAKS. For Comet or OpenMS, convert to `mzML` first.
-- **"I have Bruker timsTOF `.d`"** - DIA-NN, FragPipe (ddaPASEF), MaxQuant, Spectronaut, Skyline, and PEAKS read it natively; convert other acquisitions to `mzML`.
+- **"I have Bruker timsTOF `.d`"** - DIA-NN, FragPipe (ddaPASEF directly, diaPASEF through diaTracer), MaxQuant, Spectronaut, Skyline, and PEAKS read it natively; convert other acquisitions to `mzML`.
 - **"I have SCIEX `.wiff`"** - MaxQuant, Spectronaut, Skyline, and PEAKS read it natively. DIA-NN reads it on Windows with the SCIEX DLLs. Otherwise convert to `mzML`.
 - **"I have Agilent `.d`"** - MaxQuant, Skyline, and PEAKS read it natively; otherwise convert to `mzML`.
 - **"I have Waters `.raw`"** - Spectronaut, Skyline, and PEAKS read it natively; otherwise convert to `mzML`.

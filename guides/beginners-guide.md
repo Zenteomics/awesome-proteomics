@@ -91,14 +91,14 @@ You do not need to learn every tool. For a first project, a small set covers mos
 
 - **DDA, all-in-one and beginner friendly:** [FragPipe](../README.md#discovery-proteomics) gives you a graphical pipeline built on MSFragger that handles identification and quantification end to end.
 - **DIA:** [DIA-NN](../README.md#dia-tools) handles both library-free and spectral-library workflows. Its free Academia edition has limited features and is restricted to non-profit academic research; Enterprise is paid. Check the [official edition and licensing information](https://github.com/vdemichev/DiaNN#dia-nn) before choosing an edition.
-- **Targeted, and a strong teaching tool:** [Skyline](../README.md#targeted--srm--prm) has an active tutorial library and an approachable interface.
+- **Targeted, and a strong teaching tool:** [Skyline](../README.md#targeted--srm--prm) has an active tutorial library and an approachable interface; it runs on Windows only.
 - **Downstream statistics:** [MSstats](../README.md#statistical-analysis) (scriptable, R based) or [Perseus](../README.md#statistical-analysis) (graphical) take you from a quantification table to differential results.
 
 Pick the one that matches your acquisition type, follow its official tutorial with a public dataset, and you will have a complete analysis behind you.
 
 ## Where to learn more
 
-For structured learning, the [General Resources](../README.md#general-resources) section lists beginner tutorials, free courses (EMBL-EBI, May Institute), textbooks, and key reviews. The [R for Mass Spectrometry](../README.md#start-here-tutorials--practical-guides) book is a good path if you want to learn the data structures hands on.
+For structured learning, the [General Resources](../README.md#general-resources) section lists beginner tutorials, courses (a free self-paced EMBL-EBI introduction, the May Institute program), textbooks, and key reviews. The [R for Mass Spectrometry](../README.md#start-here-tutorials--practical-guides) book is a good path if you want to learn the data structures hands on.
 
 ## Caveats
 

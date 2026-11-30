@@ -113,9 +113,9 @@ What you search against, and targeted-assay definitions.
 
 The mapping that answers "I have X, how do I get to something my tool reads?" Watch the platform notes: most vendor libraries are Windows-only.
 
-| You have | Convert with | You get | Then feed into |
+| You have | Convert or process with | You get | Then feed into |
 | --- | --- | --- | --- |
-| Thermo `.raw` | ThermoRawFileParser (cross-platform) or msconvert | mzML / MGF | FragPipe, DIA-NN, MaxQuant, MetaMorpheus |
+| Thermo `.raw` | ThermoRawFileParser (cross-platform) or msconvert | mzML / MGF | any mzML-reading tool |
 | Bruker `.d` (timsTOF) | Read natively, or msconvert | mzML | DIA-NN, FragPipe |
 | SCIEX `.wiff` / `.wiff2` | msconvert (vendor DLLs, Windows) | mzML | DIA-NN, OpenSWATH, Skyline |
 | Agilent `.d` | msconvert (Windows) | mzML | most search engines |
@@ -124,6 +124,8 @@ The mapping that answers "I have X, how do I get to something my tool reads?" Wa
 | mzML / mzXML | search engine (MSFragger, Comet) | pepXML / mzIdentML | Percolator, TPP, Philosopher |
 | pepXML | TPP (PeptideProphet, ProteinProphet) | protXML | protein inference and reporting |
 | mzML | DIA-NN | report.tsv / .parquet | MSstats, R/Python stats |
+
+FragPipe, DIA-NN and MaxQuant read Thermo `.raw` and Bruker timsTOF `.d` directly; convert only for tools that need `mzML`.
 
 Conversion tools live under [Data Repositories & Standards](../README.md#data-repositories--standards): [ThermoRawFileParser](../README.md#data-repositories--standards) is cross-platform for Thermo data, and [ProteoWizard](../README.md#data-repositories--standards) (msconvert) covers nearly every vendor but needs Windows for most vendor libraries. For Bruker timsTOF handling, see also AlphaTims under [Advanced MS Applications](../README.md#advanced-ms-applications).
 

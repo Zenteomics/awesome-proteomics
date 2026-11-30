@@ -10,6 +10,8 @@ tags: [workflow, dda, label-free, lfq, nextflow, quantms, msstats]
 
 **TL;DR:** Use [quantms](../README.md#cloud--hpc) for identification, label-free quantification, and quality control, then [MSstats](../README.md#statistical-analysis) for differential abundance. This example pins quantms 1.10.0. That release publishes QPX data and MSstats input tables; statistical analysis is a separate R step.
 
+> **How far this is checked:** the SDRF file and the R analysis run as written; the quantms run is checked through database search, not yet through quantification. See [Validation](#validation).
+
 ## Who this is for
 
 You have bottom-up, label-free DDA data and want to compare protein abundance between conditions. The worked example assumes six Thermo raw files from independent biological samples: three controls and three cases. Read the [Beginner's Guide](../guides/beginners-guide.md) for acquisition types and file formats.
