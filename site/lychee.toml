@@ -14,5 +14,8 @@ exclude = [
   '^url$',
   '^link$',
   '^https://doi\.org/\.\.\.$',
+  # Sites that time out for GitHub's hosted runners but load from other networks.
+  # Check each by hand when its entry is reviewed.
+  '^https://ionbot\.cloud/',
 ]
 exclude_path = ["site", "plan"]
