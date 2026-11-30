@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import EntryItem from "../../components/EntryItem.astro"
 import PageHeader from "../../components/PageHeader.astro"
-import { getList } from "../../lib/list"
+import { filterTags, getList } from "../../lib/list"
 import { TAGS, TAG_GROUPS, type TagDef } from "../../lib/tags"
 
 export function getStaticPaths() {
@@ -15,20 +15,27 @@ interface Props {
 
 const { tag } = Astro.props
 const { sections, entries } = getList()
-const tagged = entries.filter((e) => e.tags.includes(tag.slug))
+// A platform page lists everything that runs there: entries with its mark, plus software
+// without any platform mark, which is broadly cross-platform.
+const tagged = entries.filter((e) => filterTags(e).includes(tag.slug))
+const marked = tagged.filter((e) => e.tags.includes(tag.slug)).length
 const group = TAG_GROUPS.find((g) => g.key === tag.group)!
 const label = tag.group === "interface" || tag.group === "data" ? `[${tag.label}]` : tag.label
+const lead =
+  tag.group === "platform"
+    ? `Runs on ${tag.meaning}: ${tagged.length} entries. ${marked} carry the ${tag.marker} mark; ${tagged.length - marked} are cross-platform software with no mark.`
+    : `${tag.meaning}. ${tagged.length} entries.`
 ---
 
 <BaseLayout
   title={`${tag.label.replace(/^\S+ /, "")} tools`}
-  description={`${tagged.length} proteomics entries tagged ${label}: ${tag.meaning}.`}
+  description={
+    tag.group === "platform"
+      ? `${tagged.length} proteomics entries that run on ${tag.meaning}.`
+      : `${tagged.length} proteomics entries tagged ${label}: ${tag.meaning}.`
+  }
 >
-  <PageHeader
-    eyebrow={`Tag · ${group.title}`}
-    title={label}
-    lead={`${tag.meaning}. ${tagged.length} entries.`}
-  >
+  <PageHeader eyebrow={`Tag · ${group.title}`} title={label} lead={lead}>
     <p class="mt-4 text-sm text-muted">
       Combine this tag with others on the{" "}
       <a href={`/browse/?tag=${tag.slug}`} class="text-accent underline underline-offset-2">

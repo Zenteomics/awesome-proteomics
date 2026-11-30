@@ -115,7 +115,7 @@ const tagMeta = Object.fromEntries(
   <PageHeader
     eyebrow="Finder"
     title="Find a tool for your data"
-    lead="Answer a few questions and the list narrows to software that fits. Tools without a platform mark run everywhere, so they always stay in."
+    lead="Answer a few questions and the list narrows to software that fits. Tools without a platform mark are broadly cross-platform, so they stay in for every computer."
   >
     <div class="mt-6 flex flex-wrap items-center gap-2">
       <span class="mr-1 font-mono text-xs text-muted uppercase">Try</span>
@@ -222,6 +222,12 @@ const tagMeta = Object.fromEntries(
   }
   const taskSet = new Set(meta.tasks)
   const PLATFORMS = ["linux", "windows", "macos"]
+  const INTERFACES = ["cli", "gui", "api"]
+  // Acquisition and quantification are separate properties of a data set.
+  const DATA_FAMILIES = [
+    ["dda", "dia", "targeted"],
+    ["label-free", "tmt", "silac"],
+  ]
   let tools: Row[] = []
 
   function readForm() {
@@ -250,9 +256,19 @@ const tagMeta = Object.fromEntries(
       box.checked = wanted.has(box.value)
   }
 
+  /**
+   * Software that names no option from the chosen data type's family (no acquisition mode for
+   * DDA, no labelling for TMT) may still handle that data: it stays in, marked as unlisted.
+   * Software that names another option of the family does not.
+   */
+  function dataUnlisted(tags: string[], data: string): boolean {
+    const family = DATA_FAMILIES.find((f) => f.includes(data)) ?? []
+    return tags.some((t) => INTERFACES.includes(t)) && !tags.some((t) => family.includes(t))
+  }
+
   function matches(row: Row, q: ReturnType<typeof readForm>): boolean {
     const tags = row[5].split(" ")
-    if (q.data && !tags.includes(q.data)) return false
+    if (q.data && !tags.includes(q.data) && !dataUnlisted(tags, q.data)) return false
     if (q.ui && !tags.includes(q.ui)) return false
     // 💰 is paid for everyone; 🎓 is free for academics only.
     if (q.cost && tags.includes("commercial")) return false
@@ -274,7 +290,7 @@ const tagMeta = Object.fromEntries(
     return a
   }
 
-  function entryItem(row: Row): HTMLElement {
+  function entryItem(row: Row, unlisted: string): HTMLElement {
     const li = document.createElement("li")
     li.className = "entry"
     const head = document.createElement("div")
@@ -295,15 +311,24 @@ const tagMeta = Object.fromEntries(
     more.className = "entry-where"
     more.href = row[3]
     more.textContent = "In the list →"
-    li.append(head, desc, more)
+    li.append(head, desc)
+    if (unlisted) {
+      const note = document.createElement("p")
+      note.className = "font-mono text-[0.7rem] text-muted"
+      note.textContent = `Data type not listed: check its documentation for ${unlisted}`
+      li.append(note)
+    }
+    li.append(more)
     return li
   }
 
+  /** The visible text of the checked answer to a question. */
+  const label = (name: string) =>
+    form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.nextElementSibling
+      ?.textContent ?? ""
+
   function describe(q: ReturnType<typeof readForm>): string {
     const parts: string[] = []
-    const label = (name: string) =>
-      form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.nextElementSibling
-        ?.textContent ?? ""
     if (q.data) parts.push(label("data"))
     if (q.os) parts.push(`on ${label("os")}`)
     if (q.ui) parts.push(label("ui").toLowerCase())
@@ -313,12 +338,19 @@ const tagMeta = Object.fromEntries(
 
   function update(push: boolean) {
     const q = readForm()
-    const found = tools.filter((r) => matches(r, q))
+    const isListed = (r: Row) => !q.data || r[5].split(" ").includes(q.data)
+    // Tools that name the chosen data type come first in each area.
+    const found = tools
+      .filter((r) => matches(r, q))
+      .sort((a, b) => Number(isListed(b)) - Number(isListed(a)))
+    const listed = found.filter(isListed).length
+    const dataLabel = q.data ? label("data") : ""
     const grouped = new Map<string, Row[]>()
     for (const r of found) grouped.set(r[2], [...(grouped.get(r[2]) ?? []), r])
 
     summary.textContent = found.length
-      ? `${found.length} tools in ${grouped.size} areas${describe(q)}`
+      ? `${found.length} tools in ${grouped.size} areas${describe(q)}` +
+        (q.data ? `; ${listed} list ${dataLabel}, ${found.length - listed} do not list it` : "")
       : `No tools match${describe(q)}. Loosen one answer.`
     results.replaceChildren()
     for (const [context, rows] of grouped) {
@@ -328,17 +360,20 @@ const tagMeta = Object.fromEntries(
       h.className = "flex items-baseline justify-between gap-3"
       const title = document.createElement("span")
       title.className = "font-semibold text-ink"
-      title.textContent = context.split(" / ").at(-1)!
+      // Keys read "Section / Sub-section"; sub-section titles may contain " / " themselves.
+      const cut = context.indexOf(" / ")
+      title.textContent = cut < 0 ? context : context.slice(cut + 3)
       const count = document.createElement("span")
       count.className = "font-mono text-xs text-muted"
       count.textContent = `${rows.length}`
       h.append(title, count)
       const where = document.createElement("p")
       where.className = "font-mono text-[0.7rem] text-muted"
-      where.textContent = context.includes(" / ") ? context.split(" / ")[0] : ""
+      where.textContent = cut < 0 ? "" : context.slice(0, cut)
       const ul = document.createElement("ul")
       ul.className = "mt-2"
-      rows.slice(0, PER_GROUP).forEach((r) => ul.append(entryItem(r)))
+      const item = (r: Row) => entryItem(r, isListed(r) ? "" : dataLabel)
+      rows.slice(0, PER_GROUP).forEach((r) => ul.append(item(r)))
       card.append(h, where, ul)
       if (rows.length > PER_GROUP) {
         const more = document.createElement("button")
@@ -346,7 +381,7 @@ const tagMeta = Object.fromEntries(
         more.className = "mt-3 font-mono text-xs text-accent hover:underline"
         more.textContent = `Show ${rows.length - PER_GROUP} more`
         more.addEventListener("click", () => {
-          rows.slice(PER_GROUP).forEach((r) => ul.append(entryItem(r)))
+          rows.slice(PER_GROUP).forEach((r) => ul.append(item(r)))
           more.remove()
         })
         card.append(more)

@@ -52,6 +52,8 @@ With optional metadata tags:
 - Interface: `[CLI]` `[GUI]` `[API]`
 - Platform: 🐧 🪟 🍎 (Linux / Windows / macOS). Use **only** when platform support is non-obvious or restricted
 
+Tags close the line: the description and its links come first, then the tags. Only a benchmark link may follow them.
+
 **Benchmark links**: where a peer-reviewed or widely accepted benchmarking study exists, append `([benchmark](url))`. Exclude preprint-only or single-author comparisons.
 
 ### How to write a one-line description
@@ -223,9 +225,11 @@ A workflow without containerized or scripted steps is a suggestion, not a workfl
 To keep the list DRY (Don't Repeat Yourself):
 
 - Each tool has **one primary entry** with the full description and tags.
-- Other sections where the tool is relevant get a **terse cross-reference**:
+- Other sections where the tool is relevant get a **pointer line**, with no tags:
 
-    `*See also: [Tool](#section) (role in this context)*`
+    `- [Tool](https://link) - See [Section](#section-anchor).`
+
+    The website shows the pointer in place but counts, searches and exports only the primary entry.
 
 - **Bidirectional linking**: list entries link to relevant guides/workflows, and every guide/workflow links back to the specific list entries it mentions.
 

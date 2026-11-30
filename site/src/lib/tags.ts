@@ -20,7 +20,11 @@ export const TAG_GROUPS: { key: TagGroup; title: string; blurb: string }[] = [
   { key: "interface", title: "Interface", blurb: "How you use it" },
   { key: "data", title: "Data type", blurb: "What it processes" },
   { key: "status", title: "Status", blurb: "Maturity and licensing" },
-  { key: "platform", title: "Platform", blurb: "Shown only when support is restricted" },
+  {
+    key: "platform",
+    title: "Platform",
+    blurb: "Marked only when support is non-obvious or restricted",
+  },
 ]
 
 export const TAGS: TagDef[] = [

@@ -196,8 +196,17 @@ export function parseReadme(source: string): List {
       problems.push({ line, message: `link must be an absolute http(s) URL, found "${url}"` })
     }
     const { desc, tags } = splitTags(rest)
-    const stray = /`\[([^\]`]+)\]`$/.exec(desc)
-    if (stray) problems.push({ line, message: `unknown tag \`[${stray[1]}]\`; see the Legend` })
+    // Tags close the line; only a benchmark link may follow them. A tag left inside the
+    // description would render as text and be missing from the filters.
+    for (const stray of desc.matchAll(/`\[([^\]`]+)\]`/g)) {
+      const known = TAIL_MARKERS.includes(stray[0])
+      problems.push({
+        line,
+        message: known
+          ? `tag \`[${stray[1]}]\` must close the line; put links and notes before the tags`
+          : `unknown tag \`[${stray[1]}]\`; see the Legend`,
+      })
+    }
     if (!desc.trim()) problems.push({ line, message: "entry has no description" })
     if (new Set(tags).size !== tags.length) problems.push({ line, message: "entry repeats a tag" })
     const count = (ch: string) => rest.split(ch).length - 1
@@ -208,7 +217,10 @@ export function parseReadme(source: string): List {
     let id = cleanSlug(name) || "entry"
     for (let n = 2; ids.has(id); n++) id = `${cleanSlug(name)}-${n}`
     ids.add(id)
-    const featured = !!label && /essential/i.test(label)
+    // The essential-tools box and "See [Section](#anchor)." lines point to a primary entry
+    // elsewhere; they render in place but are not counted, searched or exported twice.
+    const featured =
+      (!!label && /essential/i.test(label)) || /^See \[[^\]]+\]\(#[^)\s]+\)\.?$/.test(desc.trim())
     const entry: Entry = {
       id,
       name,
@@ -357,11 +369,9 @@ function readMeta(lines: string[]): ListMeta {
   }
 }
 
-/** Number of entries carrying each tag. */
+/** Entries per tag over the whole list, counting platforms as filterTags does. */
 export function tagCounts(): Map<string, number> {
-  const counts = new Map<string, number>()
-  for (const e of getList().entries) for (const t of e.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
-  return counts
+  return filterTagCounts(getList().entries)
 }
 
 const PLATFORMS = ["linux", "windows", "macos"]

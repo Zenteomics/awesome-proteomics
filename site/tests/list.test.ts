@@ -87,11 +87,38 @@ describe("parseReadme", () => {
     expect(list.sections[0].count).toBe(1)
   })
 
+  it("renders a See line in place but counts only the primary entry", () => {
+    const list = parseReadme(
+      readme(
+        [
+          "- [Tool](https://t.example.org) - Primary entry. `[CLI]`",
+          "",
+          "### Elsewhere",
+          "",
+          "- [Tool](https://t.example.org) - See [Identification](#identification).",
+          "- [Other](https://o.example.org) - See also the primary entry above. `[GUI]`",
+        ].join("\n"),
+      ),
+    )
+    expect(list.entries.map((e) => e.name)).toEqual(["Tool", "Other"])
+    expect(list.sections[0].count).toBe(2)
+    expect(list.sections[0].subsections[0].count).toBe(1)
+    const shown = list.sections[0].subsections[0].blocks.flatMap((b) =>
+      b.kind === "entries" ? b.entries.map((e) => e.name) : [],
+    )
+    expect(shown).toEqual(["Tool", "Other"])
+  })
+
   it.each([
     ["- [Tool](https://t.example.org) Missing separator.", "entry must read"],
     ["- [Tool](t.example.org) - Relative link.", "absolute http(s) URL"],
     ["- [Tool](javascript:alert(1)) - Script link.", "absolute http(s) URL"],
     ["- [Tool](https://t.example.org) - Unknown tag. `[DDX]`", "unknown tag `[DDX]`"],
+    [
+      "- [Tool](https://t.example.org) - Tags mid-line. `[DDA]` `[CLI]` ([a](https://a.example.org), [b](https://b.example.org))",
+      "tag `[DDA]` must close the line",
+    ],
+    ["- [Tool](https://t.example.org) - Uses `[DDX]` inline. `[CLI]`", "unknown tag `[DDX]`"],
     ["- [Tool](https://t.example.org) - Repeats. `[CLI]` `[CLI]`", "repeats a tag"],
     ["- [Tool](https://t.example.org) - Unclosed (paren. `[CLI]`", "unbalanced"],
     ["- [Tool](https://t.example.org) - `[CLI]`", "no description"],
