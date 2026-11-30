@@ -87,6 +87,28 @@ describe("parseReadme", () => {
     expect(list.sections[0].count).toBe(1)
   })
 
+  it("keeps entries under a group label as primary entries", () => {
+    const list = parseReadme(
+      readme(
+        [
+          "**Search engines**",
+          "",
+          "- [Tool A](https://a.example.org) - Searches. `[CLI]`",
+          "",
+          "**Rescoring**",
+          "",
+          "- [Tool B](https://b.example.org) - Rescores. `[CLI]`",
+        ].join("\n"),
+      ),
+    )
+    expect(list.entries.map((e) => [e.name, e.featured])).toEqual([
+      ["Tool A", false],
+      ["Tool B", false],
+    ])
+    const labels = list.sections[0].blocks.flatMap((b) => (b.kind === "entries" ? [b.label] : []))
+    expect(labels).toEqual(["Search engines", "Rescoring"])
+  })
+
   it("renders a See line in place but counts only the primary entry", () => {
     const list = parseReadme(
       readme(

@@ -11,7 +11,18 @@ const { blocks } = Astro.props
 
 {blocks.map((b) =>
   b.kind === "entries" ? (
-    b.label ? (
+    b.label && !/essential/i.test(b.label) ? (
+      // A labelled group inside a sub-section: a small heading, entries keep their anchors.
+      <div class="mt-6" data-filter-group>
+        <p class="eyebrow">{b.label.replace(/:$/, "")}</p>
+        <ul class="mt-1">
+          {b.entries.map((e) => (
+            <EntryItem entry={e} />
+          ))}
+        </ul>
+      </div>
+    ) : b.label ? (
+      // The essential-tools box: pointers to primary entries elsewhere, so no anchors.
       <div class="card mt-5 px-5 py-4" data-filter-group>
         <p class="eyebrow">{b.label.replace(/:$/, "")}</p>
         <ul class="mt-1">

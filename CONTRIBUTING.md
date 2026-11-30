@@ -89,6 +89,8 @@ The description is the hardest part to get right. It should be **technical, fact
 
 > **Ordering within a section:** Tool and software sections are ordered by curated importance (the most essential and widely used entries first), reflecting this list's "judgment over aggregation" philosophy. Database and reference sections (Protein Databases & Knowledge Bases, Data Repositories & Standards, Community & Organizations, and Research Labs & Software Portals) and Deprecated & Legacy are ordered alphabetically for predictable lookup.
 
+> **Groups inside a sub-section:** a long sub-section may split its entries into groups, each opened by a bold label on its own line (`**Search engines**`). Groups are ordered by the reader's workflow; entries inside a group follow the section's ordering rule.
+
 ### Quality bar
 
 We **do not** list:
