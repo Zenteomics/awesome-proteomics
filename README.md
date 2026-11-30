@@ -98,24 +98,28 @@ _Inclusion does not constitute endorsement. Tools free only for academic use are
 
 Each entry follows the format `[Name](link) - One-line description.` with optional tags so you can tell, at a glance, how to run a tool and what it does.
 
+**Data type** - what it processes:
+
+| Tag            | Meaning                                         |
+| -------------- | ----------------------------------------------- |
+| `[DDA]`        | Data-dependent acquisition                      |
+| `[DIA]`        | Data-independent acquisition (SWATH, diaPASEF)  |
+| `[Label-Free]` | Label-free quantification, from DDA or DIA data |
+| `[TMT]`        | Isobaric labeling (TMT, iTRAQ)                  |
+| `[SILAC]`      | SILAC metabolic labeling                        |
+| `[Targeted]`   | Targeted assays: SRM (also called MRM) and PRM  |
+
+`[DDA]` and `[DIA]` say how spectra were acquired; `[Label-Free]`, `[TMT]` and `[SILAC]` say how peptides are quantified, so a tool can carry one of each. No data-type tag means the tool is not specific to one acquisition mode or labeling strategy.
+
 **Interface** - how you use it:
 
-| Tag     | Meaning                                                                   |
-| ------- | ------------------------------------------------------------------------- |
-| `[CLI]` | Runs from the command line (terminal tool or script)                      |
-| `[GUI]` | Graphical desktop or web application                                      |
-| `[API]` | Importable library or package you call from code (Python, R, and similar) |
+| Tag     | Meaning                                                           |
+| ------- | ----------------------------------------------------------------- |
+| `[CLI]` | Runs from the command line (terminal tool or shell script)        |
+| `[GUI]` | Graphical desktop or web application                              |
+| `[API]` | Library or functions you call from code, or a documented web API  |
 
-**Data type / workflow** - what it processes:
-
-| Tag            | Meaning                                       |
-| -------------- | --------------------------------------------- |
-| `[DDA]`        | Data-dependent acquisition                    |
-| `[DIA]`        | Data-independent acquisition (includes SWATH) |
-| `[Label-Free]` | Label-free quantification                     |
-| `[TMT]`        | Isobaric labeling (TMT / iTRAQ)               |
-| `[SILAC]`      | Metabolic labeling (SILAC)                    |
-| `[Targeted]`   | Targeted assays (SRM / PRM)                   |
+Databases carry no `[GUI]`, since every database has a website; they carry `[API]` when they document programmatic access.
 
 **Status** - maturity and licensing:
 
@@ -123,8 +127,8 @@ Each entry follows the format `[Name](link) - One-line description.` with option
 | ----- | -------------------------------------------------------------------- |
 | 🎓    | Free for academic and non-profit use; commercial use needs a license |
 | 💰    | Paid for everyone, or runs only inside paid software                 |
-| 📦    | Containerized image available (Docker / Singularity)                 |
-| 🧪    | Experimental / research-stage                                        |
+| 📦    | Official container image (Docker / Singularity)                      |
+| 🧪    | Experimental: beta, prototype, or no release or paper yet            |
 
 **Platform** - shown only when support is non-obvious or restricted:
 
@@ -134,7 +138,7 @@ Each entry follows the format `[Name](link) - One-line description.` with option
 | 🪟    | Windows |
 | 🍎    | macOS   |
 
-Tags stack: a single entry can read `[DIA]` `[CLI]` 🐧 🪟. No platform emoji means the tool is broadly cross-platform or runs in the browser.
+Tags stack in this order: data type, interface, status, platform, as in `[DIA]` `[Label-Free]` `[CLI]` 🎓 🐧 🪟. No platform emoji means the tool is broadly cross-platform or runs in the browser.
 
 ---
 

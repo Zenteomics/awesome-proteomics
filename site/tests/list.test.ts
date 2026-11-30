@@ -141,6 +141,7 @@ describe("parseReadme", () => {
       "tag `[DDA]` must close the line",
     ],
     ["- [Tool](https://t.example.org) - Uses `[DDX]` inline. `[CLI]`", "unknown tag `[DDX]`"],
+    ["- [Tool](https://t.example.org) - Fast. `[CLI]` 🚀", "unknown mark 🚀"],
     ["- [Tool](https://t.example.org) - Repeats. `[CLI]` `[CLI]`", "repeats a tag"],
     ["- [Tool](https://t.example.org) - Unclosed (paren. `[CLI]`", "unbalanced"],
     ["- [Tool](https://t.example.org) - `[CLI]`", "no description"],

@@ -34,6 +34,7 @@ Closes #___
 - [ ] Entry is placed in the correct section, in that section's order
 - [ ] Cross-references added for multi-category tools (if applicable)
 - [ ] License marked: 🎓 free for academic use only, 💰 paid
+- [ ] Tags follow the [tag rules](https://github.com/zenteomics/awesome-proteomics/blob/main/CONTRIBUTING.md#metadata-tags): data type, interface, status, platform, in that order
 - [ ] The `Site` check passes
 
 ## Checklist for guides and workflows

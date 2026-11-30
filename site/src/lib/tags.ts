@@ -17,8 +17,8 @@ export interface TagDef {
 }
 
 export const TAG_GROUPS: { key: TagGroup; title: string; blurb: string }[] = [
-  { key: "interface", title: "Interface", blurb: "How you use it" },
   { key: "data", title: "Data type", blurb: "What it processes" },
+  { key: "interface", title: "Interface", blurb: "How you use it" },
   { key: "status", title: "Status", blurb: "Maturity and licensing" },
   {
     key: "platform",
@@ -29,10 +29,52 @@ export const TAG_GROUPS: { key: TagGroup; title: string; blurb: string }[] = [
 
 export const TAGS: TagDef[] = [
   {
+    slug: "dda",
+    marker: "`[DDA]`",
+    label: "DDA",
+    meaning: "Data-dependent acquisition",
+    group: "data",
+  },
+  {
+    slug: "dia",
+    marker: "`[DIA]`",
+    label: "DIA",
+    meaning: "Data-independent acquisition (SWATH, diaPASEF)",
+    group: "data",
+  },
+  {
+    slug: "label-free",
+    marker: "`[Label-Free]`",
+    label: "Label-Free",
+    meaning: "Label-free quantification, from DDA or DIA data",
+    group: "data",
+  },
+  {
+    slug: "tmt",
+    marker: "`[TMT]`",
+    label: "TMT",
+    meaning: "Isobaric labeling (TMT, iTRAQ)",
+    group: "data",
+  },
+  {
+    slug: "silac",
+    marker: "`[SILAC]`",
+    label: "SILAC",
+    meaning: "SILAC metabolic labeling",
+    group: "data",
+  },
+  {
+    slug: "targeted",
+    marker: "`[Targeted]`",
+    label: "Targeted",
+    meaning: "Targeted assays: SRM (also called MRM) and PRM",
+    group: "data",
+  },
+  {
     slug: "cli",
     marker: "`[CLI]`",
     label: "CLI",
-    meaning: "Runs from the command line (terminal tool or script)",
+    meaning: "Runs from the command line (terminal tool or shell script)",
     group: "interface",
   },
   {
@@ -46,50 +88,8 @@ export const TAGS: TagDef[] = [
     slug: "api",
     marker: "`[API]`",
     label: "API",
-    meaning: "Importable library or package you call from code (Python, R, and similar)",
+    meaning: "Library or functions you call from code, or a documented web API",
     group: "interface",
-  },
-  {
-    slug: "dda",
-    marker: "`[DDA]`",
-    label: "DDA",
-    meaning: "Data-dependent acquisition",
-    group: "data",
-  },
-  {
-    slug: "dia",
-    marker: "`[DIA]`",
-    label: "DIA",
-    meaning: "Data-independent acquisition (includes SWATH)",
-    group: "data",
-  },
-  {
-    slug: "label-free",
-    marker: "`[Label-Free]`",
-    label: "Label-Free",
-    meaning: "Label-free quantification",
-    group: "data",
-  },
-  {
-    slug: "tmt",
-    marker: "`[TMT]`",
-    label: "TMT",
-    meaning: "Isobaric labeling (TMT / iTRAQ)",
-    group: "data",
-  },
-  {
-    slug: "silac",
-    marker: "`[SILAC]`",
-    label: "SILAC",
-    meaning: "Metabolic labeling (SILAC)",
-    group: "data",
-  },
-  {
-    slug: "targeted",
-    marker: "`[Targeted]`",
-    label: "Targeted",
-    meaning: "Targeted assays (SRM / PRM)",
-    group: "data",
   },
   {
     slug: "academic",
@@ -109,14 +109,14 @@ export const TAGS: TagDef[] = [
     slug: "container",
     marker: "📦",
     label: "📦 Container",
-    meaning: "Containerized image available (Docker / Singularity)",
+    meaning: "Official container image (Docker / Singularity)",
     group: "status",
   },
   {
     slug: "experimental",
     marker: "🧪",
     label: "🧪 Experimental",
-    meaning: "Experimental / research-stage",
+    meaning: "Experimental: beta, prototype, or no release or paper yet",
     group: "status",
   },
   { slug: "linux", marker: "🐧", label: "🐧 Linux", meaning: "Linux", group: "platform" },

@@ -33,26 +33,28 @@ Every entry follows the same canonical format:
 With optional metadata tags:
 
 ```markdown
-[Tool Name](https://example.com) - One-line description. 💰
-[Tool Name](https://example.com) - One-line description. 📦 ([benchmark](https://paper-url))
+[Tool Name](https://example.com) - One-line description. `[DIA]` `[Label-Free]` `[CLI]` 🎓 🐧 🪟
+[Tool Name](https://example.com) - One-line description. `[GUI]` 💰 ([benchmark](https://paper-url))
 ```
 
 ### Metadata tags
 
-**Status tags** (all sections):
+The README [Legend](README.md#legend) defines every tag, and the website's build refuses any other. Tags close the line, in this order:
 
-- 🎓 → Free for academic and non-profit use; commercial use needs a license
-- 💰 → Paid for everyone, or runs only inside paid software
-- 📦 → Containerized (Docker/Singularity available)
-- 🧪 → Experimental / research-stage
+1. Data type: `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[SILAC]` `[Targeted]`
+2. Interface: `[CLI]` `[GUI]` `[API]`
+3. Status: 🎓 💰 📦 🧪
+4. Platform: 🐧 🪟 🍎, only when platform support is non-obvious or restricted
 
-**Interface and data-type tags**: the README [Legend](README.md#legend) is the reference, and the website's build refuses any other tag:
+The description and its links come first; only a benchmark link may follow the tags.
 
-- Data type: `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[SILAC]` `[Targeted]`
-- Interface: `[CLI]` `[GUI]` `[API]`
-- Platform: 🐧 🪟 🍎 (Linux / Windows / macOS). Use **only** when platform support is non-obvious or restricted
+Choosing tags:
 
-Tags close the line: the description and its links come first, then the tags. Only a benchmark link may follow them.
+- Acquisition (`[DDA]`, `[DIA]`) and quantification (`[Label-Free]`, `[TMT]`, `[SILAC]`) are separate properties: a DIA tool that quantifies without labels carries `[DIA]` `[Label-Free]`. Spectral counting is label-free. Leave data-type tags off a tool that works the same for any acquisition mode or labeling.
+- `[Targeted]` covers SRM (also called MRM) and PRM. `[SILAC]` means SILAC only; name other metabolic labeling (15N, heavy water) in the description.
+- `[CLI]` is for terminal tools and shell scripts; `[API]` for libraries, functions or notebooks you run from R, Python or MATLAB code, and for documented web APIs. Databases get `[API]` when they document programmatic access, and never `[GUI]`.
+- 📦 needs an official container image or an author-maintained Dockerfile. 🧪 is for tools their authors call beta or a prototype, or that have neither a release nor a paper.
+- Deprecated & Legacy entries carry no tags.
 
 **Benchmark links**: where a peer-reviewed or widely accepted benchmarking study exists, append `([benchmark](url))`. Exclude preprint-only or single-author comparisons.
 

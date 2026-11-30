@@ -207,6 +207,9 @@ export function parseReadme(source: string): List {
           : `unknown tag \`[${stray[1]}]\`; see the Legend`,
       })
     }
+    // A mark the legend does not define would render as text after the description.
+    const strayMark = /(\p{Extended_Pictographic})\uFE0F?\s*$/u.exec(desc)
+    if (strayMark) problems.push({ line, message: `unknown mark ${strayMark[1]}; see the Legend` })
     if (!desc.trim()) problems.push({ line, message: "entry has no description" })
     if (new Set(tags).size !== tags.length) problems.push({ line, message: "entry repeats a tag" })
     const count = (ch: string) => rest.split(ch).length - 1
