@@ -1,39 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import PageHeader from "../components/PageHeader.astro"
-import { getList, type Entry } from "../lib/list"
+import { getList } from "../lib/list"
 import { TAGS } from "../lib/tags"
+import { areaOf, areas, isSoftware } from "../lib/finder"
 
 /**
- * Task groups are the sections and sub-sections that mostly hold software: at least a third of
- * their entries say how the tool is run. The rule follows the README as it grows.
+ * Areas are the sections and sub-sections that mostly hold software (see `areas`); the rule
+ * follows the README as it grows. The finder lists software only.
  */
 const { sections, entries } = getList()
-const INTERFACE = new Set(["cli", "gui", "api"])
-const contextOf = (e: Entry) => (e.subTitle ? `${e.sectionTitle} / ${e.subTitle}` : e.sectionTitle)
-const groups = new Map<string, { label: string; section: string; total: number; tools: number }>()
-for (const e of entries) {
-  if (e.legacy) continue
-  const key = contextOf(e)
-  const g = groups.get(key) ?? {
-    label: e.subTitle ?? e.sectionTitle,
-    section: e.sectionTitle,
-    total: 0,
-    tools: 0,
-  }
-  g.total++
-  if (e.tags.some((t) => INTERFACE.has(t))) g.tools++
-  groups.set(key, g)
-}
-const tasks = [...groups]
-  .filter(([, g]) => g.tools >= 3 && g.tools / g.total >= 1 / 3)
-  .map(([key, g]) => ({ key, ...g }))
+const tasks = areas(entries)
 const taskKeys = new Set(tasks.map((t) => t.key))
 const current = entries.filter((e) => !e.legacy)
-const covered = current.filter((e) => taskKeys.has(contextOf(e))).length
+const covered = current.filter((e) => taskKeys.has(areaOf(e)) && isSoftware(e.tags)).length
 const elsewhere = current.length - covered
 // Sections with sub-sections list them under the section name; sections that are a single
-// task are gathered under one heading instead of repeating their own name.
+// area are gathered under one heading instead of repeating their own name.
 const split = sections.map((s) => ({
   title: s.title,
   tasks: tasks.filter((t) => t.section === s.title),
@@ -48,18 +31,25 @@ const bySection = [
   ...(whole.length ? [{ title: "Whole sections", tasks: whole }] : []),
 ]
 
-const data = [
+const questions = [
   {
-    name: "data",
-    legend: "Your data",
+    name: "acq",
+    legend: "How your data were acquired",
     options: [
       ["", "Any"],
       ["dda", "DDA"],
       ["dia", "DIA"],
+      ["targeted", "SRM / PRM"],
+    ],
+  },
+  {
+    name: "quant",
+    legend: "How you quantify",
+    options: [
+      ["", "Any"],
       ["label-free", "Label-free"],
       ["tmt", "TMT / iTRAQ"],
       ["silac", "SILAC"],
-      ["targeted", "SRM / PRM"],
     ],
   },
   {
@@ -83,24 +73,22 @@ const data = [
     ],
   },
   {
-    name: "cost",
-    legend: "What you can pay",
+    name: "licence",
+    legend: "Licence",
     options: [
       ["", "Any"],
-      ["academic", "Free for academics"],
-      ["free", "Free for everyone"],
+      ["no-paid", "No 💰"],
+      ["open", "No 💰 or 🎓"],
     ],
   },
 ] as const
 
+const QC = encodeURIComponent("Bioinformatics & Computational Tools / Quality Control")
 const presets = [
-  { label: "First DDA search on Windows", query: "data=dda&os=windows&ui=gui&task=" },
-  { label: "DIA on a Linux cluster", query: "data=dia&os=linux&ui=cli" },
-  { label: "TMT statistics in R or Python", query: "data=tmt&ui=api" },
-  {
-    label: "Free QC tools",
-    query: `cost=free&task=${encodeURIComponent("Bioinformatics & Computational Tools / Quality Control")}`,
-  },
+  { label: "First DDA search on Windows", query: "acq=dda&os=windows&ui=gui" },
+  { label: "Label-free DIA on a Linux cluster", query: "acq=dia&quant=label-free&os=linux&ui=cli" },
+  { label: "TMT statistics in R or Python", query: "quant=tmt&ui=api" },
+  { label: "QC tools without licence limits", query: `licence=open&task=${QC}` },
 ]
 
 const tagMeta = Object.fromEntries(
@@ -125,6 +113,17 @@ const tagMeta = Object.fromEntries(
         </a>
       ))}
     </div>
+    <p class="mt-4 text-sm text-muted">
+      New to proteomics? Start with the{" "}
+      <a href="/guides/beginners-guide/" class="text-accent underline underline-offset-2">
+        beginner's guide
+      </a>{" "}
+      and the{" "}
+      <a href="/list/general-resources/" class="text-accent underline underline-offset-2">
+        tutorials and courses
+      </a>
+      .
+    </p>
   </PageHeader>
 
   <div class="mx-auto grid max-w-6xl gap-8 px-5 pt-8 lg:grid-cols-[19rem_1fr]">
@@ -133,7 +132,7 @@ const tagMeta = Object.fromEntries(
       class="space-y-6 lg:sticky lg:top-24 lg:self-start"
       aria-label="Narrow the list"
     >
-      {data.map((q) => (
+      {questions.map((q) => (
         <fieldset>
           <legend class="eyebrow mb-2">{q.legend}</legend>
           <div class="segmented">
@@ -144,6 +143,12 @@ const tagMeta = Object.fromEntries(
               </label>
             ))}
           </div>
+          {q.name === "licence" && (
+            <p class="mt-1.5 text-xs text-muted">
+              💰 paid; 🎓 free for academic and non-profit use. Unmarked tools may still have terms
+              of use: check the project's page.
+            </p>
+          )}
         </fieldset>
       ))}
       <fieldset>
@@ -174,8 +179,8 @@ const tagMeta = Object.fromEntries(
         {covered} tools in {tasks.length} areas. Answer a question to narrow them.
       </p>
       <p class="mt-1 text-xs text-muted">
-        The finder covers the parts of the list that are mostly software. The other {elsewhere}
-        entries, such as databases, labs and learning resources, are on the{" "}
+        The finder lists software. The other {elsewhere} entries, such as databases, protocols, labs
+        and learning resources, are on the{" "}
         <a href="/browse/" class="text-accent underline">
           browse page
         </a>
@@ -205,7 +210,17 @@ const tagMeta = Object.fromEntries(
 </BaseLayout>
 
 <script>
-  type Row = [string, string, string, string, string, string, string?]
+  import {
+    fit,
+    isSoftware,
+    readQuery,
+    splitArea,
+    writeQuery,
+    type FinderQuery,
+  } from "../lib/finder"
+
+  /** A search-index row: [kind, name, area, href, text, tags, url, flags]. */
+  type Row = [string, string, string, string, string, string, string?, string?]
   interface TagMeta {
     label: string
     group: string
@@ -221,63 +236,38 @@ const tagMeta = Object.fromEntries(
     tasks: string[]
   }
   const taskSet = new Set(meta.tasks)
-  const PLATFORMS = ["linux", "windows", "macos"]
-  const INTERFACES = ["cli", "gui", "api"]
-  // Acquisition and quantification are separate properties of a data set.
-  const DATA_FAMILIES = [
-    ["dda", "dia", "targeted"],
-    ["label-free", "tmt", "silac"],
-  ]
+  const QUESTIONS = ["acq", "quant", "os", "ui", "licence"] as const
   let tools: Row[] = []
 
-  function readForm() {
+  function readForm(): FinderQuery {
     const f = new FormData(form)
+    const value = (name: string) => String(f.get(name) ?? "")
     return {
-      data: String(f.get("data") ?? ""),
-      os: String(f.get("os") ?? ""),
-      ui: String(f.get("ui") ?? ""),
-      cost: String(f.get("cost") ?? ""),
+      acq: value("acq"),
+      quant: value("quant"),
+      os: value("os"),
+      ui: value("ui"),
+      licence: value("licence") as FinderQuery["licence"],
       tasks: f.getAll("task").map(String),
     }
   }
 
-  function writeForm(params: URLSearchParams) {
-    // Links from before the cost question used free=1 for "free for everyone".
-    if (params.get("free") === "1" && !params.has("cost")) params.set("cost", "free")
-    for (const name of ["data", "os", "ui", "cost"]) {
-      const value = params.get(name) ?? ""
+  function writeForm(q: FinderQuery) {
+    for (const name of QUESTIONS) {
       const input = form.querySelector<HTMLInputElement>(
-        `input[name="${name}"][value="${CSS.escape(value)}"]`,
+        `input[name="${name}"][value="${CSS.escape(q[name])}"]`,
       )
       if (input) input.checked = true
     }
-    const wanted = new Set((params.get("task") ?? "").split("|").filter(Boolean))
+    const wanted = new Set(q.tasks)
     for (const box of form.querySelectorAll<HTMLInputElement>('input[name="task"]'))
       box.checked = wanted.has(box.value)
   }
 
-  /**
-   * Software that names no option from the chosen data type's family (no acquisition mode for
-   * DDA, no labelling for TMT) may still handle that data: it stays in, marked as unlisted.
-   * Software that names another option of the family does not.
-   */
-  function dataUnlisted(tags: string[], data: string): boolean {
-    const family = DATA_FAMILIES.find((f) => f.includes(data)) ?? []
-    return tags.some((t) => INTERFACES.includes(t)) && !tags.some((t) => family.includes(t))
-  }
-
-  function matches(row: Row, q: ReturnType<typeof readForm>): boolean {
-    const tags = row[5].split(" ")
-    if (q.data && !tags.includes(q.data) && !dataUnlisted(tags, q.data)) return false
-    if (q.ui && !tags.includes(q.ui)) return false
-    // 💰 is paid for everyone; 🎓 is free for academics only.
-    if (q.cost && tags.includes("commercial")) return false
-    if (q.cost === "free" && tags.includes("academic")) return false
-    // An entry without platform marks runs on all of them.
-    if (q.os && tags.some((t) => PLATFORMS.includes(t)) && !tags.includes(q.os)) return false
-    if (q.tasks.length && !q.tasks.includes(row[2])) return false
-    return true
-  }
+  /** The visible text of the checked answer to a question. */
+  const label = (name: string) =>
+    form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.nextElementSibling
+      ?.textContent ?? ""
 
   function tagChip(slug: string): HTMLElement {
     const t = meta.tags[slug]
@@ -290,7 +280,14 @@ const tagMeta = Object.fromEntries(
     return a
   }
 
-  function entryItem(row: Row, unlisted: string): HTMLElement {
+  function note(text: string): HTMLElement {
+    const p = document.createElement("p")
+    p.className = "font-mono text-[0.7rem] text-muted"
+    p.textContent = text
+    return p
+  }
+
+  function entryItem(row: Row, unlisted: string[]): HTMLElement {
     const li = document.createElement("li")
     li.className = "entry"
     const head = document.createElement("div")
@@ -307,73 +304,72 @@ const tagMeta = Object.fromEntries(
     const desc = document.createElement("p")
     desc.className = "entry-desc"
     desc.textContent = row[4]
+    li.append(head, desc)
+    const flags = (row[7] ?? "").split(" ")
+    if (flags.includes("archived")) li.append(note("▲ Repository archived on GitHub"))
+    if (flags.includes("failing")) li.append(note("▲ Link failing in the weekly check"))
+    if (unlisted.length)
+      li.append(note(`Not listed for ${unlisted.join(" or ")}: check its documentation`))
     const more = document.createElement("a")
     more.className = "entry-where"
     more.href = row[3]
     more.textContent = "In the list →"
-    li.append(head, desc)
-    if (unlisted) {
-      const note = document.createElement("p")
-      note.className = "font-mono text-[0.7rem] text-muted"
-      note.textContent = `Data type not listed: check its documentation for ${unlisted}`
-      li.append(note)
-    }
     li.append(more)
     return li
   }
 
-  /** The visible text of the checked answer to a question. */
-  const label = (name: string) =>
-    form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.nextElementSibling
-      ?.textContent ?? ""
-
-  function describe(q: ReturnType<typeof readForm>): string {
+  function describe(q: FinderQuery): string {
     const parts: string[] = []
-    if (q.data) parts.push(label("data"))
+    if (q.acq) parts.push(label("acq"))
+    if (q.quant) parts.push(label("quant"))
     if (q.os) parts.push(`on ${label("os")}`)
     if (q.ui) parts.push(label("ui").toLowerCase())
-    if (q.cost) parts.push(label("cost").toLowerCase())
+    if (q.licence) parts.push(label("licence"))
     return parts.length ? ` for ${parts.join(", ")}` : ""
   }
 
   function update(push: boolean) {
     const q = readForm()
-    const isListed = (r: Row) => !q.data || r[5].split(" ").includes(q.data)
-    // Tools that name the chosen data type come first in each area.
+    const unlistedLabels = { acq: label("acq"), quant: label("quant") }
     const found = tools
-      .filter((r) => matches(r, q))
-      .sort((a, b) => Number(isListed(b)) - Number(isListed(a)))
-    const listed = found.filter(isListed).length
-    const dataLabel = q.data ? label("data") : ""
-    const grouped = new Map<string, Row[]>()
-    for (const r of found) grouped.set(r[2], [...(grouped.get(r[2]) ?? []), r])
+      .map((r) => ({ r, f: fit(r[5].split(" "), r[2], q) }))
+      .filter((x) => x.f)
+      // Tools that name every chosen data answer come first in each area.
+      .sort((a, b) => a.f!.unlisted.length - b.f!.unlisted.length)
+    const listed = found.filter((x) => !x.f!.unlisted.length).length
+    const grouped = new Map<string, typeof found>()
+    for (const x of found) grouped.set(x.r[2], [...(grouped.get(x.r[2]) ?? []), x])
 
+    const asked = q.acq || q.quant
     summary.textContent = found.length
       ? `${found.length} tools in ${grouped.size} areas${describe(q)}` +
-        (q.data ? `; ${listed} list ${dataLabel}, ${found.length - listed} do not list it` : "")
+        (asked ? `; ${listed} name your data, ${found.length - listed} do not say` : "")
       : `No tools match${describe(q)}. Loosen one answer.`
     results.replaceChildren()
-    for (const [context, rows] of grouped) {
+    for (const [area, rows] of grouped) {
       const card = document.createElement("section")
       card.className = "card p-5"
       const h = document.createElement("h2")
       h.className = "flex items-baseline justify-between gap-3"
+      const { section, sub } = splitArea(area)
       const title = document.createElement("span")
       title.className = "font-semibold text-ink"
-      // Keys read "Section / Sub-section"; sub-section titles may contain " / " themselves.
-      const cut = context.indexOf(" / ")
-      title.textContent = cut < 0 ? context : context.slice(cut + 3)
+      title.textContent = sub
       const count = document.createElement("span")
       count.className = "font-mono text-xs text-muted"
       count.textContent = `${rows.length}`
       h.append(title, count)
       const where = document.createElement("p")
       where.className = "font-mono text-[0.7rem] text-muted"
-      where.textContent = cut < 0 ? "" : context.slice(0, cut)
+      where.textContent = section
       const ul = document.createElement("ul")
       ul.className = "mt-2"
-      const item = (r: Row) => entryItem(r, isListed(r) ? "" : dataLabel)
-      rows.slice(0, PER_GROUP).forEach((r) => ul.append(item(r)))
+      const item = (x: (typeof found)[number]) =>
+        entryItem(
+          x.r,
+          x.f!.unlisted.map((k) => unlistedLabels[k]),
+        )
+      rows.slice(0, PER_GROUP).forEach((x) => ul.append(item(x)))
       card.append(h, where, ul)
       if (rows.length > PER_GROUP) {
         const more = document.createElement("button")
@@ -381,7 +377,7 @@ const tagMeta = Object.fromEntries(
         more.className = "mt-3 font-mono text-xs text-accent hover:underline"
         more.textContent = `Show ${rows.length - PER_GROUP} more`
         more.addEventListener("click", () => {
-          rows.slice(PER_GROUP).forEach((r) => ul.append(item(r)))
+          rows.slice(PER_GROUP).forEach((x) => ul.append(item(x)))
           more.remove()
         })
         card.append(more)
@@ -389,9 +385,7 @@ const tagMeta = Object.fromEntries(
       results.append(card)
     }
 
-    const params = new URLSearchParams()
-    for (const k of ["data", "os", "ui", "cost"] as const) if (q[k]) params.set(k, q[k])
-    if (q.tasks.length) params.set("task", q.tasks.join("|"))
+    const params = writeQuery(q)
     const url = `${location.pathname}${params.size ? `?${params}` : ""}`
     if (push) history.replaceState(null, "", url)
   }
@@ -404,7 +398,9 @@ const tagMeta = Object.fromEntries(
       loading = fetch("/search-index.json")
         .then((r) => r.json() as Promise<Row[]>)
         .then((rows) => {
-          tools = rows.filter((r) => r[0] === "e" && taskSet.has(r[2]))
+          tools = rows.filter(
+            (r) => r[0] === "e" && taskSet.has(r[2]) && isSoftware(r[5].split(" ")),
+          )
         })
     }
     loading.then(
@@ -415,7 +411,7 @@ const tagMeta = Object.fromEntries(
     )
   }
 
-  writeForm(new URLSearchParams(location.search))
+  writeForm(readQuery(new URLSearchParams(location.search)))
   if (location.search) show(false)
 
   form.addEventListener("change", () => show(true))
@@ -424,7 +420,7 @@ const tagMeta = Object.fromEntries(
   for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-preset]")) {
     a.addEventListener("click", (e) => {
       e.preventDefault()
-      writeForm(new URL(a.href).searchParams)
+      writeForm(readQuery(new URL(a.href).searchParams))
       show(true)
       form.scrollIntoView({ behavior: "smooth", block: "start" })
     })

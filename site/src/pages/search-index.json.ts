@@ -5,10 +5,11 @@ import { readRepoFile } from "../lib/repo"
 
 /**
  * The command palette's index, fetched on first open. Rows are arrays to keep the file small:
- * [kind, title, context, href, text, tags, url]; url is the entry's own link. Kinds: e entry, s section, u sub-section, g guide,
+ * [kind, title, context, href, text, tags, url, flags]; url is the entry's own link and flags lists
+ * "archived" and "failing" when the repository is archived or the link fails the weekly check. Kinds: e entry, s section, u sub-section, g guide,
  * w workflow, d page, h heading inside a guide or page.
  */
-type Row = [string, string, string, string, string, string, string?]
+type Row = [string, string, string, string, string, string, string?, string?]
 
 const plain = (html: string, max = 160) => {
   const text = htmlToText(html).replace(/\s+/g, " ").trim()
@@ -64,6 +65,9 @@ export function GET() {
       plain(e.descHtml),
       e.tags.join(" "),
       e.url,
+      [e.repo?.archived ? "archived" : "", e.linkFailing ? "failing" : ""]
+        .filter(Boolean)
+        .join(" "),
     ])
   }
 
