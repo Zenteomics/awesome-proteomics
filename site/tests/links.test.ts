@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { cleanSlug, resolveHref } from "../src/lib/links"
+import { cleanSlug, entryHref, readmeEntries, resolveHref } from "../src/lib/links"
+import { getList } from "../src/lib/list"
 
 describe("resolveHref", () => {
   it.each([
@@ -39,5 +40,29 @@ describe("cleanSlug", () => {
       "ai-machine-learning-in-proteomics",
     )
     expect(cleanSlug("Targeted / SRM / PRM")).toBe("targeted-srm-prm")
+  })
+})
+
+describe("entryHref", () => {
+  it("sends a tool named under its section to the entry", () => {
+    expect(entryHref("../README.md#discovery-proteomics", "FragPipe")).toBe(
+      "/list/discovery-proteomics/#fragpipe",
+    )
+    expect(entryHref("../README.md#statistical-analysis", "MSstats")).toBe(
+      "/list/bioinformatics-computational-tools/#msstats",
+    )
+  })
+
+  it("keeps the heading when the text is not an entry under it", () => {
+    expect(entryHref("../README.md#dia-tools", "DIA tools")).toBeUndefined()
+    expect(entryHref("../README.md#identification", "FragPipe")).toBeUndefined()
+  })
+
+  it("computes the same anchors as the list parser", () => {
+    const lookup = readmeEntries()
+    for (const e of getList().entries) {
+      const found = lookup.get(e.name.toLowerCase())
+      if (found && found.href.startsWith(e.href.split("#")[0])) expect(found.href).toBe(e.href)
+    }
   })
 })

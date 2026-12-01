@@ -68,6 +68,64 @@ export const readmeAnchors = cachedOn(["README.md"], (): Map<string, string> => 
   return anchorMap
 })
 
+/**
+ * Every full README entry by name (lowercased), with the headings it sits under and its site
+ * URL. Entry anchors follow the list parser: `cleanSlug(name)`, numbered within a section.
+ */
+export const readmeEntries = cachedOn(
+  ["README.md"],
+  (): Map<string, { headings: Set<string>; href: string }> => {
+    const entries = new Map<string, { headings: Set<string>; href: string }>()
+    const slugger = new GithubSlugger()
+    let route: string | undefined
+    let sectionAnchor = ""
+    let subAnchor = ""
+    let ids = new Set<string>()
+    let inFence = false
+    for (const line of readRepoFile("README.md").split("\n")) {
+      if (line.startsWith("```")) inFence = !inFence
+      if (inFence) continue
+      const h = /^(#{2,3}) (.+)$/.exec(line)
+      if (h) {
+        const anchor = slugger.slug(h[2].replace(/\\/g, ""))
+        if (h[1] === "##") {
+          route =
+            README_NON_SECTIONS[anchor] === undefined ? `/list/${cleanSlug(h[2])}/` : undefined
+          sectionAnchor = anchor
+          subAnchor = ""
+          ids = new Set()
+        } else subAnchor = anchor
+        continue
+      }
+      const e = /^- \[((?:[^[\]]|\[[^\]]*\])+)\]\(/.exec(line)
+      if (!e || !route) continue
+      const name = e[1]
+      let id = cleanSlug(name) || "entry"
+      for (let n = 2; ids.has(id); n++) id = `${cleanSlug(name)}-${n}`
+      ids.add(id)
+      // Pointer lines ("See [Section](#...)") are not the entry's home.
+      if (/\) - See \[[^\]]+\]\(#[^)]+\)\.?$/.test(line)) continue
+      entries.set(name.toLowerCase(), {
+        headings: new Set([sectionAnchor, subAnchor].filter(Boolean)),
+        href: `${route}#${id}`,
+      })
+    }
+    return entries
+  },
+)
+
+/**
+ * A README heading link whose text names an entry under that heading points at the entry
+ * itself: `[FragPipe](../README.md#discovery-proteomics)` opens FragPipe, not the top of the
+ * section. On GitHub the same link still lands on the heading.
+ */
+export function entryHref(href: string, text: string): string | undefined {
+  const m = /(?:^|\/)README\.md#([a-z0-9-]+)$/.exec(href)
+  if (!m) return undefined
+  const entry = readmeEntries().get(text.trim().toLowerCase())
+  return entry?.headings.has(m[1]) ? entry.href : undefined
+}
+
 /** Site URL of a README heading anchor; a link to a heading that does not exist stops the build. */
 function readmeRoute(anchor: string, fromRepoPath: string): string {
   const route = readmeAnchors().get(anchor)

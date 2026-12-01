@@ -1,6 +1,6 @@
 import { Marked, type Tokens } from "marked"
 import GithubSlugger from "github-slugger"
-import { resolveHref } from "./links"
+import { entryHref, resolveHref } from "./links"
 import { escapeAttr, escapeHtml, safeUrl, sanitizeHtml } from "./safe"
 
 export interface Heading {
@@ -65,8 +65,11 @@ function makeMarked(fromRepoPath: string, headings?: Heading[]) {
     gfm: true,
     renderer: {
       link(this: { parser: { parseInline(t: Tokens.Generic[]): string } }, token: Tokens.Link) {
-        const href = safeUrl(resolveHref(token.href, fromRepoPath))
         const body = this.parser.parseInline(token.tokens)
+        // Guides and workflows link tools by their section; on the site, go to the tool.
+        const entry =
+          fromRepoPath === "README.md" ? undefined : entryHref(token.href, htmlToText(body))
+        const href = safeUrl(entry ?? resolveHref(token.href, fromRepoPath))
         const title = token.title ? ` title="${escapeAttr(token.title)}"` : ""
         const ext = isExternal(href) ? ' rel="noopener" class="ext"' : ""
         return `<a href="${escapeAttr(href)}"${title}${ext}>${body}</a>`
