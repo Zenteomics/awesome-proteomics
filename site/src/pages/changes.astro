@@ -26,6 +26,8 @@ const total = (k: "added" | "removed" | "updated", list = changes) =>
   list.reduce((n, c) => n + c[k].length, 0)
 // A commit touching this many entries is an import or a restructure; its names fold away.
 const FOLD = 40
+// Long name lists show this many names and fold the rest.
+const SHOWN = 12
 ---
 
 <BaseLayout
@@ -100,20 +102,38 @@ const FOLD = 40
                   </p>
                 )}
                 {c.updated.length > 0 && (
-                  <p class="leading-relaxed text-subtle">
+                  <div class="leading-relaxed text-subtle">
                     <span class="flag mr-2">~ Edited</span>
-                    {c.updated.join(", ")}
-                  </p>
+                    {c.updated.slice(0, SHOWN).join(", ")}
+                    {c.updated.length > SHOWN && (
+                      <details class="inline">
+                        <summary class="inline cursor-pointer font-mono text-xs text-muted hover:text-accent">
+                          and {c.updated.length - SHOWN} more
+                        </summary>
+                        <span>{c.updated.slice(SHOWN).join(", ")}</span>
+                      </details>
+                    )}
+                  </div>
                 )}
                 {c.removed.length > 0 && (
-                  <p class="leading-relaxed text-muted">
+                  <div class="leading-relaxed text-muted">
                     <span class="flag mr-2" data-level="fail">
                       − Removed
                     </span>
                     <span class="line-through decoration-border-strong">
-                      {c.removed.join(", ")}
+                      {c.removed.slice(0, SHOWN).join(", ")}
                     </span>
-                  </p>
+                    {c.removed.length > SHOWN && (
+                      <details class="inline">
+                        <summary class="inline cursor-pointer font-mono text-xs text-muted hover:text-accent">
+                          and {c.removed.length - SHOWN} more
+                        </summary>
+                        <span class="line-through decoration-border-strong">
+                          {c.removed.slice(SHOWN).join(", ")}
+                        </span>
+                      </details>
+                    )}
+                  </div>
                 )}
               </div>
             )

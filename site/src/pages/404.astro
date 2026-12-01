@@ -21,8 +21,18 @@ import BaseLayout from "../layouts/BaseLayout.astro"
         Search
       </button>
     </form>
-    <a href="/" class="mt-6 inline-block text-sm text-accent underline underline-offset-2">
-      Back to the start page
-    </a>
+    <p class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+      {[
+        ["/", "Start page"],
+        ["/list/", "Sections"],
+        ["/finder/", "Finder"],
+        ["/browse/", "Browse"],
+        ["/guides/", "Guides"],
+      ].map(([href, text]) => (
+        <a href={href} class="text-accent underline underline-offset-2">
+          {text}
+        </a>
+      ))}
+    </p>
   </div>
 </BaseLayout>

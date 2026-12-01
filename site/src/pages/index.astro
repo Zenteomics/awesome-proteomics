@@ -7,6 +7,8 @@ import { NEW_ENTRY_URL } from "../lib/repo"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
 const { meta, sections, entries } = getList()
+// Section cards show the intro's first sentence whole rather than a clipped paragraph.
+const firstSentence = (text: string) => /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
 const guides = getGuides()
 const workflows = getWorkflows()
 const counts = tagCounts()
@@ -97,6 +99,20 @@ const startHere = [
           Browse {sections.length} sections
         </a>
       </div>
+      <p class="mt-4 max-w-2xl text-sm text-muted">
+        <a href="/browse/" class="text-accent underline underline-offset-2">
+          Browse
+        </a>{" "}
+        searches and filters all {entries.length} entries; the{" "}
+        <a href="/finder/" class="text-accent underline underline-offset-2">
+          Finder
+        </a>{" "}
+        narrows the software to your data and computer;{" "}
+        <a href="/list/" class="text-accent underline underline-offset-2">
+          Sections
+        </a>{" "}
+        read the list by topic.
+      </p>
 
       <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-6 font-mono sm:grid-cols-4">
         <div>
@@ -120,6 +136,7 @@ const startHere = [
           <dd class="mt-1 text-2xl text-ink">
             <a href="/about/#health" class="hover:text-accent">
               {REPO_FACTS_CHECKED}
+              <span class="ml-1 text-sm text-muted">UTC</span>
             </a>
           </dd>
         </div>
@@ -169,14 +186,13 @@ const startHere = [
           </span>
           <span class="mt-2 text-lg font-semibold text-ink">{s.title}</span>
           {s.introText && (
-            <span class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{s.introText}</span>
+            <span class="mt-2 text-sm leading-relaxed text-muted">
+              {firstSentence(s.introText)}
+            </span>
           )}
           {s.subsections.length > 0 && (
-            <span class="mt-auto flex flex-wrap gap-1.5 pt-4">
-              {s.subsections.slice(0, 5).map((sub) => (
-                <span class="tag">{sub.title.replace(/\s*\(.*\)$/, "")}</span>
-              ))}
-              {s.subsections.length > 5 && <span class="tag">+{s.subsections.length - 5}</span>}
+            <span class="mt-auto pt-4 font-mono text-[0.7rem] leading-relaxed text-muted">
+              {s.subsections.map((sub) => sub.title.replace(/\s*\(.*\)$/, "")).join(" · ")}
             </span>
           )}
         </a>

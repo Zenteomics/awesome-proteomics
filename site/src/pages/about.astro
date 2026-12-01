@@ -19,6 +19,23 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
 >
   <PageHeader eyebrow="About" title="About the list" lead={meta.tagline} />
   <div class="mx-auto max-w-3xl px-5 pt-6">
+    <nav aria-label="On this page" class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+      {[
+        ["scope", "Scope"],
+        ["legend", "Legend"],
+        ["health", "Project health"],
+        ["how-this-site-works", "How the site works"],
+        ["reuse", "Reuse"],
+        ["privacy", "Privacy"],
+        ["cite", "Cite"],
+        ["community", "Community"],
+        ["license", "License"],
+      ].map(([id, text]) => (
+        <a href={`#${id}`} class="inline-flex min-h-6 items-center text-muted hover:text-accent">
+          {text}
+        </a>
+      ))}
+    </nav>
     <div class="prose">
       <h2 id="scope">Scope</h2>
       <p set:html={meta.scopeHtml} />
@@ -27,7 +44,8 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
       <h2 id="legend">Legend</h2>
       <p>
         Each entry follows the format <code>[Name](link) - One-line description.</code> with
-        optional tags, so you can tell at a glance how to run a tool and what it does.
+        optional tags, so you can tell at a glance how to run a tool and what it does. Each tag's
+        page lists its entries: see <a href="/tags/">all tags</a>.
       </p>
       {TAG_GROUPS.map((g) => (
         <>
@@ -65,10 +83,10 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
         check runs over the list, the guides and the workflows, and keeps one{" "}
         <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. An entry whose
         link failed two checks in a row carries a "Link failing" flag
-        {LINKS_CHECKED ? `; the last check ran on ${LINKS_CHECKED}` : ""}. The same week, GitHub is
-        asked whether each linked repository is archived, when it last saw a commit and what its
-        latest release is; those facts were last fetched on {REPO_FACTS_CHECKED}. Each section shows
-        the quarter it was last verified.
+        {LINKS_CHECKED ? `; the last check ran on ${LINKS_CHECKED} (UTC)` : ""}. The same week,
+        GitHub is asked whether each linked repository is archived, when it last saw a commit and
+        what its latest release is; those facts were last fetched on {REPO_FACTS_CHECKED} (UTC).
+        Each section shows the quarter it was last verified.
       </p>
 
       <h2 id="how-this-site-works">How this site works</h2>
