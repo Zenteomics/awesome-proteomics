@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest"
 import {
   areaOf,
   areas,
+  arrange,
+  count,
   DATABASE_SECTIONS,
   EMPTY_QUERY,
   fit,
@@ -109,5 +111,28 @@ describe("finder journeys on the list", () => {
     expect(open).not.toContain("DIA-NN")
     expect(open).not.toContain("Spectronaut")
     expect(open).toContain("OpenSWATH")
+  })
+
+  it("puts tools that name the data first and keeps the rest apart", () => {
+    const r = arrange(tools, (e) => e.tags, areaOf, q({ acq: "dia", quant: "label-free" }))
+    const named = r.areas.flatMap((a) => a.named.map((e) => e.name))
+    expect(named).toEqual(expect.arrayContaining(["DIA-NN", "Spectronaut"]))
+    expect(r.named).toBeLessThan(r.unnamed)
+    // areas with named tools come first
+    const firstEmpty = r.areas.findIndex((a) => !a.named.length)
+    if (firstEmpty >= 0) expect(r.areas.slice(firstEmpty).every((a) => !a.named.length)).toBe(true)
+  })
+
+  it("never leaves an answered area empty", () => {
+    const r = arrange(tools, (e) => e.tags, areaOf, q({ acq: "dda" }))
+    for (const a of r.areas) expect(a.named.length + a.unnamed.length).toBeGreaterThan(0)
+    expect(r.areas.find((a) => a.area.endsWith("Phosphoproteomics"))).toBeDefined()
+  })
+})
+
+describe("count", () => {
+  it("pluralises", () => {
+    expect(count(1, "area")).toBe("1 area")
+    expect(count(3, "area")).toBe("3 areas")
   })
 })

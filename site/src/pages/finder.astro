@@ -67,9 +67,9 @@ const questions = [
     legend: "How you work",
     options: [
       ["", "Any"],
-      ["gui", "Point and click"],
-      ["cli", "Command line"],
-      ["api", "From code"],
+      ["gui", "Point and click (GUI)"],
+      ["cli", "Command line (CLI)"],
+      ["api", "From code (API)"],
     ],
   },
   {
@@ -129,49 +129,59 @@ const tagMeta = Object.fromEntries(
   <div class="mx-auto grid max-w-6xl gap-8 px-5 pt-8 lg:grid-cols-[19rem_1fr]">
     <form
       id="finder"
-      class="space-y-6 lg:sticky lg:top-24 lg:self-start"
+      class="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-2"
       aria-label="Narrow the list"
     >
-      {questions.map((q) => (
+      <div
+        id="finder-bar"
+        class="card hidden items-center justify-between gap-3 px-4 py-3 lg:hidden"
+      >
+        <span id="finder-bar-text" class="text-sm text-ink"></span>
+        <button type="button" id="finder-change" class="font-mono text-xs text-accent underline">
+          Change
+        </button>
+      </div>
+      <div id="finder-questions" class="space-y-6">
+        {questions.map((q) => (
+          <fieldset>
+            <legend class="eyebrow mb-2">{q.legend}</legend>
+            <div class="segmented">
+              {q.options.map(([value, label]) => (
+                <label>
+                  <input type="radio" name={q.name} value={value} checked={value === ""} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+            {q.name === "licence" && (
+              <p class="mt-1.5 text-xs text-muted">
+                💰 paid · 🎓 free for academic use only. Unmarked tools may still have terms of use.
+              </p>
+            )}
+          </fieldset>
+        ))}
         <fieldset>
-          <legend class="eyebrow mb-2">{q.legend}</legend>
-          <div class="segmented">
-            {q.options.map(([value, label]) => (
-              <label>
-                <input type="radio" name={q.name} value={value} checked={value === ""} />
-                <span>{label}</span>
-              </label>
+          <legend class="eyebrow mb-2">What you need to do</legend>
+          <div class="max-h-[22rem] space-y-3 overflow-y-auto pr-1">
+            {bySection.map((s) => (
+              <div>
+                <p class="mb-1.5 text-xs text-muted">{s.title}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  {s.tasks.map((t) => (
+                    <label class="task">
+                      <input type="checkbox" name="task" value={t.key} />
+                      <span>{t.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-          {q.name === "licence" && (
-            <p class="mt-1.5 text-xs text-muted">
-              💰 paid; 🎓 free for academic and non-profit use. Unmarked tools may still have terms
-              of use: check the project's page.
-            </p>
-          )}
         </fieldset>
-      ))}
-      <fieldset>
-        <legend class="eyebrow mb-2">What you need to do</legend>
-        <div class="max-h-[22rem] space-y-3 overflow-y-auto pr-1">
-          {bySection.map((s) => (
-            <div>
-              <p class="mb-1.5 text-xs text-muted">{s.title}</p>
-              <div class="flex flex-wrap gap-1.5">
-                {s.tasks.map((t) => (
-                  <label class="task">
-                    <input type="checkbox" name="task" value={t.key} />
-                    <span>{t.label}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </fieldset>
-      <button type="reset" class="font-mono text-xs text-muted hover:text-accent">
-        Start over
-      </button>
+        <button type="reset" class="min-h-6 font-mono text-xs text-muted hover:text-accent">
+          Start over
+        </button>
+      </div>
     </form>
 
     <section aria-labelledby="finder-summary" class="min-w-0">
@@ -179,8 +189,8 @@ const tagMeta = Object.fromEntries(
         {covered} tools in {tasks.length} areas. Answer a question to narrow them.
       </p>
       <p class="mt-1 text-xs text-muted">
-        The finder lists software. The other {elsewhere} entries, such as databases, protocols, labs
-        and learning resources, are on the{" "}
+        The finder lists current software. The other {elsewhere} entries, such as databases,
+        protocols, labs, learning resources and deprecated tools, are on the{" "}
         <a href="/browse/" class="text-accent underline">
           browse page
         </a>
@@ -202,20 +212,22 @@ const tagMeta = Object.fromEntries(
   <script
     type="application/json"
     id="finder-data"
-    set:html={JSON.stringify({ tags: tagMeta, tasks: tasks.map((t) => t.key) }).replace(
-      /</g,
-      "\\u003c",
-    )}
+    set:html={JSON.stringify({
+      tags: tagMeta,
+      tasks: tasks.map((t) => ({ key: t.key, label: t.label, section: t.section, tools: t.tools })),
+    }).replace(/</g, "\\u003c")}
   />
 </BaseLayout>
 
 <script>
   import {
-    fit,
+    arrange,
+    count,
     isSoftware,
     readQuery,
     splitArea,
     writeQuery,
+    EMPTY_QUERY,
     type FinderQuery,
   } from "../lib/finder"
 
@@ -226,18 +238,28 @@ const tagMeta = Object.fromEntries(
     group: string
     meaning: string
   }
+  interface Task {
+    key: string
+    label: string
+    section: string
+    tools: number
+  }
 
   const PER_GROUP = 12
   const form = document.getElementById("finder") as HTMLFormElement
+  const questions = document.getElementById("finder-questions")!
+  const bar = document.getElementById("finder-bar")!
+  const barText = document.getElementById("finder-bar-text")!
   const summary = document.getElementById("finder-summary")!
   const results = document.getElementById("finder-results")!
   const meta = JSON.parse(document.getElementById("finder-data")!.textContent!) as {
     tags: Record<string, TagMeta>
-    tasks: string[]
+    tasks: Task[]
   }
-  const taskSet = new Set(meta.tasks)
+  const taskSet = new Set(meta.tasks.map((t) => t.key))
   const QUESTIONS = ["acq", "quant", "os", "ui", "licence"] as const
   let tools: Row[] = []
+  let editing = false
 
   function readForm(): FinderQuery {
     const f = new FormData(form)
@@ -264,10 +286,33 @@ const tagMeta = Object.fromEntries(
       box.checked = wanted.has(box.value)
   }
 
+  const answered = (q: FinderQuery) => QUESTIONS.some((k) => q[k]) || q.tasks.length > 0
+
   /** The visible text of the checked answer to a question. */
   const label = (name: string) =>
     form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.nextElementSibling
       ?.textContent ?? ""
+
+  /** The answers in a few words: "DIA, Label-free, Linux, CLI, No 💰". */
+  function answers(q: FinderQuery): string {
+    const parts: string[] = []
+    if (q.acq) parts.push(label("acq"))
+    if (q.quant) parts.push(label("quant"))
+    if (q.os) parts.push(label("os"))
+    if (q.ui) parts.push(q.ui.toUpperCase())
+    if (q.licence) parts.push(label("licence"))
+    if (q.tasks.length) parts.push(count(q.tasks.length, "area"))
+    return parts.join(", ")
+  }
+
+  /** On phones the answered questions fold into one line, so results start near the top. */
+  function fold(q: FinderQuery) {
+    const folded = answered(q) && !editing
+    questions.classList.toggle("max-lg:hidden", folded)
+    bar.classList.toggle("hidden", !folded)
+    bar.classList.toggle("flex", folded)
+    barText.textContent = answers(q)
+  }
 
   function tagChip(slug: string): HTMLElement {
     const t = meta.tags[slug]
@@ -287,7 +332,7 @@ const tagMeta = Object.fromEntries(
     return p
   }
 
-  function entryItem(row: Row, unlisted: string[]): HTMLElement {
+  function entryItem(row: Row, unsaid: string): HTMLElement {
     const li = document.createElement("li")
     li.className = "entry"
     const head = document.createElement("div")
@@ -308,86 +353,162 @@ const tagMeta = Object.fromEntries(
     const flags = (row[7] ?? "").split(" ")
     if (flags.includes("archived")) li.append(note("▲ Repository archived on GitHub"))
     if (flags.includes("failing")) li.append(note("▲ Link failing in the weekly check"))
-    if (unlisted.length)
-      li.append(note(`Not listed for ${unlisted.join(" or ")}: check its documentation`))
+    if (unsaid) li.append(note(`Does not say whether it handles ${unsaid}`))
     const more = document.createElement("a")
     more.className = "entry-where"
     more.href = row[3]
     more.textContent = "In the list →"
+    more.setAttribute("aria-label", `${row[1]} in the list`)
     li.append(more)
     return li
   }
 
-  function describe(q: FinderQuery): string {
-    const parts: string[] = []
-    if (q.acq) parts.push(label("acq"))
-    if (q.quant) parts.push(label("quant"))
-    if (q.os) parts.push(`on ${label("os")}`)
-    if (q.ui) parts.push(label("ui").toLowerCase())
-    if (q.licence) parts.push(label("licence"))
-    return parts.length ? ` for ${parts.join(", ")}` : ""
+  /** Appends rows to a list, PER_GROUP at a time, keeping focus on the first new entry. */
+  function fill(ul: HTMLElement, rows: Row[], unsaid: string, after: HTMLElement) {
+    rows.slice(0, PER_GROUP).forEach((r) => ul.append(entryItem(r, unsaid)))
+    if (rows.length <= PER_GROUP) return
+    const rest = rows.slice(PER_GROUP)
+    const more = document.createElement("button")
+    more.type = "button"
+    more.className = "mt-3 min-h-6 font-mono text-xs text-accent hover:underline"
+    more.textContent = `Show ${rest.length} more`
+    more.addEventListener("click", () => {
+      const first = ul.children.length
+      rest.forEach((r) => ul.append(entryItem(r, unsaid)))
+      more.remove()
+      ul.children[first]?.querySelector<HTMLElement>("a.entry-name")?.focus()
+    })
+    after.append(more)
+  }
+
+  function areaCard(area: string, n: number): { card: HTMLElement; body: HTMLElement } {
+    const card = document.createElement("section")
+    card.className = "card p-5"
+    const h = document.createElement("h2")
+    h.className = "flex items-baseline justify-between gap-3"
+    const { section, sub } = splitArea(area)
+    const title = document.createElement("span")
+    title.className = "font-semibold text-ink"
+    title.textContent = sub
+    const num = document.createElement("span")
+    num.className = "font-mono text-xs text-muted"
+    num.textContent = `${n}`
+    h.append(title, num)
+    const where = document.createElement("p")
+    where.className = "font-mono text-[0.7rem] text-muted"
+    where.textContent = section
+    card.append(h, where)
+    return { card, body: card }
+  }
+
+  /** With no answer, the column lists the areas, so the page is never blank. */
+  function showIndex() {
+    summary.textContent = `${count(
+      meta.tasks.reduce((n, t) => n + t.tools, 0),
+      "tool",
+    )} in ${count(meta.tasks.length, "area")}. Answer a question, or open an area.`
+    const card = document.createElement("section")
+    card.className = "card p-5"
+    const ul = document.createElement("ul")
+    ul.className = "grid gap-x-12 gap-y-1 sm:grid-cols-2"
+    for (const t of meta.tasks) {
+      const li = document.createElement("li")
+      const b = document.createElement("button")
+      b.type = "button"
+      b.className =
+        "flex min-h-6 w-full items-baseline justify-between gap-3 text-left text-sm hover:text-accent"
+      const name = document.createElement("span")
+      name.textContent = t.label === t.section ? t.label : `${t.label}`
+      const meta2 = document.createElement("span")
+      meta2.className = "font-mono text-xs text-muted"
+      meta2.textContent = `${t.tools}`
+      b.append(name, meta2)
+      b.title = t.key
+      b.addEventListener("click", () => {
+        writeForm({ ...EMPTY_QUERY, tasks: [t.key] })
+        show(true)
+      })
+      li.append(b)
+      ul.append(li)
+    }
+    card.append(ul)
+    results.replaceChildren(card)
   }
 
   function update(push: boolean) {
     const q = readForm()
-    const unlistedLabels = { acq: label("acq"), quant: label("quant") }
-    const found = tools
-      .map((r) => ({ r, f: fit(r[5].split(" "), r[2], q) }))
-      .filter((x) => x.f)
-      // Tools that name every chosen data answer come first in each area.
-      .sort((a, b) => a.f!.unlisted.length - b.f!.unlisted.length)
-    const listed = found.filter((x) => !x.f!.unlisted.length).length
-    const grouped = new Map<string, typeof found>()
-    for (const x of found) grouped.set(x.r[2], [...(grouped.get(x.r[2]) ?? []), x])
+    fold(q)
+    const params = writeQuery(q)
+    if (push)
+      history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}`)
+    if (!answered(q)) return showIndex()
 
-    const asked = q.acq || q.quant
-    summary.textContent = found.length
-      ? `${found.length} tools in ${grouped.size} areas${describe(q)}` +
-        (asked ? `; ${listed} name your data, ${found.length - listed} do not say` : "")
-      : `No tools match${describe(q)}. Loosen one answer.`
+    const r = arrange(
+      tools,
+      (row) => row[5].split(" "),
+      (row) => row[2],
+      q,
+    )
+    const asked = [q.acq && label("acq"), q.quant && label("quant")].filter(Boolean).join(" and ")
+    const named = r.areas.filter((a) => a.named.length).length
+    const what = answers(q)
+    summary.textContent = !r.areas.length
+      ? `No tools match ${what}. Loosen one answer.`
+      : asked
+        ? `${count(r.named, "tool")} name ${asked}, in ${count(named, "area")}` +
+          (r.unnamed ? `; ${r.unnamed} more do not say.` : ".")
+        : `${count(r.named, "tool")} in ${count(r.areas.length, "area")} for ${what}.`
+
     results.replaceChildren()
-    for (const [area, rows] of grouped) {
+    // A folded group of tools that do not say whether they handle the data asked about.
+    const unsaidGroup = (rows: Row[], text: string) => {
+      const d = document.createElement("details")
+      d.className = "mt-3"
+      const s = document.createElement("summary")
+      s.className = "min-h-6 cursor-pointer font-mono text-xs text-muted hover:text-accent"
+      s.textContent = text
+      const more = document.createElement("ul")
+      d.append(s, more)
+      d.addEventListener("toggle", () => {
+        if (d.open && !more.children.length) fill(more, rows, asked, d)
+      })
+      return d
+    }
+    const withNamed = r.areas.filter((a) => a.named.length)
+    // With no named tool anywhere, the unnamed ones are the answer and open as usual.
+    const shown = asked && withNamed.length ? withNamed : r.areas
+    for (const a of shown) {
+      const list = a.named.length || !asked ? a.named : a.unnamed
+      const { card } = areaCard(a.area, list.length)
+      const ul = document.createElement("ul")
+      ul.className = "mt-2"
+      card.append(ul)
+      fill(ul, list, a.named.length ? "" : asked, card)
+      if (a.named.length && a.unnamed.length)
+        card.append(
+          unsaidGroup(
+            a.unnamed,
+            `${a.unnamed.length} more that do not say whether they handle ${asked}`,
+          ),
+        )
+      results.append(card)
+    }
+    const rest = asked && withNamed.length ? r.areas.filter((a) => !a.named.length) : []
+    if (rest.length) {
       const card = document.createElement("section")
       card.className = "card p-5"
       const h = document.createElement("h2")
-      h.className = "flex items-baseline justify-between gap-3"
-      const { section, sub } = splitArea(area)
-      const title = document.createElement("span")
-      title.className = "font-semibold text-ink"
-      title.textContent = sub
-      const count = document.createElement("span")
-      count.className = "font-mono text-xs text-muted"
-      count.textContent = `${rows.length}`
-      h.append(title, count)
-      const where = document.createElement("p")
-      where.className = "font-mono text-[0.7rem] text-muted"
-      where.textContent = section
-      const ul = document.createElement("ul")
-      ul.className = "mt-2"
-      const item = (x: (typeof found)[number]) =>
-        entryItem(
-          x.r,
-          x.f!.unlisted.map((k) => unlistedLabels[k]),
+      h.className = "font-semibold text-ink"
+      h.textContent = `${count(rest.length, "other area")}: no tool names ${asked}`
+      card.append(h)
+      for (const a of rest) {
+        const { sub } = splitArea(a.area)
+        card.append(
+          unsaidGroup(a.unnamed, `${sub}: ${count(a.unnamed.length, "tool")} that do not say`),
         )
-      rows.slice(0, PER_GROUP).forEach((x) => ul.append(item(x)))
-      card.append(h, where, ul)
-      if (rows.length > PER_GROUP) {
-        const more = document.createElement("button")
-        more.type = "button"
-        more.className = "mt-3 font-mono text-xs text-accent hover:underline"
-        more.textContent = `Show ${rows.length - PER_GROUP} more`
-        more.addEventListener("click", () => {
-          rows.slice(PER_GROUP).forEach((x) => ul.append(item(x)))
-          more.remove()
-        })
-        card.append(more)
       }
       results.append(card)
     }
-
-    const params = writeQuery(q)
-    const url = `${location.pathname}${params.size ? `?${params}` : ""}`
-    if (push) history.replaceState(null, "", url)
   }
 
   // The search index is fetched on the first answer, not on every visit.
@@ -412,15 +533,30 @@ const tagMeta = Object.fromEntries(
   }
 
   writeForm(readQuery(new URLSearchParams(location.search)))
-  if (location.search) show(false)
+  if (answered(readForm())) show(false)
+  else showIndex()
 
-  form.addEventListener("change", () => show(true))
-  form.addEventListener("reset", () => setTimeout(() => show(true)))
+  form.addEventListener("change", () => {
+    editing = false
+    show(true)
+  })
+  form.addEventListener("reset", () =>
+    setTimeout(() => {
+      editing = false
+      update(true)
+    }),
+  )
+  document.getElementById("finder-change")!.addEventListener("click", () => {
+    editing = true
+    fold(readForm())
+    questions.querySelector<HTMLInputElement>("input:checked")?.focus()
+  })
   // Presets fill the form in place instead of reloading the page.
   for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-preset]")) {
     a.addEventListener("click", (e) => {
       e.preventDefault()
       writeForm(readQuery(new URL(a.href).searchParams))
+      editing = false
       show(true)
       form.scrollIntoView({ behavior: "smooth", block: "start" })
     })

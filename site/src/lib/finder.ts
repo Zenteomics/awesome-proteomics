@@ -154,3 +154,56 @@ export function splitArea(key: string): { section: string; sub: string } {
     ? { section: "", sub: key }
     : { section: key.slice(0, cut), sub: key.slice(cut + 3) }
 }
+
+export interface ArrangedArea<T> {
+  area: string
+  /** Tools that name every data answer asked (all tools when no data question is asked). */
+  named: T[]
+  /** Tools that do not say whether they handle the data asked about. */
+  unnamed: T[]
+}
+
+export interface Arranged<T> {
+  areas: ArrangedArea<T>[]
+  named: number
+  unnamed: number
+}
+
+/**
+ * Groups matching tools by area. Areas with named tools come first, in list order; unnamed
+ * tools stay apart so the page can fold them away. An area with no named tool keeps its
+ * unnamed ones, so an answer is never empty while software exists for the task.
+ */
+export function arrange<T>(
+  items: readonly T[],
+  tagsOf: (t: T) => readonly string[],
+  areaOfItem: (t: T) => string,
+  q: FinderQuery,
+): Arranged<T> {
+  const byArea = new Map<string, ArrangedArea<T>>()
+  let named = 0
+  let unnamed = 0
+  for (const item of items) {
+    const f = fit(tagsOf(item), areaOfItem(item), q)
+    if (!f) continue
+    const area = areaOfItem(item)
+    const a = byArea.get(area) ?? { area, named: [], unnamed: [] }
+    if (f.unlisted.length) {
+      a.unnamed.push(item)
+      unnamed++
+    } else {
+      a.named.push(item)
+      named++
+    }
+    byArea.set(area, a)
+  }
+  const all = [...byArea.values()]
+  return {
+    areas: [...all.filter((a) => a.named.length), ...all.filter((a) => !a.named.length)],
+    named,
+    unnamed,
+  }
+}
+
+/** "1 tool", "3 tools". */
+export const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`
