@@ -1,180 +1,55 @@
 {
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "failing": {
-    "http://bioinfo.cemps.ac.cn/shaolab/zMAP/": {
-      "since": "2026-11-29",
+    "http://moondb.hb.univ-amu.fr/": {
+      "since": "2026-12-01",
       "status": "timeout",
       "confirmed": false
     },
-    "http://bioware.ucd.ie/peptigram/": {
-      "since": "2026-11-29",
+    "https://doi.org/10.1007/978-1-4939-9532-5_16": {
+      "since": "2026-12-01",
+      "status": "502",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-018-2564-9": {
+      "since": "2026-12-01",
+      "status": "502",
+      "confirmed": false
+    },
+    "https://doi.org/10.15252/msb.20178126": {
+      "since": "2026-12-01",
+      "status": "502",
+      "confirmed": false
+    },
+    "https://doi.org/10.3390/ijms21030965": {
+      "since": "2026-12-01",
       "status": "timeout",
       "confirmed": false
     },
-    "http://hiquant.primesdb.eu/": {
-      "since": "2026-11-29",
+    "https://eubic-ms.org/": {
+      "since": "2026-12-01",
       "status": "timeout",
       "confirmed": false
     },
-    "http://yeast-interactome.biochem.mpg.de:3838/interactome/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://computproteomics.bmb.sdu.dk/app_direct/ComplexBrowser/": {
-      "since": "2026-11-29",
-      "status": "500",
-      "confirmed": false
-    },
-    "https://computproteomics.bmb.sdu.dk/app_direct/PolySTest/": {
-      "since": "2026-11-29",
-      "status": "500",
-      "confirmed": false
-    },
-    "https://demo.qcloud2.crg.eu/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://dip.doe-mbi.ucla.edu/dip/Main.cgi": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://doi.org/...": {
-      "since": "2026-11-29",
-      "status": "404",
-      "confirmed": false
-    },
-    "https://doi.org/10.1101/gr.235028.118": {
-      "since": "2026-11-29",
-      "status": "302",
-      "confirmed": false
-    },
-    "https://doi.org/10.4172/0974-276X.1000495": {
-      "since": "2026-11-29",
+    "https://github.com/bigbio/quantms/blob/1.10.0/conf/tests/test_lfq.config": {
+      "since": "2026-12-01",
       "status": "503",
       "confirmed": false
     },
-    "https://doi.org/10.4172/jpb.1000404": {
-      "since": "2026-11-29",
+    "https://github.com/sindresorhus/awesome/blob/main/awesome.md": {
+      "since": "2026-12-01",
       "status": "503",
-      "confirmed": false
-    },
-    "https://human-proteoform-atlas.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://ionbot.cloud/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://lcsb-repexplore.uni.lu/repexplore/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://lehtio-lab.se/subcellbarcode/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://matrisomedb.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://mechnetor.russelllab.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://peanut.cs.tau.ac.il/": {
-      "since": "2026-11-29",
-      "status": "error",
       "confirmed": false
     },
     "https://pqi-list.org/": {
       "since": "2026-11-29",
       "status": "timeout",
-      "confirmed": false
-    },
-    "https://protein-notebook.streamlit.app/": {
-      "since": "2026-11-29",
-      "status": "303",
-      "confirmed": false
-    },
-    "https://proteomics.ucsd.edu/software-tools/mixgf/": {
-      "since": "2026-11-29",
-      "status": "404",
-      "confirmed": false
-    },
-    "https://proteomics.ucsd.edu/software-tools/msplit/": {
-      "since": "2026-11-29",
-      "status": "404",
-      "confirmed": false
-    },
-    "https://ptmvision-tuevis.cs.uni-tuebingen.de/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://reprint-apms.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://saphire.usask.ca/saphire/dapple2/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://scv.lab.gy/": {
-      "since": "2026-11-29",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://sliman.cbs.cnrs.fr/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": false
+      "confirmed": true
     },
     "https://supfam.org/": {
       "since": "2026-11-29",
       "status": "timeout",
-      "confirmed": false
-    },
-    "https://swisspalm.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://webapps.nutrimetabolomics.com/POMAShiny": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://wesa.russelllab.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://www.bloodecosystem.com/tools/CAT-APP/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://www.chemcalc.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
-    },
-    "https://www.proteomics-academy.org/": {
-      "since": "2026-11-29",
-      "status": "error",
-      "confirmed": false
+      "confirmed": true
     }
   }
 }

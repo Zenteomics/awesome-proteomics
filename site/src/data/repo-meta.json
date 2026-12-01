@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "repos": {
     "524D/compareMS2": {
       "archived": false,
@@ -387,9 +387,9 @@
     },
     "compomics/DeepLC": {
       "archived": false,
-      "lastCommit": "2026-11-17",
-      "release": "v4.5.0",
-      "releasedAt": "2026-09-11"
+      "lastCommit": "2026-11-30",
+      "release": "v4.5.1",
+      "releasedAt": "2026-11-29"
     },
     "compomics/meta-proteome-analyzer": {
       "archived": false,
@@ -451,6 +451,12 @@
       "release": "v1.0.2",
       "releasedAt": "2025-12-15"
     },
+    "computproteomics/ComplexBrowser": {
+      "archived": false,
+      "lastCommit": "2026-06-24",
+      "release": null,
+      "releasedAt": null
+    },
     "const-ae/proDA": {
       "archived": false,
       "lastCommit": "2026-04-01",
@@ -465,7 +471,7 @@
     },
     "CosciaLab/openDVP": {
       "archived": false,
-      "lastCommit": "2026-10-31",
+      "lastCommit": "2026-11-29",
       "release": "v0.8.0",
       "releasedAt": "2026-09-16"
     },
@@ -577,6 +583,24 @@
       "release": "v0.4.1",
       "releasedAt": "2026-09-11"
     },
+    "eneskemalergin/mzarc": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v0.4.0",
+      "releasedAt": "2026-11-23"
+    },
+    "eneskemalergin/mzDiff": {
+      "archived": false,
+      "lastCommit": "2026-10-17",
+      "release": null,
+      "releasedAt": null
+    },
+    "eneskemalergin/mzValidate": {
+      "archived": false,
+      "lastCommit": "2026-10-17",
+      "release": null,
+      "releasedAt": null
+    },
     "eneskemalergin/ProteoForge": {
       "archived": false,
       "lastCommit": "2026-10-03",
@@ -588,6 +612,12 @@
       "lastCommit": "2026-06-19",
       "release": "v0.1.0",
       "releasedAt": "2026-05-22"
+    },
+    "eneskemalergin/zmz": {
+      "archived": false,
+      "lastCommit": "2026-11-23",
+      "release": "v0.1.1",
+      "releasedAt": "2026-11-23"
     },
     "evergreen700/PTMOverlay": {
       "archived": false,
@@ -621,7 +651,7 @@
     },
     "fgcz/prolfqua": {
       "archived": false,
-      "lastCommit": "2026-11-28",
+      "lastCommit": "2026-11-29",
       "release": "v.1.5.0",
       "releasedAt": "2026-02-25"
     },
@@ -658,6 +688,12 @@
     "gagneurlab/PROTRIDER": {
       "archived": false,
       "lastCommit": "2026-10-07",
+      "release": null,
+      "releasedAt": null
+    },
+    "Gaolaboratory/SCV": {
+      "archived": false,
+      "lastCommit": "2023-07-25",
       "release": null,
       "releasedAt": null
     },
@@ -822,6 +858,12 @@
       "lastCommit": "2026-11-02",
       "release": "v1.0.0",
       "releasedAt": "2026-05-28"
+    },
+    "Integrative-Transcriptomics/PTMVision": {
+      "archived": false,
+      "lastCommit": "2026-02-23",
+      "release": null,
+      "releasedAt": null
     },
     "IrinaVKuznetsova/OmicsVolcano": {
       "archived": false,
@@ -1003,6 +1045,12 @@
       "release": "v0.4.0",
       "releasedAt": "2026-11-22"
     },
+    "LangeLab/pepVet": {
+      "archived": false,
+      "lastCommit": "2026-07-30",
+      "release": null,
+      "releasedAt": null
+    },
     "LangeLab/PXAudit": {
       "archived": false,
       "lastCommit": "2026-08-31",
@@ -1012,6 +1060,12 @@
     "LangeLab/pxseek": {
       "archived": false,
       "lastCommit": "2026-05-25",
+      "release": null,
+      "releasedAt": null
+    },
+    "LangeLab/RoLiM_Standalone": {
+      "archived": false,
+      "lastCommit": "2026-03-22",
       "release": null,
       "releasedAt": null
     },
@@ -1161,9 +1215,9 @@
     },
     "MannLabs/alphapepttools": {
       "archived": false,
-      "lastCommit": "2026-11-19",
-      "release": "v0.5.0",
-      "releasedAt": "2026-11-13"
+      "lastCommit": "2026-11-29",
+      "release": "v0.5.1",
+      "releasedAt": "2026-11-29"
     },
     "MannLabs/alphatims": {
       "archived": false,
@@ -1387,13 +1441,6 @@
       "release": null,
       "releasedAt": null
     },
-    "mwang87/GNPS_LCMSDashboard": {
-      "archived": false,
-      "lastCommit": "2026-09-02",
-      "release": "0.62",
-      "releasedAt": "2023-10-02",
-      "movedTo": "Wang-Bioinformatics-Lab/GNPS_LCMSDashboard"
-    },
     "mwgrassgreen/RobNorm": {
       "archived": false,
       "lastCommit": "2022-07-23",
@@ -1420,7 +1467,7 @@
     },
     "Nesvilab/MSBooster": {
       "archived": false,
-      "lastCommit": "2026-11-26",
+      "lastCommit": "2026-12-01",
       "release": "v1.3.31",
       "releasedAt": "2025-09-11"
     },
@@ -1780,7 +1827,7 @@
     },
     "rusteomics/mzcore": {
       "archived": false,
-      "lastCommit": "2026-11-26",
+      "lastCommit": "2026-11-30",
       "release": "mzident-0.2.1",
       "releasedAt": "2026-08-04"
     },
@@ -1876,7 +1923,7 @@
     },
     "smith-chem-wisc/MetaMorpheus": {
       "archived": false,
-      "lastCommit": "2026-11-24",
+      "lastCommit": "2026-12-01",
       "release": "1.1.16",
       "releasedAt": "2026-11-26"
     },
@@ -2006,6 +2053,12 @@
       "release": "v1.0.1",
       "releasedAt": "2016-09-12"
     },
+    "TheBoutrosLab/package-moPepGen": {
+      "archived": false,
+      "lastCommit": "2026-03-02",
+      "release": "v1.5.1-rc5",
+      "releasedAt": "2026-02-26"
+    },
     "theGreatHerrLebert/ionmob": {
       "archived": false,
       "lastCommit": "2023-10-06",
@@ -2068,7 +2121,7 @@
     },
     "UKHD-NP/proteopy": {
       "archived": false,
-      "lastCommit": "2026-11-26",
+      "lastCommit": "2026-11-30",
       "release": null,
       "releasedAt": null
     },
@@ -2150,6 +2203,12 @@
       "release": null,
       "releasedAt": null
     },
+    "Wang-Bioinformatics-Lab/GNPS_LCMSDashboard": {
+      "archived": false,
+      "lastCommit": "2026-09-02",
+      "release": "0.62",
+      "releasedAt": "2023-10-02"
+    },
     "wangshisheng/PTMoreR": {
       "archived": false,
       "lastCommit": "2026-05-23",
@@ -2224,9 +2283,9 @@
     },
     "xLinkKnight/XNova": {
       "archived": false,
-      "lastCommit": "2026-11-27",
-      "release": "v1.9.12",
-      "releasedAt": "2026-11-27"
+      "lastCommit": "2026-11-30",
+      "release": "v2.1.0",
+      "releasedAt": "2026-11-30"
     },
     "XuejiangGuo/DeepSCP": {
       "archived": false,
@@ -2239,6 +2298,12 @@
       "lastCommit": "2026-03-28",
       "release": "v1.5.0-release",
       "releasedAt": "2026-03-15"
+    },
+    "Yapibe/PEANUT": {
+      "archived": false,
+      "lastCommit": "2025-05-06",
+      "release": "v1.0.0",
+      "releasedAt": "2025-04-09"
     },
     "YiCITI/PhosSight": {
       "archived": false,
@@ -2293,13 +2358,6 @@
       "lastCommit": "2025-02-04",
       "release": null,
       "releasedAt": null
-    },
-    "zhuchcn/package-moPepGen": {
-      "archived": false,
-      "lastCommit": "2026-03-02",
-      "release": "v1.5.1-rc5",
-      "releasedAt": "2026-02-26",
-      "movedTo": "TheBoutrosLab/package-moPepGen"
     },
     "zhutiansheng/BatchServer": {
       "archived": false,
