@@ -301,8 +301,10 @@ a.entry-name[href^="http"]::after {
   line-height: 1.55;
 }
 .entry-where {
-  display: inline-block;
-  margin-top: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  margin-top: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--color-muted);
@@ -747,7 +749,54 @@ a.entry-name[href^="http"]::after {
 /* Long lists: let the browser skip layout and paint for groups far off screen. */
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 1500px;
+  /* Placeholder height: entries in the group times an entry's typical height, so the
+     scrollbar does not jump; the browser keeps the real size once a group has rendered. */
+  contain-intrinsic-size: auto calc(var(--cv-n, 15) * var(--cv-row, 7.5rem));
+}
+@media (max-width: 639px) {
+  .cv-auto {
+    --cv-row: 11rem;
+  }
+}
+[data-filtering] .cv-auto {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+.cv-n5 {
+  --cv-n: 5;
+}
+.cv-n10 {
+  --cv-n: 10;
+}
+.cv-n15 {
+  --cv-n: 15;
+}
+.cv-n20 {
+  --cv-n: 20;
+}
+.cv-n30 {
+  --cv-n: 30;
+}
+.cv-n40 {
+  --cv-n: 40;
+}
+.cv-n60 {
+  --cv-n: 60;
+}
+.cv-n80 {
+  --cv-n: 80;
+}
+.cv-n100 {
+  --cv-n: 100;
+}
+.cv-n150 {
+  --cv-n: 150;
+}
+.cv-n200 {
+  --cv-n: 200;
+}
+.cv-n280 {
+  --cv-n: 280;
 }
 
 /* On phones each filter group is one row that scrolls sideways instead of a wall of chips. */
@@ -755,6 +804,8 @@ a.entry-name[href^="http"]::after {
   .chip-row {
     flex-wrap: nowrap;
     overflow-x: auto;
+    /* A fieldset is as wide as its content by default; let the row scroll inside the card. */
+    min-inline-size: 0;
     scrollbar-width: none;
     margin-right: -1rem;
     /* The fading right edge shows the row scrolls; the padding lets the last chip clear it. */

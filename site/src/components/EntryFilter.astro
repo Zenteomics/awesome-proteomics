@@ -78,9 +78,9 @@ const groups = TAG_GROUPS.map((g) => ({
     <div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:gap-x-6">
       {groups.map((g) => (
         <fieldset class="chip-row flex flex-wrap items-center gap-1.5">
-          <legend class="sr-only">{g.title}</legend>
+          <legend class="sr-only">{g.key === "platform" ? "Runs on" : g.title}</legend>
           <span class="mr-1 w-20 shrink-0 font-mono whitespace-nowrap text-[0.7rem] text-muted uppercase lg:w-auto">
-            {g.title}
+            {g.key === "platform" ? "Runs on" : g.title}
           </span>
           {g.tags.map((t) => (
             <button
@@ -88,7 +88,11 @@ const groups = TAG_GROUPS.map((g) => ({
               class="chip"
               data-tag={t.slug}
               aria-pressed="false"
-              title={t.meaning}
+              title={
+                t.group === "platform"
+                  ? `Runs on ${t.meaning}: marked tools plus cross-platform software`
+                  : t.meaning
+              }
             >
               {t.label}
               <span class="n">{counts.get(t.slug)}</span>
@@ -102,15 +106,25 @@ const groups = TAG_GROUPS.map((g) => ({
         {total} entries
       </p>
       <div class="flex items-center gap-4">
-        <button type="button" data-filter-clear class="hover:text-accent" hidden>
+        <button type="button" data-filter-clear class="min-h-6 hover:text-accent" hidden>
           Clear filters
         </button>
         {views && (
           <>
-            <button type="button" class="hover:text-accent" data-sort aria-pressed="false">
+            <button
+              type="button"
+              class="min-h-6 hover:text-accent aria-pressed:text-accent aria-pressed:underline"
+              data-sort
+              aria-pressed="false"
+            >
               Sort A–Z
             </button>
-            <button type="button" class="hover:text-accent" data-view-toggle aria-pressed="false">
+            <button
+              type="button"
+              class="min-h-6 hover:text-accent"
+              data-view-toggle
+              aria-pressed="false"
+            >
               Compact
             </button>
           </>
@@ -183,6 +197,8 @@ const groups = TAG_GROUPS.map((g) => ({
       }
       for (const g of groups) g.hidden = !g.querySelector("[data-entry]:not([hidden])")
       for (const a of aux) a.hidden = active
+      // A filtered view is short: render its groups instead of using the full-size placeholders.
+      root.toggleAttribute("data-filtering", active)
       empty.hidden = shown > 0
       clear.hidden = !active
       count.textContent = active ? `${shown} of ${items.length} entries` : `${items.length} entries`
@@ -250,7 +266,6 @@ const groups = TAG_GROUPS.map((g) => ({
       sortToggle.addEventListener("click", () => {
         const az = sortToggle.getAttribute("aria-pressed") !== "true"
         sortToggle.setAttribute("aria-pressed", String(az))
-        sortToggle.textContent = az ? "List order" : "Sort A–Z"
         for (const [ul, children] of original) {
           const ordered = az
             ? [...children].sort((a, b) =>

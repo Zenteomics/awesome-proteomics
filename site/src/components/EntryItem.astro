@@ -10,9 +10,11 @@ interface Props {
   showSection?: boolean
   /** Anchor the item so section-page links can jump to it. */
   anchored?: boolean
+  /** Tags as text, for pages whose filter chips already link every tag (browse). */
+  staticTags?: boolean
 }
 
-const { entry, showSection = false, anchored = true } = Astro.props
+const { entry, showSection = false, anchored = true, staticTags = false } = Astro.props
 // Kept lean: the browse page renders every entry, so each byte here is paid about a thousand times.
 const tags = entry.tags.map((slug) => TAG_BY_SLUG.get(slug)!)
 // Repository status: archived repositories are flagged and long-quiet ones show their last
@@ -53,11 +55,17 @@ const chip = (t: (typeof tags)[number]) =>
     </a>
     {tags.length > 0 && (
       <span class="entry-tags">
-        {tags.map((t) => (
-          <a href={`/tags/${t.slug}/`} class="tag" data-group={t.group}>
-            {chip(t)}
-          </a>
-        ))}
+        {tags.map((t) =>
+          staticTags ? (
+            <span class="tag" data-group={t.group}>
+              {chip(t)}
+            </span>
+          ) : (
+            <a href={`/tags/${t.slug}/`} class="tag" data-group={t.group}>
+              {chip(t)}
+            </a>
+          ),
+        )}
       </span>
     )}
   </div>

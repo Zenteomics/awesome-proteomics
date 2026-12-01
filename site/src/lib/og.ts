@@ -3,7 +3,7 @@ import path from "node:path"
 import { Resvg } from "@resvg/resvg-js"
 import satori from "satori"
 import { COMMUNITY_DOCS, getGuides, getWorkflows } from "./docs"
-import { filterTags, getList } from "./list"
+import { getList } from "./list"
 import { TAGS } from "./tags"
 
 /** A link-preview card: 1200 x 630, the size LinkedIn, Bluesky and Slack expect. */
@@ -225,7 +225,7 @@ export function ogCards(): OgCard[] {
       title:
         t.group === "interface" || t.group === "data" ? `[${t.label}] tools` : `${t.label} tools`,
       subtitle: t.meaning,
-      stat: `${entries.filter((e) => filterTags(e).includes(t.slug)).length} entries`,
+      stat: `${entries.filter((e) => e.tags.includes(t.slug)).length} entries`,
     })),
   ]
   return cards

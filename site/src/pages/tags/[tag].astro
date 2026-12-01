@@ -15,15 +15,17 @@ interface Props {
 
 const { tag } = Astro.props
 const { sections, entries } = getList()
-// A platform page lists everything that runs there: entries with its mark, plus software
-// without any platform mark, which is broadly cross-platform.
-const tagged = entries.filter((e) => filterTags(e).includes(tag.slug))
-const marked = tagged.filter((e) => e.tags.includes(tag.slug)).length
+// A tag page lists the entries carrying the mark. For a platform, the mark means support is
+// restricted or non-obvious; everything that runs there, cross-platform tools included, is one
+// filter away on the browse page.
+const tagged = entries.filter((e) => e.tags.includes(tag.slug))
+const runsOn =
+  tag.group === "platform" ? entries.filter((e) => filterTags(e).includes(tag.slug)).length : 0
 const group = TAG_GROUPS.find((g) => g.key === tag.group)!
 const label = tag.group === "interface" || tag.group === "data" ? `[${tag.label}]` : tag.label
 const lead =
   tag.group === "platform"
-    ? `Runs on ${tag.meaning}: ${tagged.length} entries. ${marked} carry the ${tag.marker} mark; ${tagged.length - marked} are cross-platform software with no mark.`
+    ? `${tagged.length} entries carry the ${tag.marker} mark: their support for ${tag.meaning} is restricted or worth noting.`
     : `${tag.meaning}. ${tagged.length} entries.`
 ---
 
@@ -31,18 +33,28 @@ const lead =
   title={`${tag.label.replace(/^\S+ /, "")} tools`}
   description={
     tag.group === "platform"
-      ? `${tagged.length} proteomics entries that run on ${tag.meaning}.`
+      ? `${tagged.length} proteomics entries marked ${tag.meaning}; ${runsOn} run on it.`
       : `${tagged.length} proteomics entries tagged ${label}: ${tag.meaning}.`
   }
 >
   <PageHeader eyebrow={`Tag · ${group.title}`} title={label} lead={lead}>
-    <p class="mt-4 text-sm text-muted">
-      Combine this tag with others on the{" "}
-      <a href={`/browse/?tag=${tag.slug}`} class="text-accent underline underline-offset-2">
-        browse page
-      </a>
-      .
-    </p>
+    {tag.group === "platform" ? (
+      <p class="mt-4 text-sm text-muted">
+        All {runsOn} entries that run on {tag.meaning}, cross-platform tools included, are on the{" "}
+        <a href={`/browse/?tag=${tag.slug}`} class="text-accent underline underline-offset-2">
+          browse page
+        </a>
+        .
+      </p>
+    ) : (
+      <p class="mt-4 text-sm text-muted">
+        Combine this tag with others on the{" "}
+        <a href={`/browse/?tag=${tag.slug}`} class="text-accent underline underline-offset-2">
+          browse page
+        </a>
+        .
+      </p>
+    )}
   </PageHeader>
   <div class="mx-auto max-w-6xl px-5 pt-4">
     {sections

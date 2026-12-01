@@ -372,9 +372,21 @@ function readMeta(lines: string[]): ListMeta {
   }
 }
 
-/** Entries per tag over the whole list, counting platforms as filterTags does. */
+/**
+ * A size class for a lazily rendered group of `n` entries, so its placeholder height is close
+ * to the real one and the scrollbar does not jump (see `.cv-auto` in global.css).
+ */
+export const cvSize = (n: number) => {
+  const buckets = [5, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200, 280]
+  const b = buckets.reduce((best, x) => (Math.abs(x - n) < Math.abs(best - n) ? x : best))
+  return `cv-n${b}`
+}
+
+/** Entries carrying each tag. Platform counts are marks; filters count with filterTags. */
 export function tagCounts(): Map<string, number> {
-  return filterTagCounts(getList().entries)
+  const counts = new Map<string, number>()
+  for (const e of getList().entries) for (const t of e.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+  return counts
 }
 
 const PLATFORMS = ["linux", "windows", "macos"]

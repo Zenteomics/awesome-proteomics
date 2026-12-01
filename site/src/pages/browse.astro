@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import EntryFilter from "../components/EntryFilter.astro"
 import EntryItem from "../components/EntryItem.astro"
 import PageHeader from "../components/PageHeader.astro"
-import { filterTagCounts, getList } from "../lib/list"
+import { cvSize, filterTagCounts, getList } from "../lib/list"
 
 const { sections, entries } = getList()
 ---
@@ -27,7 +27,7 @@ const { sections, entries } = getList()
       views
     >
       {sections.map((s) => (
-        <section class="cv-auto mt-10" data-filter-group>
+        <section class={`cv-auto ${cvSize(s.count)} mt-10`} data-filter-group>
           <h2 class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
             <a href={s.route} class="text-lg font-semibold text-ink hover:text-accent">
               {s.title}
@@ -38,7 +38,7 @@ const { sections, entries } = getList()
             {entries
               .filter((e) => e.sectionSlug === s.slug)
               .map((e) => (
-                <EntryItem entry={e} showSection anchored={false} />
+                <EntryItem entry={e} showSection anchored={false} staticTags />
               ))}
           </ul>
         </section>

@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro"
 import Blocks from "../../components/Blocks.astro"
 import EntryFilter from "../../components/EntryFilter.astro"
 import Freshness from "../../components/Freshness.astro"
-import { filterTagCounts, getList, type Section } from "../../lib/list"
+import { cvSize, filterTagCounts, getList, type Section } from "../../lib/list"
 import { GITHUB_BLOB, NEW_ENTRY_URL } from "../../lib/repo"
 
 export function getStaticPaths() {
@@ -105,7 +105,7 @@ const sourceUrl = `${GITHUB_BLOB}/README.md?plain=1#L${section.line}`
           <Blocks blocks={section.blocks} />
         </div>
         {section.subsections.map((s) => (
-          <section class="cv-auto mt-12" data-filter-group>
+          <section class={`cv-auto ${cvSize(s.count)} mt-12`} data-filter-group>
             <h2
               id={s.anchor}
               class="flex items-baseline gap-3 border-b border-border pb-2 text-xl font-semibold text-ink"
