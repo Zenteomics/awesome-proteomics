@@ -161,7 +161,7 @@ _Last Verified: Q4 2026_
 - [Comprehensive Overview of Bottom-Up Proteomics Using Mass Spectrometry](https://doi.org/10.1021/acsmeasuresciau.3c00068) - Handbook by Jiang, Meyer, et al. (2024, ACS Measurement Science Au) covering the bottom-up workflow from biochemistry basics to biological interpretation, also published as a web tutorial at [proteomics-tutorial](https://jessegmeyerlab.github.io/proteomics-tutorial/).
 - [A researcher's guide to mass spectrometry-based proteomics](https://doi.org/10.1002/pmic.201600113) - Instrument primer by Savaryn, Toby, and Kelleher (2016, Proteomics) explaining LC-MS ion physics and analyzer components (ion optics, traps, quadrupoles, Orbitrap) for readers without a physics background.
 - [Data-independent acquisition-based SWATH-MS for quantitative proteomics: a tutorial](https://doi.org/10.15252/msb.20178126) - Tutorial by Ludwig et al. (2018, Molecular Systems Biology) on designing and analyzing DIA/SWATH-MS experiments. (open access)
-- [R for Mass Spectrometry](https://rformassspectrometry.github.io/book/) - Online book teaching mass spectrometry and proteomics data handling and analysis with the R for Mass Spectrometry packages.
+- [R for Mass Spectrometry (book)](https://rformassspectrometry.github.io/book/) - Online book teaching mass spectrometry and proteomics data handling and analysis with the R for Mass Spectrometry packages.
 - [ProteomicsEducation (Payne Lab)](https://github.com/PayneLab/ProteomicsEducation) - Open Colab tutorials on computational proteomics (ID/quant) and peptide embeddings for machine learning ([paper](https://doi.org/10.1021/acs.jproteome.5c00563)).
 
 ### Courses & Training
@@ -236,15 +236,15 @@ _Last Verified: Q4 2026_
 
 **Cross-linking (XL-MS)**
 
-- [pLink](https://github.com/pFindStudio/pLink3) - Search engine for identifying cross-linked peptides in XL-MS data, from protein complexes to whole proteomes. `[GUI]` 🪟
+- [pLink](https://github.com/pFindStudio/pLink3) - Search engine for identifying cross-linked peptides in XL-MS data, from protein complexes to whole proteomes. `[CLI]` `[GUI]` 🪟
 - [xiSEARCH](https://www.rappsilberlab.org/software/xisearch/) - Search engine for cross-linked peptides. `[CLI]` `[GUI]`
 - [MeroX](https://www.stavrox.com/) - Software for identifying cross-linked peptides from MS-cleavable and non-cleavable cross-linkers. `[CLI]` `[GUI]`
-- [Kojak](https://kojak-ms.systemsbiology.net/) - Open-source XL-MS search for cross-linked peptides from cleavable and non-cleavable cross-linkers ([GitHub](https://github.com/mhoopmann/kojak)) ([paper](https://doi.org/10.1021/acs.jproteome.2c00670)).
+- [Kojak](https://kojak-ms.systemsbiology.net/) - Open-source XL-MS search for cross-linked peptides from cleavable and non-cleavable cross-linkers ([GitHub](https://github.com/mhoopmann/kojak), [paper](https://doi.org/10.1021/acs.jproteome.2c00670)). `[CLI]`
 - [XlinkX](https://www.hecklab.com/software/xlinkx/) - Proteome Discoverer node for cleavable and non-cleavable XL-MS analysis from the Heck lab ([paper](https://doi.org/10.1038/ncomms15473)). `[GUI]` 💰 🪟
 - [MS Annika](https://github.com/hgb-bin-proteomics/MSAnnika) - Proteome Discoverer node for cleavable and non-cleavable XL-MS searches in MS2 and MS3 spectra ([paper](https://doi.org/10.1021/acs.jproteome.3c00325), [update](https://doi.org/10.1038/s42004-024-01386-x)). `[GUI]` 💰 🪟
-- [XNova](https://github.com/xLinkKnight/XNova) - Crosslink search engine built on Sage for whole-proteome XL-MS searches with non-cleavable crosslinkers. `[CLI]` 🧪
+- [XNova](https://github.com/xLinkKnight/XNova) - Crosslink search engine built on Sage for whole-proteome XL-MS searches with non-cleavable crosslinkers. `[CLI]` 📦
 - [SIM-XL](https://patternlabforproteomics.org/sim-xl/) - PatternLab XL-MS search for chemically cross-linked peptides with spectrum visualization ([paper](https://doi.org/10.1016/j.jprot.2015.01.013)). `[GUI]` 🪟
-- [MaXLinker](https://www.yulab.org/resources/MaxLinker/) - MS3-centric search for cleavable cross-linkers (MS2–MS3 XL-MS) ([paper](https://doi.org/10.1074/mcp.TIR119.001847)).
+- [MaXLinker](https://www.yulab.org/resources/MaxLinker/) - MS3-centric search for cleavable cross-linkers (MS2–MS3 XL-MS) ([paper](https://doi.org/10.1074/mcp.TIR119.001847)). `[GUI]`
 - [ECL2](https://github.com/fcyu/ECL2) - Exhaustive whole-database XL-MS search with linear computational complexity and multi-thread support, run from the command line on mzXML or MGF files ([ECL2](https://doi.org/10.1021/acs.jproteome.7b00338); [ECL](https://doi.org/10.1186/s12859-016-1073-y)). `[CLI]`
 - [XL-MSDigger](https://github.com/Chen-micslab/XL-MSDigger) - Deep learning XL-MS platform (Deep4D-XL retention time, CCS and MS2 prediction) for DDA rescoring of pLink and Scout results and DIA predicted-library analysis ([paper](https://doi.org/10.1038/s41467-026-69489-8)). `[DDA]` `[DIA]` `[CLI]`
 - [XL-Ranker](https://github.com/bzhanglab/xlranker) - Parsimony plus XGBoost workflow that resolves ambiguous cross-linked peptide mappings into prioritized PPIs ([preprint](https://doi.org/10.1101/2025.07.18.665625)). `[CLI]` `[API]`
@@ -285,7 +285,7 @@ _Last Verified: Q4 2026_
 **Instrument control & data access**
 
 - [AlphaTims](https://github.com/MannLabs/alphatims) - Python package for fast access and visualization of Bruker timsTOF raw data. `[CLI]` `[GUI]` `[API]`
-- [Corona](https://github.com/SchweppeLab/Corona) - Virtual mass spectrometer that replays scans in real time over Thermo IAPI / Helios so developers can build and test real-time MS instrument apps without hardware. `[GUI]`
+- [Corona](https://github.com/SchweppeLab/Corona) - Virtual mass spectrometer that replays scans in real time over Thermo IAPI / Helios so developers can build and test real-time MS instrument apps without hardware. `[GUI]` 🪟
 
 > Native and intact-protein MS deconvolution is covered by UniDec under [Top-Down Proteomics](#top-down-proteomics); diaPASEF ion-mobility DIA is supported within [FragPipe](#discovery-proteomics) and [DIA-NN](#dia-tools).
 
@@ -331,11 +331,11 @@ _Last Verified: Q4 2026_
 
 - [MaxQuant](https://maxquant.org/) - Suite for label-free, SILAC, and isobaric quantification from shotgun data, built on the Andromeda search engine. `[DDA]` `[Label-Free]` `[TMT]` `[SILAC]` `[GUI]` 🐧 🪟
 - [FragPipe](https://fragpipe.nesvilab.org/) - Graphical pipeline built on MSFragger for DDA and DIA searches with label-free (IonQuant) and isobaric quantification. `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[CLI]` `[GUI]` 🎓 🐧 🪟
-- [Proteome Discoverer](https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/multi-omics-data-analysis/proteome-discoverer-software.html) - Thermo platform for identification, quantification and PTM analysis across DDA and DIA data. `[DDA]` `[DIA]` `[TMT]` `[GUI]` 💰 🪟
+- [Proteome Discoverer](https://www.thermofisher.com/us/en/home/industrial/mass-spectrometry/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-software/multi-omics-data-analysis/proteome-discoverer-software.html) - Thermo platform for identification, quantification and PTM analysis across DDA and DIA data. `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[GUI]` 💰 🪟
 - [PEAKS Studio](https://www.bioinfor.com/peaks-studio/) - Suite that combines de novo sequencing with database search for DDA and DIA identification and quantification. `[DDA]` `[DIA]` `[GUI]` 💰 🪟
 - [Progenesis QI for Proteomics](https://www.waters.com/nextgen/us/en/products/informatics-and-software/mass-spectrometry-software/progenesis-qi-software/progenesis-qi-for-proteomics.html) - Label-free discovery quantification software from Waters for DDA and DIA data. `[DDA]` `[DIA]` `[Label-Free]` `[GUI]` 💰 🪟
 - [ProteinPilot](https://sciex.com/products/software/proteinpilot-software) - SCIEX software for protein identification and quantification with the Paragon search engine and Pro Group inference, supporting iTRAQ and MS1 labeling methods ([paper](https://doi.org/10.1074/mcp.T600050-MCP200)). `[DDA]` `[TMT]` `[SILAC]` `[GUI]` 💰 🪟
-- [Bruker ProteoScape](https://www.bruker.com/en/products-and-solutions/mass-spectrometry/ms-software/proteoscape.html) - GPU-based real-time database search for timsTOF DDA and DIA PASEF data, with TIMScore rescoring and Spectronaut and DIA-NN modules. `[DDA]` `[DIA]` `[GUI]` 💰
+- [Bruker ProteoScape](https://www.bruker.com/en/products-and-solutions/mass-spectrometry/ms-software/proteoscape.html) - GPU-based real-time database search for timsTOF DDA and DIA PASEF data, with TIMScore rescoring and Spectronaut and DIA-NN modules. `[DDA]` `[DIA]` `[Label-Free]` `[GUI]` 💰
 - [Scaffold DDA](https://www.proteomesoftware.com/products/scaffold-dda) - Platform for validating DDA search results and quantifying labeled and label-free data, with Sage or MSFragger search input and Percolator FDR thresholds ([paper](https://doi.org/10.1002/pmic.200900437)). `[DDA]` `[Label-Free]` `[TMT]` `[GUI]` 💰
 - [PeptideShaker](https://github.com/compomics/peptide-shaker) - Search-engine-independent platform for interpreting and visualizing identification results from multiple engines. `[DDA]` `[CLI]` `[GUI]`
 - [SearchGUI](https://github.com/compomics/searchgui) - Graphical interface to configure and run multiple open-source search engines and de novo tools together, paired with PeptideShaker. `[DDA]` `[CLI]` `[GUI]`
@@ -377,13 +377,13 @@ _Last Verified: Q4 2026_
 
 **Proteoform search**
 
-- [Informed-Proteomics (MSPathFinder)](https://github.com/PNNL-Comp-Mass-Spec/Informed-Proteomics) - Open-source top-down suite with ProMex MS1 feature detection and MSPathFinder proteoform search ([paper](https://doi.org/10.1038/nmeth.4388)). `[CLI]` 🪟
+- [Informed-Proteomics (MSPathFinder)](https://github.com/PNNL-Comp-Mass-Spec/Informed-Proteomics) - Open-source top-down suite with ProMex MS1 feature detection and MSPathFinder proteoform search ([paper](https://doi.org/10.1038/nmeth.4388)). `[CLI]` 🐧 🪟
 - [ProSightPD](https://www.proteinaceous.net/prosightpd) - Top-down search nodes for Thermo Proteome Discoverer, with fragment matching for Thermo fragmentation methods, FDR calculation, and label-free proteoform quantitation. `[GUI]` 💰 🪟
 - [ProSight Lite / PSLite Online](https://pslite.proteinaceous.net/) - Free fragment matching for one candidate proteoform and its modifications, with P-score and characterization scores, as a web app and a Windows desktop app ([paper](https://doi.org/10.1002/jms.70037)). `[GUI]`
 - [TopLib](https://github.com/toppic-suite/toplib) - Builds and searches top-down mass spectral libraries from TopFD and TopPIC results ([paper](https://doi.org/10.1021/acs.analchem.4c06627)). `[CLI]`
 - [TopMGFast](https://github.com/Zeirdo/TopMGFast) - Peak-error correction for spectrum-proteoform mass-graph alignment in top-down proteoform identification ([paper](https://doi.org/10.1093/bioinformatics/btae149)). `[CLI]` 🐧
 - [TDGC (Top-Down Garbage Collector)](https://patternlabforproteomics.org/tdgc/) - Filters top-down MS/MS spectra to keep high-quality ones for spectral library building and search ([paper](https://doi.org/10.1093/bioinformatics/btz085)). `[GUI]` 🪟
-- [TDPortal](https://nrtdp.northwestern.edu/resource-software) - Web front end to a top-down search system on Northwestern high-performance computing. `[GUI]`
+- [TDPortal](https://nrtdp.northwestern.edu/resource-software) - Web front end, by account request, to a top-down search system on Northwestern high-performance computing. `[GUI]`
 - [ProSight Annotator](https://prosightannotator.northwestern.edu/) - GUI to curate UniProt XML proteoform databases by adding or removing PTMs, cleavages, and isoforms for ProSight and related searches ([paper](https://doi.org/10.1002/pmic.202100209)). `[GUI]` 🪟
 - [Proteoform-predictor](https://github.com/Tao-su/Proteoform-predictor) - Predicts PTM sites for poorly annotated bacterial proteins by sequence homology to expand top-down search databases ([paper](https://doi.org/10.1021/acs.jproteome.4c00943)). `[CLI]`
 - [SpectroGene](https://github.com/mikolmogorov/SpectroGene) - Top-down proteogenomic annotation that maps TopPIC proteoforms onto unannotated bacterial genomes to discover and correct gene models ([paper](https://doi.org/10.1021/acs.jproteome.5b00610)). `[CLI]` 🐧
@@ -401,7 +401,7 @@ _Last Verified: Q4 2026_
 - [Proteoform Suite](https://github.com/smith-chem-wisc/ProteoformSuite) - Constructs, quantifies, and visualizes intact-mass proteoform families from MS1 data ([paper](https://doi.org/10.1021/acs.jproteome.7b00685); [protocol](https://doi.org/10.1007/978-1-0716-2325-1_7)). `[GUI]` 🪟
 - [TopPICR](https://github.com/PNNL-Comp-Mass-Spec/TopPICR) - R package for cross-run label-free proteoform quantification of TopPIC results, with retention-time and mass alignment, clustering, and match-between-runs, exporting Bioconductor MSnSet objects ([paper](https://doi.org/10.1021/acs.jproteome.2c00570)). `[Label-Free]` `[API]`
 - [TopMGQuant](https://github.com/Zeirdo/TopMGQuant) - Alignment-graph method that identifies and relatively quantifies multiple proteoforms from one top-down MS/MS spectrum ([paper](https://doi.org/10.1093/bioinformatics/btaf007)). `[CLI]` 🐧
-- [FLASHQuant](https://doi.org/10.1021/acs.analchem.4c03117) - OpenMS MS1 label-free quantification for top-down proteoforms that resolves coeluting overlapping signals. `[Label-Free]`
+- [FLASHQuant](https://doi.org/10.1021/acs.analchem.4c03117) - OpenMS MS1 label-free quantification for top-down proteoforms that resolves coeluting overlapping signals. `[Label-Free]` `[GUI]`
 - [IsoForma](https://github.com/EMSL-Computing/isoforma-lib) - R package for relative quantification and visualization of proteoform positional isomers from MS2 scan data ([paper](https://doi.org/10.1021/acs.jproteome.3c00681)). `[API]`
 - [MSModDetector](https://github.com/marjanfaizi/MSModDetector) - Detects and quantifies intact-protein mass shifts from individual-ion MS (I2MS) and infers candidate PTM patterns via linear programming ([paper](https://doi.org/10.1093/bioinformatics/btae335)). `[CLI]`
 
@@ -430,7 +430,7 @@ _Last Verified: Q4 2026_
 
 **Quantification engines**
 
-- [IonQuant](https://github.com/Nesvilab/IonQuant) - Label-free and isobaric quantification with match-between-runs and FDR control, used within FragPipe. `[Label-Free]` `[TMT]` `[CLI]` 🎓
+- [IonQuant](https://github.com/Nesvilab/IonQuant) - Label-free, SILAC and isobaric quantification with match-between-runs and FDR control, used within FragPipe. `[Label-Free]` `[TMT]` `[SILAC]` `[CLI]` 🎓
 - [FlashLFQ](https://github.com/smith-chem-wisc/FlashLFQ) - Label-free quantification engine with match-between-runs, usable standalone or within MetaMorpheus. `[Label-Free]` `[CLI]` `[GUI]` 📦 🪟
 - [directLFQ](https://github.com/MannLabs/directlfq) - Label-free protein quantification using a ratio-based algorithm. `[Label-Free]` `[CLI]` `[GUI]` `[API]`
 - [iq](https://github.com/tvpham/iq) - R/CRAN MaxLFQ (and topN/median-polish/RLM) protein quantification from DIA ion tables (Spectronaut/OpenSWATH/MaxQuant) ([paper](https://doi.org/10.1093/bioinformatics/btz961), [update](https://doi.org/10.1021/acs.jproteome.5c01038)). `[DIA]` `[Label-Free]` `[API]`
@@ -463,7 +463,7 @@ _Last Verified: Q4 2026_
 
 **Search & quantification**
 
-- [DIA-NN](https://github.com/vdemichev/DiaNN) - Automated DIA and DDA quantification with deep learning. `[DDA]` `[DIA]` `[Label-Free]` `[CLI]` `[GUI]` 🎓 🐧 🪟 ([benchmark](https://doi.org/10.1021/acs.jproteome.1c00490))
+- [DIA-NN](https://github.com/vdemichev/DiaNN) - Automated DIA identification and quantification with deep learning; DDA support is in beta. `[DDA]` `[DIA]` `[Label-Free]` `[CLI]` `[GUI]` 🎓 🐧 🪟 ([benchmark](https://doi.org/10.1021/acs.jproteome.1c00490))
 - [Spectronaut](https://biognosys.com/software/spectronaut/) - Commercial DIA software for library-based and library-free (directDIA) identification and label-free quantification. `[DIA]` `[Label-Free]` `[CLI]` `[GUI]` 💰 🐧 🪟 ([benchmark](https://doi.org/10.1021/acs.jproteome.1c00490))
 - [OpenSWATH](https://openms.de/documentation/html/TOPP_OpenSwathWorkflow.html) - Targeted analysis of DIA and SWATH-MS data within OpenMS. `[DIA]` `[Label-Free]` `[Targeted]` `[CLI]` ([benchmark](https://doi.org/10.1038/nbt.3685))
 - [EncyclopeDIA](https://bitbucket.org/searleb/encyclopedia) - Library search engine for DIA using chromatogram and DDA-based spectral libraries, with label-free quantification; its Walnut mode searches FASTA files without a library. `[DIA]` `[Label-Free]` `[CLI]` `[GUI]`
@@ -484,7 +484,7 @@ _Last Verified: Q4 2026_
 
 - [msproteomicstools](https://github.com/msproteomicstools/msproteomicstools) - Python toolkit for targeted proteomics, including TRIC multi-run alignment and the TAPIR chromatogram GUI ([TRIC](https://doi.org/10.1038/nmeth.3954)). `[DIA]` `[Targeted]` `[CLI]` `[GUI]` `[API]`
 - [DIAlignR](https://github.com/Roestlab/DIAlignR) - R package for retention time alignment across DIA and SWATH runs for consistent quantification ([paper](https://doi.org/10.1074/mcp.TIR118.001132)). `[DIA]` `[API]`
-- [SWATHProphet](https://tppms.systemsbiology.net/) - SWATH/DIA peak-group validation with interference removal, shipped with the Trans-Proteomic Pipeline ([paper](https://doi.org/10.1074/mcp.O114.044917)). `[DIA]`
+- [SWATHProphet](https://tppms.systemsbiology.net/) - Validates and quantifies SWATH/DIA fragment-ion traces with probabilities and interference removal, as part of the Trans-Proteomic Pipeline ([paper](https://doi.org/10.1074/mcp.O114.044917)). `[DIA]` `[Label-Free]`
 - [STAVER](https://github.com/Ran485/STAVER) - Uses standardized reference DIA datasets to reduce non-biological variation and noise in large-scale hybrid spectral-library DIA quantification ([paper](https://doi.org/10.1093/bib/bbae553)). `[DIA]` `[CLI]` `[API]`
 - [Disc-Hub](https://github.com/yuyiwen-yiyuwen/Disc_Hub) - Python package for benchmarking DIA target-decoy ML strategies (semi/fully supervised/k-fold × LDA/SVM/XGBoost/MLP) ([paper](https://doi.org/10.1093/bioadv/vbaf232)). `[DIA]` `[API]`
 
@@ -537,11 +537,10 @@ _Last Verified: Q4 2026_
 - [MSstatsTMT](https://github.com/Vitek-Lab/MSstatsTMT) - R/Bioconductor package for protein-level statistical analysis of TMT experiments ([paper](https://doi.org/10.1016/j.mcpro.2025.100999)). `[TMT]` `[API]`
 - [TMT-Integrator](https://tmt-integrator.nesvilab.org/) - Generates multi-level isobaric quantification reports, distributed with [FragPipe](https://fragpipe.nesvilab.org/). `[TMT]` `[CLI]`
 - [isobar](https://bioconductor.org/packages/isobar) - R/Bioconductor iTRAQ/TMT quantification with preprocessing, normalization, and report generation (isobar-PTM module) ([paper](https://doi.org/10.1021/pr1012784), [PTM](https://doi.org/10.1016/j.jprot.2013.02.022)). `[TMT]` `[API]`
+- [msTrawler](https://github.com/Calico/msTrawler) - R package for quantification of multiplexed isobaric (TMT) proteomics data that sets reliability thresholds and models signal-dependent heteroskedasticity ([paper](https://doi.org/10.1038/s41592-023-02120-6)). `[TMT]` `[API]`
 - [optTMT](https://github.com/mgerault/optTMT) - R/Shiny tool that optimizes TMT channel layouts to minimize reporter-ion interference false positives ([paper](https://doi.org/10.1093/bioadv/vbaf243)). `[TMT]` `[GUI]` `[API]`
 - [TurnoveR](https://skyline.ms/home/software/Skyline/tools/skyts-details.view?name=TurnoveR) - Skyline tool for protein turnover from metabolic labeling, using R scripts to calculate turnover rates ([paper](https://doi.org/10.1021/acs.jproteome.2c00173)). `[GUI]` 🪟
 - [DeuteRater](https://github.com/JC-Price/DeuteRater) - Calculates and graphs kinetic curves for proteins and lipids labeled with deuterated water ([DeuteRater-H](https://github.com/JC-Price/DeuteRater-H)) ([paper](https://doi.org/10.1093/bioinformatics/btx009)). `[CLI]` `[GUI]`
-- [PIQMIe](https://github.com/arnikz/PIQMIe) - Self-hostable post-processor for MaxQuant and Andromeda results that links identifications and quantities to UniProt in SQLite ([paper](https://doi.org/10.1093/nar/gku478)). `[GUI]` `[API]` 📦
-- [iSanXoT](https://github.com/CNIC-Proteomics/iSanXoT) - Stand-alone GUI for integrative quantitative workflows from spectrum to peptide to protein, with PTM and systems-biology analyses ([paper](https://doi.org/10.1016/j.csbj.2023.12.034)). `[GUI]`
 
 > Core TMT and SILAC quantification is also supported by [MaxQuant](#discovery-proteomics) and [FragPipe](#discovery-proteomics).
 
@@ -569,6 +568,7 @@ _Last Verified: Q4 2026_
 
 **Site localization**
 
+- [PTMProphet](https://doi.org/10.1021/acs.jproteome.9b00205) - Localizes modification sites with confidence scores on pepXML results from any search engine, as part of the [Trans-Proteomic Pipeline](#pipelines--frameworks) and FragPipe. `[CLI]`
 - [pyAscore](https://github.com/Villen-Lab/pyAscore) - Ascore PTM localization in Cython for mzML and pepXML input, with any user-defined modification mass ([paper](https://doi.org/10.1021/acs.jproteome.2c00194)). `[CLI]` `[API]`
 - [Scaffold PTM](https://www.proteomesoftware.com/products/scaffold-ptm) - Commercial GUI for PTM site localization confidence (Ascore), motif and kinase annotation, and modification-site quantification from Scaffold Q+S data ([Ascore](https://doi.org/10.1038/nbt1240)). `[GUI]` 💰
 
@@ -583,7 +583,7 @@ _Last Verified: Q4 2026_
 
 - [MSstatsPTM](https://bioconductor.org/packages/MSstatsPTM) - R/Bioconductor package for statistical analysis of PTM-site abundance that adjusts for changes in overall protein levels, supporting DDA, DIA, SRM, and TMT data. `[API]`
 - [FLEXIQuant-LF](https://github.com/SteenOmicsLab/FLEXIQuantLF) - RANSAC-based label-free quantification of peptide modification extent from unmodified-peptide intensities without prior knowledge of the PTM type ([paper](https://doi.org/10.7554/eLife.58783)). `[Label-Free]` `[CLI]` `[GUI]`
-- [multiFLEX-LF](https://gitlab.com/SteenOmicsLab/multiflex-lf) - Scales FLEXIQuant-LF to discovery label-free/DIA datasets to detect differentially modified precursors and quantify relative PTM stoichiometry in a modification-agnostic way ([GitHub mirror](https://github.com/SteenOmicsLab/multiFLEX-LF); [paper](https://doi.org/10.1021/acs.jproteome.1c00669)). `[Label-Free]` `[CLI]` `[GUI]`
+- [multiFLEX-LF](https://gitlab.com/SteenOmicsLab/multiflex-lf) - Scales FLEXIQuant-LF to discovery label-free/DIA datasets to detect differentially modified precursors and quantify relative PTM stoichiometry in a modification-agnostic way ([GitHub mirror](https://github.com/SteenOmicsLab/multiFLEX-LF); [paper](https://doi.org/10.1021/acs.jproteome.1c00669)). `[DIA]` `[Label-Free]` `[CLI]` `[GUI]`
 - [ProteoSushi](https://github.com/HeldLab/ProteoSushi) - GUI that collapses modification-specific peptide tables to annotated PTM sites, with shared-protein assignment, quantity merging, and UniProt features ([paper](https://doi.org/10.1021/acs.jproteome.1c00203)). `[GUI]`
 - [ProteoMeter](https://github.com/PNNL-Predictive-Phenomics/ProteoMeter) - Python pipeline that maps multi-PTM and limited-proteolysis (LiP-MS) peptide quantitation to residue and site resolution with abundance correction and unified coordinates. `[API]`
 - [PEIMAN2](https://cran.r-project.org/package=PEIMAN2) - R package for UniProt-based PTM singular enrichment (SEA) and protein-set enrichment (PSEA) with matching across protein lists ([paper](https://doi.org/10.1002/pmic.202400238)). `[API]`
@@ -674,10 +674,10 @@ _Last Verified: Q4 2026_
 
 **Knowledge bases & site prediction**
 
-- [GlyGen](https://www.glygen.org/) - Integrated knowledge base unifying glycan, glycoprotein, and glycosylation data from multiple sources.
-- [GlyConnect](https://glyconnect.expasy.org/) - Database of glycosylation sites, glycan structures, and associated proteins on the SIB ExPASy portal.
-- [GlyTouCan](https://glytoucan.org/) - International glycan structure repository that assigns globally unique accession numbers to registered glycans.
-- [GlyCosmos](https://glycosmos.org/) - Glycoscience portal integrating glycan structures, glycogenes, glycoproteins, pathways, and related repositories ([paper](https://doi.org/10.1007/s00216-024-05692-0)).
+- [GlyGen](https://www.glygen.org/) - Integrated knowledge base unifying glycan, glycoprotein, and glycosylation data from multiple sources. `[API]`
+- [GlyConnect](https://glyconnect.expasy.org/) - Database of glycosylation sites, glycan structures, and associated proteins on the SIB ExPASy portal. `[API]`
+- [GlyTouCan](https://glytoucan.org/) - International glycan structure repository that assigns globally unique accession numbers to registered glycans. `[API]`
+- [GlyCosmos](https://glycosmos.org/) - Glycoscience portal integrating glycan structures, glycogenes, glycoproteins, pathways, and related repositories ([paper](https://doi.org/10.1007/s00216-024-05692-0)). `[API]`
 - [UniCarbKB](https://unicarbkb-glycostore.gitbook.io/data) - Curated glycoproteomics knowledge base of experimentally determined glycan structures linked to glycoproteins and sites ([paper](https://doi.org/10.1093/nar/gkt1128)).
 - [GlyComb](https://glycomb.glycosmos.org/) - Glycoconjugate repository of glycopeptide and glycoprotein sets with GlyTouCan glycans, linked to GlyCosmos and GlycoPOST ([paper](https://doi.org/10.1016/j.jbc.2023.105624)).
 - [N-GlycositeAtlas](http://nglycositeatlas.biomarkercenter.org/) - Curated MS map of human N-glycosites from de-glycosylated peptides across tissues and fluids ([paper](https://doi.org/10.1186/s12014-019-9254-0)).
@@ -698,7 +698,7 @@ _Last Verified: Q4 2026_
 
 **Histones & methylation**
 
-- [EpiProfile 2.0](https://github.com/zfyuan/EpiProfile2.0_Family) - MATLAB platform for histone PTM quantification from DDA and DIA LC-MS/MS, with isobaric-peptide discrimination, RT prediction, and mutation and acylation support ([paper](https://doi.org/10.1021/acs.jproteome.8b00133)). `[DDA]` `[DIA]`
+- [EpiProfile 2.0](https://github.com/zfyuan/EpiProfile2.0_Family) - MATLAB platform for histone PTM quantification from DDA and DIA LC-MS/MS, with isobaric-peptide discrimination, RT prediction, and mutation and acylation support ([paper](https://doi.org/10.1021/acs.jproteome.8b00133)). `[DDA]` `[DIA]` `[API]` 💰 🪟
 - [PTMViz](https://github.com/ByrumLab/PTMViz) - R/Shiny tool for differential analysis and interactive visualization of MS histone PTM and protein abundance data (volcano, heatmaps, bar charts) ([paper](https://doi.org/10.1186/s12859-021-04166-9)). `[GUI]`
 - [hmSEEKER](https://bitbucket.org/2020-methylproteome-project/hmseeker/src/master/) - Finds heavy-methyl SILAC (hmSILAC) light and heavy methyl-peptide doublets ([paper](https://doi.org/10.1002/pmic.201800300), [ProMetheusDB](https://doi.org/10.1016/j.mcpro.2022.100243)). `[SILAC]` `[GUI]`
 
@@ -832,7 +832,7 @@ _Last Verified: Q4 2026_
 - [ProtGraph](https://github.com/mpc-bioinformatics/ProtGraph) - Builds UniProt feature graphs (isoforms/variants/cleavage) and exports precursor-specific FASTA to expand MS peptide search space ([paper](https://doi.org/10.1093/bib/bbae671)). `[CLI]` `[API]`
 - [DecoyPYrat](https://github.com/wtsi-proteomics/DecoyPYrat) - Hybrid reverse+shuffle decoy FASTA generator that minimizes shared target-decoy peptides; useful for large/proteogenomic search spaces ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4941923/), [Sanger](https://www.sanger.ac.uk/tool/decoypyrat/)). `[CLI]`
 - [SPROUTS_DB](https://doi.org/10.1002/pmic.70128) - Contaminant FASTA (~1,288 FBS/serum and lab proteins) for secretome and extracellular-vesicle searches.
-- [DC-MAPP](https://vit.ac.in/DC-MAPP/) - Standalone software that builds viewable theoretical precursor and fragment m/z databases from user sequences for bottom-up, top-down, and middle-down proteomics ([paper](https://doi.org/10.1021/jasms.3c00030)).
+- [DC-MAPP](https://vit.ac.in/DC-MAPP/) - Standalone software that builds viewable theoretical precursor and fragment m/z databases from user sequences for bottom-up, top-down, and middle-down proteomics ([paper](https://doi.org/10.1021/jasms.3c00030)). `[GUI]` 🪟
 - [falcon](https://github.com/bittremieuxlab/falcon) - Large-scale MS/MS spectrum clustering by pairwise cosine distance within charge and m/z batches, followed by hierarchical clustering (PyPI `falcon-ms`) ([paper](https://doi.org/10.1002/rcm.9153)). `[DDA]` `[CLI]` `[API]` 🐧 🍎
 - [msCRUSH](https://github.com/COL-IU/msCRUSH) - Multithreaded C++ MS/MS clustering with locality-sensitive hashing and consensus spectra to speed up database search ([paper](https://doi.org/10.1021/acs.jproteome.8b00448)). `[DDA]` `[CLI]`
 
@@ -842,7 +842,7 @@ _Last Verified: Q4 2026_
 - [Comet](https://uwpr.github.io/Comet/) - Open-source tandem mass spectrometry database search engine derived from the SEQUEST algorithm. `[DDA]` `[CLI]`
 - [Mascot](https://www.matrixscience.com/) - Probability-based peptide and protein identification search engine, with Mascot Distiller for MS1 quantification ([paper](https://doi.org/10.1002/(SICI)1522-2683(19991201)20:18%3C3551::AID-ELPS3551%3E3.0.CO;2-2)). `[DDA]` `[GUI]` 💰
 - [MS-GF+](https://github.com/MSGFPlus/msgfplus) - Database search engine that uses a generating-function scoring approach and supports many instrument types and fragmentation methods. `[DDA]` `[CLI]`
-- [Sage](https://github.com/lazear/sage) - Cross-platform Rust search engine with built-in quantification, rescoring, and FDR control ([paper](https://doi.org/10.1021/acs.jproteome.3c00486)). `[DDA]` `[Label-Free]` `[TMT]` `[CLI]`
+- [Sage](https://github.com/lazear/sage) - Cross-platform Rust search engine with built-in quantification, rescoring, and FDR control ([paper](https://doi.org/10.1021/acs.jproteome.3c00486)). `[DDA]` `[DIA]` `[Label-Free]` `[TMT]` `[CLI]`
 - [X!Tandem](https://www.thegpm.org/TANDEM/) - Open-source peptide search engine that reports expectation values for DDA spectra ([paper](https://doi.org/10.1093/bioinformatics/bth092)). `[DDA]` `[CLI]`
 - [MS Amanda](https://github.com/hgb-bin-proteomics/MSAmanda) - Peptide search engine for high-resolution DDA MS/MS, with a standalone version, Proteome Discoverer nodes, optional Percolator, and SearchGUI support ([paper](https://doi.org/10.1021/acs.jproteome.3c00785)). `[DDA]` `[CLI]`
 - [pFind](https://github.com/pFindStudio/pFind3) - Open-search engine (Open-pFind) for peptide identification, including unanticipated and unexpected modifications ([portal](https://pfind.ict.ac.cn/)). `[DDA]` `[GUI]` 🪟
@@ -867,7 +867,7 @@ _Last Verified: Q4 2026_
 - [ReCom](https://github.com/CNIC-Proteomics/ReCom) - Comet-based semi-supervised ultra-tolerant open search that rescores modified-peptide candidates using Unimod delta-mass priors ([paper](https://doi.org/10.1016/j.jprot.2023.104968)). `[DDA]` `[CLI]`
 - [deTELpy](https://git.mpi-cbg.de/tothpetroczylab/detelpy) - Python pipeline (MSFragger open search) to detect amino-acid substitutions and estimate translation-error rates from MS datasets ([paper](https://doi.org/10.1093/bioinformatics/btae424)). `[API]`
 - [SpecPeptidOMS](https://github.com/bibs-lab/SpecPeptidOMS) - Java tool that aligns MS/MS spectra to a proteome for proteomics and peptidomics identification ([paper](https://doi.org/10.1021/acs.jproteome.4c00870)). `[DDA]` `[CLI]` `[GUI]`
-- [HyPep](https://github.com/LingjunLiResearch/HyPep-v1.0) - Identifies neuropeptides in Python by sequence-homology alignment of PEAKS de novo peptides to curated neuropeptide databases ([paper](https://doi.org/10.1021/acs.jproteome.2c00597)). `[CLI]`
+- [HyPep](https://github.com/LingjunLiResearch/HyPep-v1.0) - Identifies neuropeptides by sequence-homology search of de novo peptides from PEAKS, TopFD or MS2 files against curated neuropeptide databases ([paper](https://doi.org/10.1021/acs.jproteome.2c00597)). `[GUI]` 🪟
 
 **Rescoring & FDR**
 
@@ -877,7 +877,7 @@ _Last Verified: Q4 2026_
 - [Scavager](https://github.com/markmipt/scavager) - CatBoost gradient-boosting post-search validation for pepXML/mzIdentML from IdentiPy, X!Tandem, Comet, MSFragger, MS-GF+, and Morpheus ([paper](https://doi.org/10.1002/pmic.201800280)). `[DDA]` `[CLI]`
 - [MSnID](https://bioconductor.org/packages/MSnID) - R/Bioconductor package that collates mzIdentML and text identifications and filters them to maximize identifications under a set FDR ([paper](https://doi.org/10.1002/pmic.201200096)). `[DDA]` `[API]`
 - [UniScore](https://github.com/jPOST-tools/UniScorePrograms20241016) - Product-ion annotation score for DDA PSMs with target-decoy FDR, used in jPOST reanalysis ([paper](https://doi.org/10.1016/j.mcpro.2025.101010)). `[DDA]`
-- [Tesorai Search](https://console.tesorai.com/) - Cloud deep-learning PSM scoring from full spectra and peptide sequences without Percolator/decoy-trained rescoring ([preprint](https://doi.org/10.1101/2024.08.19.606805)). `[GUI]` 🎓 🧪
+- [Tesorai Search](https://console.tesorai.com/) - Cloud deep-learning PSM scoring from full spectra and peptide sequences without Percolator/decoy-trained rescoring ([preprint](https://doi.org/10.1101/2024.08.19.606805)). `[GUI]` 🎓
 - [Grape-Pi](https://github.com/FDUguchunhui/GrapePi) - Graph neural network that uses PPI message passing to improve protein-level identification calls from MS pipeline scores ([paper](https://doi.org/10.1093/bioadv/vbaf095)). `[CLI]`
 
 ### Statistical Analysis
@@ -893,6 +893,7 @@ _Last Verified: Q4 2026_
 - [msImpute](https://bioconductor.org/packages/msImpute/) - Bioconductor imputation for label-free peptide intensities: low-rank imputation for missing-at-random data, barycenter imputation for missing-not-at-random data, and peptide identity propagation ([paper](https://doi.org/10.1016/j.mcpro.2023.100558)). `[Label-Free]` `[API]`
 - [OptiMissP](https://github.com/Angelicapesca/OptiMissP) - Shiny dashboard to explore DIA missingness, compare imputation methods, and set missingness thresholds with density and TDA views ([hosted app](https://optimiss.shinyapps.io/OptiMissApp/), [paper](https://doi.org/10.1371/journal.pone.0249771)). `[DIA]` `[GUI]`
 - [PEPerMINT](https://github.com/DILiS-lab/pepermint) - Graph neural network for peptide-level MS abundance imputation using peptide–protein graphs and sequence embeddings, with uncertainty estimates ([paper](https://doi.org/10.1093/bioinformatics/btae389)). `[CLI]`
+- [SoftHybrid](https://github.com/YixinShiProteomics/softHybridImpute) - See [Single-Cell Proteomics](#single-cell-proteomics).
 - [HarmonizR](https://github.com/HSU-HPC/HarmonizR) - R package for batch-effect correction across independent proteomics datasets; it splits the matrix into overlapping sub-matrices so ComBat or limma runs despite missing values, then reassembles the result ([paper](https://doi.org/10.1038/s41467-022-31007-x)). `[API]`
 - [HarmonizePy](https://github.com/LangeLab/HarmonizePy) - Python batch-effect correction for omics matrices with missing values, using ComBat or limma without an R runtime and checked against R reference outputs. `[CLI]` `[API]` 🧪
 - [BIRCH](https://github.com/csmc-vaneykjlab/birch) - Shiny app and command-line workflow for diagnosing and correcting batch effects in bottom-up MS proteomics, with ComBat and LOESS correction ([paper](https://doi.org/10.1021/acs.jproteome.2c00671)). `[CLI]` `[GUI]`
@@ -918,7 +919,7 @@ _Last Verified: Q4 2026_
 - [msmsTests](https://bioconductor.org/packages/msmsTests) - Bioconductor spectral-count differential expression with Poisson and quasi-likelihood GLMs, edgeR, and an optional effect-size post-filter ([paper](https://doi.org/10.1016/j.jprot.2013.05.030)). `[Label-Free]` `[API]`
 - [msmsEDA](https://bioconductor.org/packages/msmsEDA) - Bioconductor exploratory data analysis for spectral-count matrices, including batch-effect checks; companion to msmsTests ([paper](https://doi.org/10.1016/j.jprot.2012.05.005)). `[Label-Free]` `[API]`
 - [EBprotV2](https://github.com/cssblab/EBprot) - Perseus plugin for differential abundance from peptide ratios in labeling experiments, using a semi-parametric model ([V2](https://doi.org/10.1021/acs.jproteome.8b00483); [v1](https://doi.org/10.1002/pmic.201400620)). `[GUI]` 🪟
-- [msqrob2PTM](https://github.com/statOmics/msqrob2PTMpaper) - Companion code for the msqrob2PTM paper, with vignettes, simulations, and mock analyses ([paper](https://doi.org/10.1016/j.mcpro.2023.100708)).
+- [msqrob2PTM](https://github.com/statOmics/msqrob2PTMpaper) - R workflow, with vignettes, that applies msqrob2 models to PTM-level differential abundance and differential PTM usage relative to the parent protein ([paper](https://doi.org/10.1016/j.mcpro.2023.100708)). `[API]`
 - [MetaMSD](https://github.com/soyoungryu/MetaMSD) - R script run from the command line that meta-analyzes differential protein results across multiple MS experiments ([paper](https://doi.org/10.7717/peerj.6699)). `[CLI]`
 
 **Specialized designs**
@@ -934,7 +935,6 @@ _Last Verified: Q4 2026_
 - [vsclust](https://bioconductor.org/packages/vsclust) - Bioconductor package for variance-sensitive clustering of replicated omics features ([paper](https://doi.org/10.1093/bioinformatics/bty224)). `[API]`
 - [ProteoMixture](https://lmdomics.org/ProteoMixture/) - Shiny cell-type deconvolution of bulk tissue MS proteomics into tumor, stroma, and immune scores using optimized protein signatures (HGSOC-focused) ([paper](https://doi.org/10.1016/j.isci.2024.109198)). `[GUI]`
 - [MetaMass](https://github.com/stuchly/MetaMass) - R package for meta-analysis of MS subcellular proteomics data ([paper](https://doi.org/10.1038/nmeth.3967)). `[API]`
-- [msTrawler](https://github.com/Calico/msTrawler) - R package for quantification of multiplexed proteomics data that sets reliability thresholds and models signal-dependent heteroskedasticity ([paper](https://doi.org/10.1038/s41592-023-02120-6)). `[API]`
 - [OMEx (Omics Molecule Extractor)](https://mdoa-tools.bi.denbi.de/omex/home) - Web app for selecting small multi-marker biomarker panels from large omics matrices via diagonal LDA with filter/wrapper feature selection ([paper](https://doi.org/10.1021/acs.jproteome.5c00176)). `[GUI]`
 
 **Analysis packages**
@@ -966,6 +966,7 @@ _Last Verified: Q4 2026_
 - [PMart](https://github.com/pmartR/PMart_ShinyApp) - Shiny GUI over pmartR for interactive QC, exploratory analysis, statistics, and reproducible reports on proteomics and other omics data ([paper](https://doi.org/10.1021/acs.jproteome.3c00512)). `[GUI]`
 - [Eatomics](https://github.com/Millchmaedchen/Eatomics) - Shiny app for exploring MaxQuant LFQ and iBAQ tables, with experimental design, QC, differential expression, pathway analysis, and reports ([demo](https://we.analyzegenomes.com/now/eatomics/)) ([paper](https://doi.org/10.1021/acs.jproteome.0c00398)). `[Label-Free]` `[GUI]`
 - [ProVision](https://github.com/JamesGallant/ProVision) - Shiny dashboard for MaxQuant LFQ and TMT downstream analysis, covering QC, differential expression, WebGestalt enrichment, and STRING networks ([demo](https://provision.shinyapps.io/provision/)) ([paper](https://doi.org/10.1093/bioinformatics/btaa620)). `[Label-Free]` `[TMT]` `[GUI]`
+- [iSanXoT](https://github.com/CNIC-Proteomics/iSanXoT) - Stand-alone GUI for integrative quantitative workflows from spectrum to peptide to protein, with PTM and systems-biology analyses ([paper](https://doi.org/10.1016/j.csbj.2023.12.034)). `[GUI]`
 - [ProteoSign v2](https://bioinformatics.med.uoc.gr/ProteoSign/) - Web/Docker LIMMA differential expression for MaxQuant and Proteome Discoverer tables with enrichment and publication-ready plots ([paper](https://doi.org/10.1093/nar/gkab329)). `[GUI]` 📦
 - [QProMS](https://github.com/ieoresearch/QProMS) - Shiny app and R package for label-free quantitative proteomics downstream analysis from MaxQuant, FragPipe, Spectronaut, DIA-NN, and AlphaPept, with mixed missing-value imputation and exportable reports. `[Label-Free]` `[GUI]` `[API]`
 - [DIAgui](https://github.com/marseille-proteomique/DIAgui) - Shiny app that filters DIA-NN report.tsv files and quantifies proteins with MaxLFQ, Top3, or iBAQ ([paper](https://doi.org/10.1093/bioadv/vbae001)). `[DIA]` `[Label-Free]` `[GUI]` `[API]`
@@ -1024,7 +1025,7 @@ _Last Verified: Q4 2026_
 **Co-fractionation & complexes**
 
 - [PCprophet](https://github.com/anfoss/PCprophet) - ML toolkit for protein-complex prediction and differential analysis from co-fractionation and SEC-SWATH-MS profiles ([paper](https://doi.org/10.1038/s41592-021-01107-5)). `[CLI]` `[GUI]`
-- [ProteoAutoNet](https://github.com/guomics-lab/ProteoAutoNet) - Co-fractionation MS (CF-MS) workflow with XGBoost co-elution PPI prediction and data augmentation ([paper](https://doi.org/10.1038/s41467-026-68686-9)).
+- [ProteoAutoNet](https://github.com/guomics-lab/ProteoAutoNet) - R and Python analysis scripts, from its paper, for a co-fractionation MS (CF-MS) workflow with XGBoost co-elution PPI prediction and data augmentation ([paper](https://doi.org/10.1038/s41467-026-68686-9)). `[API]`
 - [NOVA (complexome profiling)](https://sourceforge.net/projects/molbi-nova/) - Java GUI for heatmaps, clustering, and 2D plots of BN-PAGE and MS complexome profiles (not the SchweppeLab Nova) ([paper](https://doi.org/10.1093/bioinformatics/btu623)). `[GUI]`
 - [ComplexBrowser](https://github.com/computproteomics/ComplexBrowser) - Shiny app that maps label-free or TMT quantification tables onto CORUM and Complex Portal complexes and scores coordinated complex fold changes; the hosted demo is offline, the app runs locally in R ([paper](https://doi.org/10.1074/mcp.TIR119.001434)). `[Label-Free]` `[TMT]` `[GUI]`
 - [ProteinProjector](https://github.com/idekerlab/cellmaps_coembedding) - Cell Mapping Toolkit co-embedding that unifies AP-MS, proximity-labeling MS, SEC-MS and imaging into protein-position maps ([paper](https://doi.org/10.1093/bioadv/vbaf266)). `[CLI]`
@@ -1140,7 +1141,7 @@ _Last Verified: Q4 2026_
 - [pmultiqc](https://pmultiqc.quantms.org/) - MultiQC plugin for metadata-oriented proteomics QC reports (quantms, MaxQuant, DIA-NN, FragPipe, mzIdentML, ProteoBench) with SDRF sample grouping ([paper](https://doi.org/10.1016/j.mcpro.2026.101530)). `[CLI]`
 - [QC-espresso](https://github.com/lanfredig/QC-espresso_DIA) - Quality-control reports for DIA-NN results, read from report.parquet and the FASTA, covering contaminants, LC performance and quantification ([preprint](https://doi.org/10.64898/2026.10.29.762921)). `[DIA]` `[GUI]` 🧪
 - [proteoQC](https://github.com/wenbostar/proteoQC) - R package that writes HTML quality reports for MS/MS search results. `[API]`
-- [LAMPrEY](https://github.com/LewisResearchGroup/LAMPrEY) - Docker-based QC pipeline server for large-cohort quantitative proteomics that automates MaxQuant and RawTools processing with a web dashboard and API ([preprint](https://doi.org/10.64898/2026.05.06.722826)). `[TMT]` `[GUI]` `[API]` 📦
+- [LAMPrEY](https://github.com/LewisResearchGroup/LAMPrEY) - Docker-based QC pipeline server for large-cohort quantitative proteomics that automates MaxQuant and RawTools processing with a web dashboard and API ([paper](https://doi.org/10.1021/acs.analchem.6c02944)). `[TMT]` `[GUI]` `[API]` 📦
 - [ProteoGyver](https://github.com/varjolab/Proteogyver) - Docker web app for QC and preliminary differential and SAINT interactome analysis of MS proteomics data ([paper](https://doi.org/10.1093/bioinformatics/btag050)). `[GUI]` 📦
 - [diagFDR](https://cran.r-project.org/package=diagFDR) - R package for target-decoy FDR diagnostics of decoy ratio, calibration and stability across MaxQuant, DIA-NN and mzIdentML outputs ([preprint](https://doi.org/10.64898/2026.04.16.718468)). `[API]`
 - [TargetDecoy](https://bioconductor.org/packages/TargetDecoy) - Bioconductor package with diagnostic plots that check the target-decoy method on PSM score distributions ([paper](https://doi.org/10.1021/acs.jproteome.2c00423)). `[API]`
@@ -1157,6 +1158,7 @@ _Last Verified: Q4 2026_
 - [MetaMorpheus](https://github.com/smith-chem-wisc/MetaMorpheus) - Search and analysis platform with PTM discovery (G-PTM-D), m/z calibration and label-free quantification. `[DDA]` `[Label-Free]` `[CLI]` `[GUI]`
 - [Philosopher](https://philosopher.nesvilab.org/) - Command-line toolkit for proteomics validation, protein inference, FDR filtering and quantification, wrapping PeptideProphet and ProteinProphet ([paper](https://doi.org/10.1038/s41592-020-0912-y)). `[CLI]`
 - [Proline](https://www.profiproteomics.fr/proline/) - Open-source suite for validating peptide identifications and quantifying label-free and isobaric-labelled data, with PTM site analysis ([paper](https://doi.org/10.1093/bioinformatics/btaa118)). `[Label-Free]` `[TMT]` `[GUI]`
+- [PIQMIe](https://github.com/arnikz/PIQMIe) - Self-hostable post-processor for MaxQuant and Andromeda results that links identifications and quantities to UniProt in SQLite ([paper](https://doi.org/10.1093/nar/gku478)). `[GUI]` `[API]` 📦
 - [PIA](https://github.com/medbioinf/pia) - Protein inference from one or several search engine results, run from the command line, Docker or Bioconda ([2015](https://doi.org/10.1021/acs.jproteome.5b00121); [2018](https://doi.org/10.1021/acs.jproteome.8b00723)). `[CLI]` 📦
 - [Ursgal](https://github.com/ursgal/ursgal) - Python module providing a unified interface to run, combine, and post-process results from multiple bottom-up search engines. `[CLI]` `[API]`
 - [ProteomIQon](https://csbiology.github.io/ProteomIQon/) - Command-line tools for building MS proteomics pipelines, from mzML conversion to protein inference and quantification ([Zenodo](https://doi.org/10.5281/zenodo.6335068)). `[CLI]`
@@ -1200,32 +1202,51 @@ _Last Verified: Q4 2026_
 
 _Last Verified: Q4 2026_
 
-> Machine learning and deep learning applied to proteomics. Entries require a working repository with documentation.
+> Machine learning and deep learning applied to proteomics: predicting spectra, retention time and detectability, rescoring, de novo sequencing, spectrum embeddings, and sample classification. Entries require a working repository with documentation.
+
+**Spectrum, retention-time & mobility prediction**
 
 - [Prosit](https://www.proteomicsdb.org/prosit/) - Deep learning models for fragment intensity and retention time prediction, used for spectral libraries and rescoring (browser web UI; programmatic access via [Koina](#prediction-services--structure-models)). `[GUI]`
-- [OmicLearn](https://github.com/MannLabs/OmicLearn) - Browser Streamlit app for ML biomarker discovery from proteomics and omics matrices, with classifiers and feature importance ([paper](https://doi.org/10.1021/acs.jproteome.2c00473)). `[GUI]`
-- [DeepLC](https://github.com/compomics/DeepLC) - Retention time prediction for peptides, including modified peptides not seen during training. `[CLI]` `[GUI]` `[API]`
-- [Casanovo](https://github.com/Noble-Lab/casanovo) - Transformer de novo peptide sequencer, with database-search scoring, for MS/MS spectra ([paper](https://doi.org/10.1038/s41467-024-49731-x)). `[CLI]`
-- [CNN-GNN (MSencoding)](https://github.com/KevinMcDonnell6/MSencoding) - Hybrid CNN-GNN model that predicts b- and y-ions for peptide ions in tandem MS spectra ([paper](https://doi.org/10.1021/acs.jproteome.2c00234)). `[CLI]`
-- [Transformer-DIA](https://github.com/Biocomputing-Research-Group/Transformer-DIA) - Transformer de novo peptide sequencer for multiplexed DIA MS/MS spectra, a fork of Casanovo-DIA ([paper](https://doi.org/10.1109/bibe60311.2023.00013)). `[DIA]` `[CLI]`
-- [NovoRank](https://github.com/HanyangBISLab/NovoRank) - Re-ranks de novo peptide candidates from Casanovo, PEAKS, and pNovo3 with spectral clustering and a deep-learning model to improve PSM precision and recall ([paper](https://doi.org/10.1021/acs.jproteome.4c00300)). `[CLI]` 🎓
-- [DiNovo](https://github.com/YanFuGroup/DiNovo) - Mirror-protease de novo sequencing with MirrorFinder pairing, MirrorNovo (GPU deep learning), and pNovoM2 (CPU) ([paper](https://doi.org/10.1038/s41467-026-70224-6)). `[CLI]` `[GUI]` 🪟
-- [Modanovo](https://github.com/gagneurlab/Modanovo) - PTM-aware de novo sequencer built on Casanovo, trained on in vivo and synthetic modified spectra (MULTI-PTM / PROSPECT-PTM) ([paper](https://doi.org/10.1016/j.mcpro.2025.101501)). `[CLI]`
-- [MSBooster](https://github.com/Nesvilab/MSBooster) - Adds deep-learning-predicted features (spectra, retention time) to rescore peptide identifications. `[CLI]`
-- [Oktoberfest](https://github.com/wilhelm-lab/oktoberfest) - Pipeline for collision energy calibration, PSM rescoring, and spectral library generation with Prosit models served through Koina ([paper](https://doi.org/10.1002/pmic.202300112)). `[CLI]`
 - [MS2PIP](https://github.com/compomics/ms2pip) - Machine-learning predictor of peptide fragmentation spectra for spectral libraries and rescoring. `[CLI]` `[API]`
+- [DeepLC](https://github.com/compomics/DeepLC) - Retention time prediction for peptides, including modified peptides not seen during training. `[CLI]` `[GUI]` `[API]`
+- [Altimeter](https://github.com/GoldfarbLab/Altimeter) - Predicts NCE-dependent fragment intensities via cubic B-splines, with isolation-window-aware isotopes; hosted on Koina ([preprint](https://doi.org/10.64898/2026.02.16.706201)). `[API]` 🧪
+- [CoSpred](https://github.com/pfizer-opensource/CoSpred) - End-to-end workflow to train and run full MS/MS (or classical b/y) spectrum predictors from raw data using Transformer or BiGRU models ([paper](https://doi.org/10.1002/pmic.70004)). `[CLI]`
 - [pDeepXL](https://github.com/pFindStudio/pDeepXL) - Deep learning MS/MS spectrum predictor for cleavable and non-cleavable cross-linked peptide pairs, trained by transfer learning ([paper](https://doi.org/10.1021/acs.jproteome.0c01004)). `[CLI]` `[API]`
 - [Ionmob](https://github.com/theGreatHerrLebert/ionmob) - Python framework for peptide collisional cross-section (CCS) prediction from timsTOF data, with pretrained models ([paper](https://doi.org/10.1093/bioinformatics/btad486)). `[API]`
-- [CoSpred](https://github.com/pfizer-opensource/CoSpred) - End-to-end workflow to train and run full MS/MS (or classical b/y) spectrum predictors from raw data using Transformer or BiGRU models ([paper](https://doi.org/10.1002/pmic.70004)). `[CLI]`
-- [Altimeter](https://github.com/GoldfarbLab/Altimeter) - Predicts NCE-dependent fragment intensities via cubic B-splines, with isolation-window-aware isotopes; hosted on Koina ([preprint](https://doi.org/10.64898/2026.02.16.706201)). `[API]` 🧪
-- [MS2Rescore](https://github.com/compomics/ms2rescore) - Modular PSM rescoring platform that adds predicted spectral and related features; its TIMS²Rescore mode uses IM2Deep for DDA-PASEF data from timsTOF ([paper](https://doi.org/10.1021/acs.jproteome.3c00785), [TIMS²Rescore](https://doi.org/10.1021/acs.jproteome.4c00609)). `[CLI]` `[GUI]` `[API]`
-- [InstaNovo](https://github.com/instadeepai/InstaNovo) - De novo peptide sequencing combining a transformer model (InstaNovo) with a diffusion model (InstaNovo+) that refines predicted sequences by iterative decoding ([paper](https://doi.org/10.1038/s42256-025-01019-5)). `[CLI]` 🎓
+
+**Detectability prediction**
+
 - [Pfly](https://github.com/wilhelm-lab/dlomix) - Deep learning peptide detectability (flyer/non-flyer) predictor shipped in the DLOmix framework, fine-tunable per experiment ([paper](https://doi.org/10.1021/acs.jproteome.4c00973)). `[API]`
 - [PepFormer](https://github.com/WLYLab/PepFormer) - Transformer/GRU Siamese network for sequence-only peptide detectability prediction with contrastive learning ([paper](https://doi.org/10.1021/acs.analchem.1c00354)). `[CLI]`
 - [DeepMSPeptide](https://github.com/vsegurar/DeepMSPeptide) - Deep learning proteotypic-peptide detectability predictor that uses only the peptide sequence ([paper](https://doi.org/10.1093/bioinformatics/btz708)). `[CLI]`
 - [DeepPD](https://github.com/leonern/DeepPD) - Peptide detectability predictor combining ESM-2 embeddings with an information-bottleneck multi-feature model ([paper](https://doi.org/10.1007/s12539-024-00665-4)). `[CLI]`
+
+**Rescoring**
+
+- [MS2Rescore](https://github.com/compomics/ms2rescore) - Modular PSM rescoring platform that adds predicted spectral and related features; its TIMS²Rescore mode uses IM2Deep for DDA-PASEF data from timsTOF ([paper](https://doi.org/10.1021/acs.jproteome.3c00785), [TIMS²Rescore](https://doi.org/10.1021/acs.jproteome.4c00609)). `[CLI]` `[GUI]` `[API]`
+- [MSBooster](https://github.com/Nesvilab/MSBooster) - Adds deep-learning-predicted features (spectra, retention time) to rescore peptide identifications. `[CLI]`
+- [Oktoberfest](https://github.com/wilhelm-lab/oktoberfest) - Pipeline for collision energy calibration, PSM rescoring, and spectral library generation with Prosit models served through Koina ([paper](https://doi.org/10.1002/pmic.202300112)). `[CLI]`
+
+**De novo sequencing**
+
+- [Casanovo](https://github.com/Noble-Lab/casanovo) - Transformer de novo peptide sequencer, with database-search scoring, for MS/MS spectra ([paper](https://doi.org/10.1038/s41467-024-49731-x)). `[CLI]`
+- [InstaNovo](https://github.com/instadeepai/InstaNovo) - De novo peptide sequencing combining a transformer model (InstaNovo) with a diffusion model (InstaNovo+) that refines predicted sequences by iterative decoding ([paper](https://doi.org/10.1038/s42256-025-01019-5)). `[CLI]` 🎓
+- [Modanovo](https://github.com/gagneurlab/Modanovo) - PTM-aware de novo sequencer built on Casanovo, trained on in vivo and synthetic modified spectra (MULTI-PTM / PROSPECT-PTM) ([paper](https://doi.org/10.1016/j.mcpro.2025.101501)). `[CLI]`
+- [DiNovo](https://github.com/YanFuGroup/DiNovo) - Mirror-protease de novo sequencing with MirrorFinder pairing, MirrorNovo (GPU deep learning), and pNovoM2 (CPU) ([paper](https://doi.org/10.1038/s41467-026-70224-6)). `[CLI]` `[GUI]` 🪟
+- [Transformer-DIA](https://github.com/Biocomputing-Research-Group/Transformer-DIA) - Transformer de novo peptide sequencer for multiplexed DIA MS/MS spectra, formerly named Casanovo-DIA ([paper](https://doi.org/10.1109/bibe60311.2023.00013)). `[DIA]` `[CLI]`
+- [NovoRank](https://github.com/HanyangBISLab/NovoRank) - Re-ranks de novo peptide candidates from Casanovo, PEAKS, and pNovo3 with spectral clustering and a deep-learning model to improve PSM precision and recall ([paper](https://doi.org/10.1021/acs.jproteome.4c00300)). `[CLI]` 🎓
+- [DeNovoGUI](https://compomics.github.io/projects/denovogui) - See [Discovery Proteomics](#discovery-proteomics).
+- [Novor (novor.cloud)](https://novor.cloud/) - See [Discovery Proteomics](#discovery-proteomics).
+
+**Spectrum embeddings & search**
+
 - [yHydra](https://gitlab.com/dacs-hpi/yHydra) - GPU open search tool that jointly embeds MS/MS spectra and peptides for error-tolerant searching in embedding space ([preprint](https://doi.org/10.1101/2021.12.01.470818)). `[CLI]` 🧪 🐧
 - [SpecEncoder](https://github.com/lkytal/SpecEncoder) - Deep metric learning that embeds experimental and predicted MS/MS spectra for spectral-library, database, and hybrid peptide search ([paper](https://doi.org/10.1093/bioinformatics/btae220)). `[CLI]`
+- [CNN-GNN (MSencoding)](https://github.com/KevinMcDonnell6/MSencoding) - Hybrid CNN-GNN model that predicts b- and y-ions for peptide ions in tandem MS spectra ([paper](https://doi.org/10.1021/acs.jproteome.2c00234)). `[CLI]`
+
+**Biomarker & sample classification**
+
+- [OmicLearn](https://github.com/MannLabs/OmicLearn) - Browser Streamlit app for ML biomarker discovery from proteomics and omics matrices, with classifiers and feature importance ([paper](https://doi.org/10.1021/acs.jproteome.2c00473)). `[GUI]`
 - [BiomarkerML](https://github.com/anand-imcm/proteomics-ML-workflow) - Cloud WDL workflow for automated ML/DL biomarker discovery from proteomic matrices (nested CV, SHAP feature ranking, enrichment/PPI follow-up) ([preprint](https://doi.org/10.1101/2025.10.16.682839)). `[CLI]` 📦
 - [ProteoNet](https://github.com/whisperH/ProteoNet) - CNN framework for classifying proteomics data rendered as MS-RGB images ([paper](https://doi.org/10.1016/j.isci.2024.111362)). `[CLI]`
 
@@ -1256,7 +1277,7 @@ _Last Verified: Q4 2026_
 - [CPTAC / Proteomic Data Commons](https://pdc.cancer.gov/) - Repository for cancer proteogenomic datasets from the CPTAC program. `[API]`
 - [iProX](https://www.iprox.cn/) - ProteomeXchange member repository in China for raw data, identifications and metadata.
 - [jPOST](https://jpostdb.org/) - Japan-based ProteomeXchange environment with jPOSTrepo ([repository](https://repository.jpostdb.org/)) for data deposition and jPOSTdb for uniformly reprocessed results.
-- [MassIVE](https://massive.ucsd.edu/) - Repository for MS proteomics data that supports reanalysis.
+- [MassIVE](https://massive.ucsd.edu/) - Repository for MS proteomics data that supports reanalysis. `[API]`
 - [Panorama Public](https://panoramaweb.org/home/wiki-page.view?name=panorama_public) - See [Targeted / SRM / PRM](#targeted--srm--prm).
 - [PRIDE](https://www.ebi.ac.uk/pride/) - Repository for mass spectrometry proteomics data hosted at EMBL-EBI, and a founding member of the ProteomeXchange consortium. `[API]`
 - [ProteomeXchange](https://www.proteomexchange.org/) - Consortium providing a single point of submission and access across major proteomics repositories. `[API]`
@@ -1371,7 +1392,7 @@ _Last Verified: Q4 2026_
 - [BioGRID](https://thebiogrid.org/) - Curates protein, genetic, and chemical interactions and post-translational modifications from published literature. `[API]`
 - [BioPlex](https://bioplex.hms.harvard.edu/) - Proteome-scale AP-MS interactome networks for human HEK293T and HCT116 cells, with BioPlex Explorer and the BioPlexR and BioPlexPy packages ([Cell](https://doi.org/10.1016/j.cell.2021.04.011); [R/Py](https://doi.org/10.1093/bioinformatics/btad091)). `[API]`
 - [Complex Portal](https://www.ebi.ac.uk/complexportal) - Provides manually curated macromolecular complexes for key model organisms, supplemented by machine-learning-predicted human complexes. `[API]`
-- [CORUM](https://mips.helmholtz-muenchen.de/corum/) - Manually curated mammalian protein complexes with subunit, function, disease, and drug annotations ([paper](https://doi.org/10.1093/nar/gkae1033)).
+- [CORUM](https://mips.helmholtz-muenchen.de/corum/) - Manually curated mammalian protein complexes with subunit, function, disease, and drug annotations ([paper](https://doi.org/10.1093/nar/gkae1033)). `[API]`
 - [EcoCyc](https://ecocyc.org/) - Curated encyclopedia of E. coli K-12 MG1655 genes, proteins, reactions, and metabolic pathways, with omics analysis tools and a genome-scale flux model ([paper](https://doi.org/10.1128/ecosalplus.esp-0019-2024)). `[API]` 🎓
 - [GeneMANIA](https://genemania.org/) - Predicts gene and protein function by integrating association networks from co-expression, interaction, and pathway data.
 - [hu.MAP 3.0](https://humap3.proteincomplexes.org/) - Atlas of human protein complexes from machine-learning integration of mass spectrometry experiments, also deposited in the Complex Portal.
@@ -1398,8 +1419,8 @@ _Last Verified: Q4 2026_
 
 - [ChEMBL](https://www.ebi.ac.uk/chembl/) - Manually curated bioactivity data linking drug-like molecules to protein targets under a CC-BY-SA license. `[API]`
 - [decryptM](https://www.proteomicsdb.org/decryptM) - ProteomicsDB web browser of dose- and time-resolved MS responses of phospho, ubiquitin, and acetyl PTMs to cancer drugs, with the analysis pipeline at [kusterlab/decryptM](https://github.com/kusterlab/decryptM) ([paper](https://doi.org/10.1126/science.ade3925)).
-- [DisGeNET](https://www.disgenet.com/) - Integrates gene-disease and variant-disease associations. 🎓
-- [DrugBank](https://go.drugbank.com/) - Provides drug, drug-target, mechanism, and interaction data. 🎓
+- [DisGeNET](https://www.disgenet.com/) - Integrates gene-disease and variant-disease associations. `[API]` 🎓
+- [DrugBank](https://go.drugbank.com/) - Provides drug, drug-target, mechanism, and interaction data. `[API]` 🎓
 - [OMIM](https://www.omim.org/) - Catalogs human genes and genetic disorders with curated gene-to-phenotype relationships from the biomedical literature. `[API]`
 - [Open Targets Platform](https://platform.opentargets.org/) - Integrates genetic, omics, and literature evidence to score and prioritize therapeutic targets for diseases. `[API]`
 - [Pharos](https://pharos.nih.gov/) - Presents target, disease, and ligand data from the Illuminating the Druggable Genome program with emphasis on understudied human proteins. `[API]`
@@ -1509,7 +1530,6 @@ _Last Verified: Q4 2026_
 - [Flexynesis](https://github.com/BIMSBbioinfo/flexynesis) - Deep learning toolkit for bulk multi-omics integration with hyperparameter optimization and Captum integrated-gradients marker discovery ([paper](https://doi.org/10.1038/s41467-025-63688-5)). `[CLI]` `[API]` 🎓
 - [Profiler](https://prism-profiler.univ-lille.fr/) - Web and desktop multi-omics platform that imports MaxQuant, DIA-NN, Spectronaut and FragPipe results for QC, differential analysis, machine learning and enrichment ([paper](https://doi.org/10.1093/bioinformatics/btaf644)). `[GUI]` 🎓
 - [CKG (Clinical Knowledge Graph)](https://github.com/MannLabs/CKG) - Open-source platform with a knowledge graph of more than 16 million nodes that interprets clinical proteomics data against databases and literature ([paper](https://doi.org/10.1038/s41587-021-01145-6)). 📦
-- [pGWAS bibliography (metabolomix)](https://www.metabolomix.com/a-table-of-all-published-gwas-with-proteomics/) - Curated table of published blood proteomics GWAS and pQTL studies that use affinity or mass spectrometry proteomics ([review](https://doi.org/10.1038/s41576-020-0268-2)).
 
 <!-- More entries welcome. See CONTRIBUTING.md -->
 
@@ -1579,7 +1599,7 @@ _Last Verified: Q4 2026_
 **Custom search databases**
 
 - [customProDB](https://bioconductor.org/packages/customProDB) - R/Bioconductor package that builds sample-specific protein FASTAs from RNA-seq SNVs, indels, and novel splice junctions ([paper](https://doi.org/10.1093/bioinformatics/btt543)). `[API]`
-- [ProteomeGenerator2](https://github.com/kentsislab/ProteomeGenerator2) - Snakemake proteogenomic pipeline that builds sample-specific protein FASTAs from genome and transcriptome variants (substitutions, indels, non-canonical ORFs and isoforms) for MS search ([paper](https://doi.org/10.1021/acs.jproteome.3c00005); [earlier paper](https://doi.org/10.1021/acs.jproteome.8b00295)). `[CLI]` 📦
+- [ProteomeGenerator2](https://github.com/kentsislab/ProteomeGenerator2) - Snakemake proteogenomic pipeline that builds sample-specific protein FASTAs from genome and transcriptome variants (substitutions, indels, non-canonical ORFs and isoforms) for MS search ([paper](https://doi.org/10.1021/acs.jproteome.3c00005); [earlier paper](https://doi.org/10.1021/acs.jproteome.8b00295)). `[CLI]`
 - [ProteoDisco](https://bioconductor.org/packages/ProteoDisco) - R/Bioconductor package for building custom protein-variant databases from genomic variants, splice junctions, fusion genes, and manual transcript sequences for proteogenomic search ([paper](https://doi.org/10.1093/bioinformatics/btab809)). `[API]`
 - [moPepGen](https://github.com/TheBoutrosLab/package-moPepGen) - Generator of non-canonical peptides from genomic and transcriptomic variants (SNV/indel, fusion, splicing, circRNA, RNA editing) for proteogenomic search databases ([paper](https://doi.org/10.1038/s41587-025-02701-0)). `[CLI]`
 - [Spritz](https://smith-chem-wisc.github.io/Spritz/) - Builds sample-specific proteoform search databases from RNA-seq, with sequence variants and UniProt or MetaMorpheus PTMs ([paper](https://doi.org/10.1021/acs.jproteome.0c00407)). `[CLI]` `[GUI]` 🪟
@@ -1632,7 +1652,7 @@ _Last Verified: Q4 2026_
 - [aLFQ](https://cran.r-project.org/package=aLFQ) - R package for absolute label-free protein abundance estimation with cross-validation error estimates. No successor: archived on CRAN on 2026-05-14.
 - [COSS](https://github.com/compomics/COSS) - Spectral library search with MSROBIN and cosine scoring ([paper](https://doi.org/10.1021/acs.jproteome.9b00743)). No successor: repository archived by its owner on 2025-05-08.
 - [DBToolkit](https://github.com/compomics/dbtoolkit) - CompOmics GUI and Java API to merge, shuffle, truncate, and convert protein FASTA into peptide-centric search databases. No successor: archived by its owner on 2025-05-08.
-- [DeepMass:Prism](https://github.com/verilylifesciences/deepmass) - Deep learning predictor of MS/MS fragment intensities ([paper](https://doi.org/10.1038/s41592-019-0427-6)). No successor: repository archived by its owner on 2025-03-18.
+- [DeepMass:Prism](https://github.com/verilylifesciences/deepmass) - Deep learning predictor of MS/MS fragment intensities ([paper](https://doi.org/10.1038/s41592-019-0427-6)). Superseded by [MS2PIP](https://github.com/compomics/ms2pip): Prism ran only as a Google Cloud service, and its repository was archived by its owner on 2025-03-18; MS2PIP and Prosit (through Koina) predict MS/MS intensities today.
 - [ibaqpy](https://github.com/bigbio/ibaqpy) - SDRF-driven iBAQ, rIBAQ, and ppb absolute quantification from quantms.io feature tables, with normalization and batch correction. Superseded by [mokume](https://github.com/bigbio/mokume): its functions moved to the library, and the repository archived on 2026-09-16. Last version v0.0.4 (2025).
 - [iMonDB](https://github.com/bittremieux/iMonDB) - Java suite that extracts and stores instrument parameters for longitudinal QC ([paper](https://doi.org/10.1021/acs.jproteome.5b00127)). No successor: repository archived by its owner on 2025-01-09.
 - [LuciPHOr2](http://luciphor2.sourceforge.net/) - Target-decoy site localization for generic modifications with false localization rate estimation from tandem MS data. Superseded by [onsite](https://github.com/bigbio/onsite): onsite is the maintained successor, and LuciPHOr2 has had no update since 2020.
@@ -1647,7 +1667,7 @@ _Last Verified: Q4 2026_
 - [PRIDE Inspector](https://github.com/PRIDE-Archive/pride-inspector) - Java desktop viewer and QC for ProteomeXchange submissions (mzML, mzIdentML, mzTab, PRIDE XML). No successor: archived by its owner on 2024-06-23.
 - [ProCon](https://www.mpc.ruhr-uni-bochum.de/mpc/software/legacy/index.html.en) - Converter of Sequest, Comet, Proteome Discoverer 1.x, and ProteinScape results to mzIdentML and PRIDE XML ([paper](https://doi.org/10.1016/j.jprot.2015.06.015)). No successor: a legacy project that is no longer pursued.
 - [ProLuCID](http://fields.scripps.edu/downloads.php) - SEQUEST-like peptide search engine from the Yates lab ([paper](https://doi.org/10.1016/j.jprot.2015.07.001)). No successor: the download page no longer serves the tool.
-- [ProteoAnnotator](https://github.com/PGB-LIV/mzidlib) - Toolkit for integrating MS-based proteomic evidence, with the IPeak multi-search and Percolator pipeline ([ProteoAnnotator](https://doi.org/10.1002/pmic.201400265), [IPeak](https://doi.org/10.1002/pmic.201400208)). No successor: the README says it is deprecated and no longer supported.
+- [ProteoAnnotator](https://github.com/PGB-LIV/mzidlib) - Toolkit for integrating MS-based proteomic evidence, with the IPeak multi-search and Percolator pipeline ([ProteoAnnotator](https://doi.org/10.1002/pmic.201400265), [IPeak](https://doi.org/10.1002/pmic.201400208)). No successor: the mzIdLib repository that holds its code says it is deprecated and no longer supported.
 - [Proteus](https://github.com/bartongroup/Proteus) - R package for downstream analysis of MaxQuant evidence files. Superseded by [MaxQuant](https://maxquant.org/) MaxLFQ: no longer in active development; the authors advise against its evidence-level aggregation and recommend MaxLFQ intensities from proteinGroups.txt, or Proteome Discoverer and Spectronaut output.
 - [protExpress](https://github.com/NCIP/prot-express) - Java tool for proteomics protocol and experiment management that creates eXperimental Archive (XAR) files. No successor: repository archived by its owner on 2026-06-18; the page says it is no longer maintained.
 - [qPhos](http://qphos.cancerbio.info/) - Curated quantitative human phosphoproteome dynamics with kinase-activity annotation ([paper](https://doi.org/10.1093/nar/gky1052)). Superseded by [qPTM](https://qptm.omicsbio.info/): qPhos was upgraded into qPTM, which covers phosphorylation and eleven other PTM types.
