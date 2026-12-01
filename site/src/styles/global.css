@@ -129,18 +129,21 @@ samp {
   background-color: var(--color-accent-soft);
 }
 
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  color: var(--color-muted);
-}
-.icon-btn:hover {
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
+/* In the components layer, so utilities such as lg:hidden can still override it. */
+@layer components {
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    color: var(--color-muted);
+  }
+  .icon-btn:hover {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
 }
 
 .nav-link {

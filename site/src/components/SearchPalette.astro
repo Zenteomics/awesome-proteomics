@@ -3,9 +3,26 @@
  * Site-wide search: Ctrl+K (or Cmd+K) or the header search button opens a dialog that searches
  * entries, sections, guides and pages. The index loads on first use.
  */
+import { filterTagCounts, getList } from "../lib/list"
+import { TAGS } from "../lib/tags"
+
+// A query that names a tag gets a first row to that tag on the browse page.
+const counts = filterTagCounts(getList().entries)
+const tagRows = TAGS.map((t) => ({
+  slug: t.slug,
+  label: t.group === "interface" || t.group === "data" ? `[${t.label}]` : t.label,
+  word: t.label.replace(/^\S+ /, "").toLowerCase(),
+  meaning: t.meaning,
+  n: counts.get(t.slug) ?? 0,
+}))
 ---
 
-<dialog id="palette" class="palette" aria-label="Search Awesome Proteomics">
+<dialog
+  id="palette"
+  class="palette"
+  aria-label="Search Awesome Proteomics"
+  data-tags={JSON.stringify(tagRows)}
+>
   <div class="palette-box">
     <div class="palette-field flex items-center gap-3 border-b border-border px-4">
       <svg
@@ -39,7 +56,7 @@
     <ul id="palette-list" role="listbox" aria-label="Results" class="palette-list"></ul>
     <p id="palette-status" class="sr-only" aria-live="polite"></p>
     <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 font-mono text-[0.7rem] text-muted">
-      <span>
+      <span class="max-sm:hidden">
         <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>↵</kbd> open
       </span>
       <a id="palette-all" href="/browse/" class="hover:text-accent">
@@ -60,6 +77,7 @@
   ]
 
   const KIND_LABEL: Record<string, string> = {
+    t: "Tag",
     e: "Entry",
     s: "Section",
     u: "Sub-section",
@@ -84,6 +102,13 @@
   const list = document.getElementById("palette-list") as HTMLUListElement
   const status = document.getElementById("palette-status") as HTMLParagraphElement
   const all = document.getElementById("palette-all") as HTMLAnchorElement
+  const TAG_ROWS = JSON.parse(dialog.dataset.tags ?? "[]") as {
+    slug: string
+    label: string
+    word: string
+    meaning: string
+    n: number
+  }[]
 
   let rows: Row[] | null = null
   let keys: { title: string; body: string }[] = []
@@ -160,7 +185,21 @@
       }
       scored.sort((a, b) => b[0] - a[0] || a[1] - b[1])
       results = scored.slice(0, MAX).map(([, i]) => rows![i])
-      status.textContent = scored.length ? `${scored.length} results` : "No results"
+      // "gui", "[GUI]", "label-free" or "linux" names a tag: offer it first.
+      const asTag = phrase.replace(/[[\]]/g, "").trim()
+      const tag = TAG_ROWS.find((t) => t.slug === asTag || t.word === asTag)
+      if (tag)
+        results.unshift([
+          "t",
+          tag.label,
+          `${tag.n} entries on the browse page`,
+          `/browse/?tag=${tag.slug}`,
+          tag.meaning,
+          "",
+        ])
+      status.textContent = scored.length
+        ? `${scored.length} results${scored.length > MAX ? `, first ${MAX} shown` : ""}`
+        : "No results"
     }
     all.href = phrase ? `/browse/?q=${encodeURIComponent(q.trim())}` : "/browse/"
     active = 0
