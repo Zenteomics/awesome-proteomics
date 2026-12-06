@@ -4,6 +4,7 @@ import PageHeader from "./PageHeader.astro"
 import { folderIntro, type Article } from "../lib/docs"
 import { htmlToText } from "../lib/markdown"
 import { GITHUB_BLOB, GUIDE_PROPOSAL_URL } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 
 interface Props {
   kind: "guides" | "workflows"
@@ -43,6 +44,7 @@ const noun = kind === "guides" ? "guide" : "workflow"
           kind === "guides" ? GUIDE_PROPOSAL_URL : `${GITHUB_BLOB}/workflows/WORKFLOW_TEMPLATE.md`
         }
         class="card flex flex-col justify-center border-dashed p-5"
+        {...OFFSITE}
       >
         <span class="font-mono text-sm text-accent">+ Propose a {noun}</span>
         <span class="mt-2 text-sm text-muted">

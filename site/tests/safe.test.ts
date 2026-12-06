@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { escapeAttr, isSafeUrl, sanitizeHtml } from "../src/lib/safe"
+import { escapeAttr, isOffsite, isSafeUrl, OFFSITE_HTML, sanitizeHtml } from "../src/lib/safe"
 
 const keep = (url: string) => url
 
@@ -14,7 +14,7 @@ describe("sanitizeHtml", () => {
     ['<a href=" java\tscript:alert(1)">x</a>', '<a href="#">x</a>'],
     [
       '<a href="https://example.org" onclick="x()">x</a>',
-      '<a href="https://example.org" rel="noopener">x</a>',
+      `<a href="https://example.org"${OFFSITE_HTML}>x</a>`,
     ],
     [
       "<details open><summary>More</summary>body</details>",
@@ -44,6 +44,33 @@ describe("isSafeUrl", () => {
     ["vbscript:x", false],
   ])("%s -> %s", (url, safe) => {
     expect(isSafeUrl(url)).toBe(safe)
+  })
+})
+
+describe("isOffsite", () => {
+  it.each([
+    ["https://github.com/Zenteomics/awesome-proteomics", true],
+    ["HTTP://Example.org/path", true],
+    ["https://awesome.zenteomics.com/list.json", false],
+    ["/list/", false],
+    ["#anchor", false],
+    ["mailto:someone@example.org", false],
+  ])("%s -> %s", (url, off) => {
+    expect(isOffsite(url)).toBe(off)
+  })
+})
+
+describe("offsite links in raw HTML", () => {
+  it("open in a new tab and point at the note that says so", () => {
+    expect(sanitizeHtml('<a href="https://example.org">x</a>', keep)).toBe(
+      '<a href="https://example.org" target="_blank" rel="noopener" aria-describedby="new-tab-note">x</a>',
+    )
+  })
+
+  it("leave links within the site alone", () => {
+    expect(sanitizeHtml('<a href="https://awesome.zenteomics.com/">x</a>', keep)).toBe(
+      '<a href="https://awesome.zenteomics.com/">x</a>',
+    )
   })
 })
 

@@ -230,6 +230,7 @@ const tagMeta = Object.fromEntries(
     EMPTY_QUERY,
     type FinderQuery,
   } from "../lib/finder"
+  import { offsite } from "../lib/safe"
 
   /** A search-index row: [kind, name, area, href, text, tags, url, flags]. */
   type Row = [string, string, string, string, string, string, string?, string?]
@@ -340,7 +341,7 @@ const tagMeta = Object.fromEntries(
     const name = document.createElement("a")
     name.className = "entry-name"
     name.href = row[6] || row[3]
-    name.rel = "noopener"
+    for (const [k, v] of Object.entries(offsite(row[6] || row[3]))) name.setAttribute(k, v)
     name.textContent = row[1]
     const tags = document.createElement("span")
     tags.className = "entry-tags"

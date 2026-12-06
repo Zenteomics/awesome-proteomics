@@ -40,6 +40,34 @@ export function safeUrl(url: string): string {
   return isSafeUrl(url) ? url : "#"
 }
 
+const SITE_HOST = "awesome.zenteomics.com"
+
+/** True for an http or https URL on another host than this site. */
+export function isOffsite(url: string): boolean {
+  const m = /^https?:\/\/([^/?#:]+)/i.exec(url.trim())
+  return m !== null && m[1].toLowerCase() !== SITE_HOST
+}
+
+/** Id of the hidden note, on every page, that tells screen readers a link opens a new tab. */
+export const NEW_TAB_NOTE_ID = "new-tab-note"
+
+/** Attributes of a link that leaves the site: it opens in a new tab, and says so. */
+export const OFFSITE = {
+  target: "_blank",
+  rel: "noopener",
+  "aria-describedby": NEW_TAB_NOTE_ID,
+} as const
+
+/** `OFFSITE` as HTML attributes, for links written as strings. */
+export const OFFSITE_HTML = Object.entries(OFFSITE)
+  .map(([k, v]) => ` ${k}="${v}"`)
+  .join("")
+
+/** `OFFSITE` for an off-site URL, nothing for a link within the site. */
+export function offsite(url: string): Partial<typeof OFFSITE> {
+  return isOffsite(url) ? OFFSITE : {}
+}
+
 /** Elements allowed in raw HTML inside Markdown, each with the attributes it may keep. */
 const ALLOWED: Record<string, Set<string>> = {
   a: new Set(["href", "title"]),
@@ -107,7 +135,8 @@ export function sanitizeHtml(html: string, mapUrl: (url: string) => string): str
       if (key === "href" || key === "src") value = safeUrl(mapUrl(value))
       attrs += ` ${key}="${escapeAttr(value)}"`
     }
-    if (name === "a" && /href="https?:/.test(attrs)) attrs += ' rel="noopener"'
+    const href = /\shref="([^"]*)"/.exec(attrs)
+    if (name === "a" && href && isOffsite(href[1])) attrs += OFFSITE_HTML
     out += `<${name}${attrs}${selfClose ? " /" : ""}>`
   }
   return out + escapeText(withoutComments.slice(last))

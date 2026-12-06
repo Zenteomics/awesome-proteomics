@@ -5,6 +5,7 @@ import { COMMUNITY_DOCS } from "../lib/docs"
 import { listHistory } from "../lib/history"
 import { getList, LINKS_CHECKED, REPO_FACTS_CHECKED } from "../lib/list"
 import { GITHUB_BLOB, GITHUB_REPO } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
 const { meta } = getList()
@@ -81,8 +82,11 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
       <p>
         The list last changed on <a href="/changes/">{lastChange ?? "n/a"}</a>. Every week a link
         check runs over the list, the guides and the workflows, and keeps one{" "}
-        <a href={BROKEN_LINKS_ISSUES}>issue</a> up to date with the links that fail. An entry whose
-        link failed two checks in a row carries a "Link failing" flag
+        <a href={BROKEN_LINKS_ISSUES} {...OFFSITE}>
+          issue
+        </a>{" "}
+        up to date with the links that fail. An entry whose link failed two checks in a row carries
+        a "Link failing" flag
         {LINKS_CHECKED ? `; the last check ran on ${LINKS_CHECKED} (UTC)` : ""}. The same week,
         GitHub is asked whether each linked repository is archived, when it last saw a commit and
         what its latest release is; those facts were last fetched on {REPO_FACTS_CHECKED} (UTC).
@@ -91,11 +95,17 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
 
       <h2 id="how-this-site-works">How this site works</h2>
       <p>
-        The list lives in one file, <a href={`${GITHUB_BLOB}/README.md`}>README.md</a>, together
-        with the Markdown guides and workflows in the <a href={GITHUB_REPO}>repository</a>. This
-        site is built from those files: the README's sections become pages, its entries become
-        searchable records, and its tags become filters. To change what you see here, change the
-        Markdown through a pull request.
+        The list lives in one file,{" "}
+        <a href={`${GITHUB_BLOB}/README.md`} {...OFFSITE}>
+          README.md
+        </a>
+        , together with the Markdown guides and workflows in the{" "}
+        <a href={GITHUB_REPO} {...OFFSITE}>
+          repository
+        </a>
+        . This site is built from those files: the README's sections become pages, its entries
+        become searchable records, and its tags become filters. To change what you see here, change
+        the Markdown through a pull request.
       </p>
 
       <h2 id="reuse">Reuse the list</h2>
@@ -117,9 +127,12 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
       <h2 id="cite">How to cite</h2>
       <p>
         Zenteomics, Ergin EK. <em>Awesome Proteomics.</em> https://awesome.zenteomics.com. The
-        repository's <a href={`${GITHUB_BLOB}/CITATION.cff`}>CITATION.cff</a> holds the same in a
-        form reference managers read, and GitHub's "Cite this repository" button turns it into APA
-        or BibTeX.
+        repository's{" "}
+        <a href={`${GITHUB_BLOB}/CITATION.cff`} {...OFFSITE}>
+          CITATION.cff
+        </a>{" "}
+        holds the same in a form reference managers read, and GitHub's "Cite this repository" button
+        turns it into APA or BibTeX.
       </p>
 
       <h2 id="community">Community</h2>
@@ -134,10 +147,13 @@ const BROKEN_LINKS_ISSUES = `${GITHUB_REPO}/issues?q=${encodeURIComponent('is:is
       <h2 id="license">License</h2>
       <p>
         The list is dedicated to the public domain under{" "}
-        <a href={`${GITHUB_BLOB}/LICENSE`}>CC0 1.0</a>, with two exceptions: the Zenteomics and
-        Awesome Proteomics names and logos, © Zenteomics, all rights reserved; and the{" "}
-        <a href="/code-of-conduct/">Code of Conduct</a>, adapted from the Contributor Covenant under
-        CC BY-SA 4.0. Linked tools and resources keep their own licenses.
+        <a href={`${GITHUB_BLOB}/LICENSE`} {...OFFSITE}>
+          CC0 1.0
+        </a>
+        , with two exceptions: the Zenteomics and Awesome Proteomics names and logos, © Zenteomics,
+        all rights reserved; and the <a href="/code-of-conduct/">Code of Conduct</a>, adapted from
+        the Contributor Covenant under CC BY-SA 4.0. Linked tools and resources keep their own
+        licenses.
       </p>
     </div>
   </div>

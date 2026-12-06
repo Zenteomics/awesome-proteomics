@@ -4,6 +4,7 @@ import PageHeader from "../components/PageHeader.astro"
 import { listHistory } from "../lib/history"
 import { getList } from "../lib/list"
 import { GITHUB_REPO } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 
 const changes = listHistory()
 const { entries } = getList()
@@ -63,7 +64,11 @@ const SHOWN = 12
     {changes.length === 0 && (
       <p class="card p-6 text-muted">
         The history could not be read in this build. See the{" "}
-        <a href={`${GITHUB_REPO}/commits/main/README.md`} class="text-accent underline">
+        <a
+          href={`${GITHUB_REPO}/commits/main/README.md`}
+          class="text-accent underline"
+          {...OFFSITE}
+        >
           commits on GitHub
         </a>
         .
@@ -157,6 +162,7 @@ const SHOWN = 12
                           <a
                             href={`https://github.com/${p.login}`}
                             class="text-ink hover:text-accent"
+                            {...OFFSITE}
                           >
                             {p.name}
                           </a>
@@ -166,7 +172,7 @@ const SHOWN = 12
                       </>
                     ))}
                   </span>
-                  <a href={`${GITHUB_REPO}/commit/${c.sha}`} class="hover:text-accent">
+                  <a href={`${GITHUB_REPO}/commit/${c.sha}`} class="hover:text-accent" {...OFFSITE}>
                     {c.sha.slice(0, 7)} ↗
                   </a>
                 </div>

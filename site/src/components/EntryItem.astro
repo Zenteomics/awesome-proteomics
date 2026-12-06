@@ -3,6 +3,7 @@ import type { Entry } from "../lib/list"
 import { TAG_BY_SLUG } from "../lib/tags"
 import { filterTags, REPO_FACTS_CHECKED } from "../lib/list"
 import { monthYear, yearsBetween } from "../lib/freshness"
+import { offsite } from "../lib/safe"
 
 interface Props {
   entry: Entry
@@ -50,7 +51,7 @@ const chip = (t: (typeof tags)[number]) =>
     </a>
   )}
   <div class="entry-head">
-    <a href={entry.url} class="entry-name" rel="noopener">
+    <a href={entry.url} class="entry-name" {...offsite(entry.url)}>
       {entry.name}
     </a>
     {tags.length > 0 && (

@@ -1,7 +1,7 @@
 import { Marked, type Tokens } from "marked"
 import GithubSlugger from "github-slugger"
 import { entryHref, resolveHref } from "./links"
-import { escapeAttr, escapeHtml, safeUrl, sanitizeHtml } from "./safe"
+import { escapeAttr, escapeHtml, isOffsite, OFFSITE_HTML, safeUrl, sanitizeHtml } from "./safe"
 
 export interface Heading {
   depth: number
@@ -34,8 +34,6 @@ export function htmlToText(html: string): string {
     .replace(/&uarr;/g, "↑")
     .replace(/&nbsp;/g, " ")
 }
-
-const isExternal = (href: string) => /^https?:\/\//.test(href)
 
 /**
  * A pipeline written as `A -> B -> C`, inline or as a text block with one `-> step` per line,
@@ -71,7 +69,7 @@ function makeMarked(fromRepoPath: string, headings?: Heading[]) {
           fromRepoPath === "README.md" ? undefined : entryHref(token.href, htmlToText(body))
         const href = safeUrl(entry ?? resolveHref(token.href, fromRepoPath))
         const title = token.title ? ` title="${escapeAttr(token.title)}"` : ""
-        const ext = isExternal(href) ? ' rel="noopener" class="ext"' : ""
+        const ext = isOffsite(href) ? `${OFFSITE_HTML} class="ext"` : ""
         return `<a href="${escapeAttr(href)}"${title}${ext}>${body}</a>`
       },
       heading(

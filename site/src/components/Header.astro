@@ -1,5 +1,6 @@
 ---
 import { GITHUB_REPO } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 
 const links = [
   { href: "/browse/", label: "Browse" },
@@ -78,7 +79,7 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
           <path stroke-linecap="round" d="m20 20-3.5-3.5"></path>
         </svg>
       </a>
-      <a href={GITHUB_REPO} class="icon-btn" aria-label="awesome-proteomics on GitHub">
+      <a href={GITHUB_REPO} class="icon-btn" aria-label="awesome-proteomics on GitHub" {...OFFSITE}>
         <svg
           class="h-[1.15rem] w-[1.15rem]"
           viewBox="0 0 24 24"

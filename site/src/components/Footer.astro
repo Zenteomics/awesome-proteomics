@@ -1,6 +1,7 @@
 ---
 import { COMMUNITY_DOCS } from "../lib/docs"
 import { BROKEN_LINK_URL, GITHUB_REPO, NEW_ENTRY_URL } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 
 const year = new Date().getFullYear()
 ---
@@ -8,7 +9,7 @@ const year = new Date().getFullYear()
 <footer class="mt-24 border-t border-border">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-2">
-      <a href="https://zenteomics.com" class="inline-block" aria-label="Zenteomics">
+      <a href="https://zenteomics.com" class="inline-block" aria-label="Zenteomics" {...OFFSITE}>
         <img
           src="/brand/zenteomics-lockup-horizontal-on-dark.svg"
           alt="Zenteomics"
@@ -29,6 +30,7 @@ const year = new Date().getFullYear()
         from the Markdown in the{" "}
         <a
           href={GITHUB_REPO}
+          {...OFFSITE}
           class="text-subtle underline decoration-border-strong underline-offset-2 hover:text-accent"
         >
           GitHub repository
@@ -85,12 +87,12 @@ const year = new Date().getFullYear()
       <p class="eyebrow">Take part</p>
       <ul class="mt-3 space-y-2 text-sm">
         <li>
-          <a class="nav-link" href={NEW_ENTRY_URL}>
+          <a class="nav-link" href={NEW_ENTRY_URL} {...OFFSITE}>
             Suggest an entry
           </a>
         </li>
         <li>
-          <a class="nav-link" href={BROKEN_LINK_URL}>
+          <a class="nav-link" href={BROKEN_LINK_URL} {...OFFSITE}>
             Report a broken link
           </a>
         </li>

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import { resolveHref } from "../lib/links"
 import type { Heading } from "../lib/markdown"
 import { GITHUB_BLOB, GITHUB_EDIT } from "../lib/repo"
+import { OFFSITE, offsite } from "../lib/safe"
 
 interface Props {
   eyebrow: string
@@ -59,7 +60,11 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
           <span>
             By{" "}
             {handle ? (
-              <a href={`https://github.com/${handle}`} class="text-ink hover:text-accent">
+              <a
+                href={`https://github.com/${handle}`}
+                class="text-ink hover:text-accent"
+                {...OFFSITE}
+              >
                 {authorName}
               </a>
             ) : (
@@ -77,10 +82,10 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
             {statusLabel}
           </span>
         )}
-        <a href={`${GITHUB_EDIT}/${repoPath}`} class="hover:text-accent">
+        <a href={`${GITHUB_EDIT}/${repoPath}`} class="hover:text-accent" {...OFFSITE}>
           Edit on GitHub ↗
         </a>
-        <a href={`${GITHUB_BLOB}/${repoPath}`} class="hover:text-accent">
+        <a href={`${GITHUB_BLOB}/${repoPath}`} class="hover:text-accent" {...OFFSITE}>
           View source ↗
         </a>
       </div>
@@ -103,7 +108,7 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
         {replacement ? (
           <>
             This page is superseded. Read{" "}
-            <a href={replacement} class="text-accent underline">
+            <a href={replacement} class="text-accent underline" {...offsite(replacement)}>
               its replacement
             </a>{" "}
             instead; this one stays for reference.
@@ -113,7 +118,7 @@ const authorName = author?.replace(/\s*\(@[^)]+\)/, "").replace(/^@/, "")
             This page is marked outdated
             {lastReviewed ? `: it was last reviewed on ${lastReviewed}` : ""}, and may no longer
             reflect current practice.{" "}
-            <a href={`${GITHUB_EDIT}/${repoPath}`} class="text-accent underline">
+            <a href={`${GITHUB_EDIT}/${repoPath}`} class="text-accent underline" {...OFFSITE}>
               An update is welcome
             </a>
             .

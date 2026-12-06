@@ -5,6 +5,7 @@ import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
 import SearchPalette from "../components/SearchPalette.astro"
 import { ogImageFor } from "../lib/og"
+import { NEW_TAB_NOTE_ID } from "../lib/safe"
 
 interface Props {
   title: string
@@ -80,5 +81,8 @@ const ogImage = new URL(ogPath, Astro.site)
     </main>
     <Footer />
     <SearchPalette />
+    <p id={NEW_TAB_NOTE_ID} hidden>
+      Opens in a new tab
+    </p>
   </body>
 </html>

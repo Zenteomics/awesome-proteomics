@@ -4,6 +4,7 @@ import { getGuides, getWorkflows } from "../lib/docs"
 import { listHistory } from "../lib/history"
 import { getList, REPO_FACTS_CHECKED, tagCounts } from "../lib/list"
 import { NEW_ENTRY_URL } from "../lib/repo"
+import { OFFSITE } from "../lib/safe"
 import { TAG_GROUPS, TAGS } from "../lib/tags"
 
 const { meta, sections, entries } = getList()
@@ -239,7 +240,7 @@ const startHere = [
           open a pull request against the README. Section champions keep each corner current.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href={NEW_ENTRY_URL} class="btn btn-primary">
+          <a href={NEW_ENTRY_URL} class="btn btn-primary" {...OFFSITE}>
             Suggest an entry
           </a>
           <a href="/contributing/" class="btn btn-ghost">

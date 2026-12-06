@@ -5,6 +5,7 @@ import EntryFilter from "../../components/EntryFilter.astro"
 import Freshness from "../../components/Freshness.astro"
 import { cvSize, filterTagCounts, getList, type Section } from "../../lib/list"
 import { GITHUB_BLOB, NEW_ENTRY_URL } from "../../lib/repo"
+import { OFFSITE } from "../../lib/safe"
 
 export function getStaticPaths() {
   const { sections } = getList()
@@ -56,10 +57,10 @@ const sourceUrl = `${GITHUB_BLOB}/README.md?plain=1#L${section.line}`
           </span>
         )}
         {section.lastVerified && <Freshness verified={section.lastVerified} />}
-        <a href={sourceUrl} class="hover:text-accent">
+        <a href={sourceUrl} class="hover:text-accent" {...OFFSITE}>
           View source ↗
         </a>
-        <a href={NEW_ENTRY_URL} class="hover:text-accent">
+        <a href={NEW_ENTRY_URL} class="hover:text-accent" {...OFFSITE}>
           Suggest an entry ↗
         </a>
       </div>
