@@ -1,43 +1,48 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-07",
   "failing": {
     "http://moondb.hb.univ-amu.fr/": {
       "since": "2026-12-01",
       "status": "timeout",
-      "confirmed": false
+      "confirmed": true
     },
-    "https://doi.org/10.1007/978-1-4939-9532-5_16": {
-      "since": "2026-12-01",
-      "status": "502",
-      "confirmed": false
-    },
-    "https://doi.org/10.1186/s12859-018-2564-9": {
-      "since": "2026-12-01",
-      "status": "502",
-      "confirmed": false
-    },
-    "https://doi.org/10.15252/msb.20178126": {
-      "since": "2026-12-01",
-      "status": "502",
-      "confirmed": false
-    },
-    "https://doi.org/10.3390/ijms21030965": {
-      "since": "2026-12-01",
+    "http://shiny.maths.usyd.edu.au/QCMAP/": {
+      "since": "2026-12-07",
       "status": "timeout",
       "confirmed": false
     },
-    "https://eubic-ms.org/": {
-      "since": "2026-12-01",
-      "status": "timeout",
-      "confirmed": false
-    },
-    "https://github.com/bigbio/quantms/blob/1.10.0/conf/tests/test_lfq.config": {
-      "since": "2026-12-01",
+    "https://doi.org/10.1101/2023.07.07.547075": {
+      "since": "2026-12-07",
       "status": "503",
       "confirmed": false
     },
-    "https://github.com/sindresorhus/awesome/blob/main/awesome.md": {
-      "since": "2026-12-01",
+    "https://doi.org/10.1101/2023.11.27.568790": {
+      "since": "2026-12-07",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1101/2025.07.13.662099": {
+      "since": "2026-12-07",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.64898/2025.12.09.692895": {
+      "since": "2026-12-07",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.64898/2025.12.16.694754": {
+      "since": "2026-12-07",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.64898/2026.03.27.714846": {
+      "since": "2026-12-07",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.64898/2026.07.08.737157": {
+      "since": "2026-12-07",
       "status": "503",
       "confirmed": false
     },
@@ -46,10 +51,50 @@
       "status": "timeout",
       "confirmed": true
     },
+    "https://proteomics.usegalaxy.eu/": {
+      "since": "2026-12-07",
+      "status": "502",
+      "confirmed": false
+    },
+    "https://repository.jpostdb.org/": {
+      "since": "2026-12-07",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://selphi2.com/": {
+      "since": "2026-12-07",
+      "status": "500",
+      "confirmed": false
+    },
     "https://supfam.org/": {
       "since": "2026-11-29",
       "status": "timeout",
       "confirmed": true
+    },
+    "https://www.cannabisdraftmap.org/": {
+      "since": "2026-12-07",
+      "status": "522",
+      "confirmed": false
+    },
+    "https://www.uniprot.org/": {
+      "since": "2026-12-07",
+      "status": "500",
+      "confirmed": false
+    },
+    "https://www.uniprot.org/proteomes": {
+      "since": "2026-12-07",
+      "status": "500",
+      "confirmed": false
+    },
+    "https://www.uniprot.org/uniparc": {
+      "since": "2026-12-07",
+      "status": "500",
+      "confirmed": false
+    },
+    "https://www.uniprot.org/uniref": {
+      "since": "2026-12-07",
+      "status": "500",
+      "confirmed": false
     }
   }
 }
