@@ -1,11 +1,6 @@
 {
   "checked": "2026-12-07",
   "failing": {
-    "http://moondb.hb.univ-amu.fr/": {
-      "since": "2026-12-01",
-      "status": "timeout",
-      "confirmed": true
-    },
     "http://shiny.maths.usyd.edu.au/QCMAP/": {
       "since": "2026-12-07",
       "status": "timeout",
@@ -65,11 +60,6 @@
       "since": "2026-12-07",
       "status": "500",
       "confirmed": false
-    },
-    "https://supfam.org/": {
-      "since": "2026-11-29",
-      "status": "timeout",
-      "confirmed": true
     },
     "https://www.cannabisdraftmap.org/": {
       "since": "2026-12-07",

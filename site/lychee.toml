@@ -18,5 +18,7 @@ exclude = [
   # Check each by hand when its entry is reviewed.
   '^https://ionbot\.cloud/',
   '^https://www\.chemcalc\.org/',
+  '^http://moondb\.hb\.univ-amu\.fr/',
+  '^https://supfam\.org/',
 ]
 exclude_path = ["site", "plan"]
