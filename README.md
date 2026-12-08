@@ -48,6 +48,7 @@ _Inclusion does not constitute endorsement. Tools free only for academic use are
   - [Reviews \& Perspectives](#reviews--perspectives)
   - [Milestone Papers](#milestone-papers)
   - [Blogs, Podcasts \& Media](#blogs-podcasts--media)
+  - [Related Lists](#related-lists)
 - [Mass Spectrometry Fundamentals](#mass-spectrometry-fundamentals)
   - [Advanced MS Applications](#advanced-ms-applications)
 - [Sample Preparation](#sample-preparation)
@@ -152,7 +153,7 @@ Tags stack in this order: data type, interface, status, platform, as in `[DIA]` 
 
 _Last Verified: Q4 2026_
 
-> Start-here guides, courses, books, key reviews, milestone papers, and community media. Includes clinical and medical proteomics resources.
+> Start-here guides, courses, books, key reviews, milestone papers, community media, and related curated lists. Includes clinical and medical proteomics resources.
 
 ### Start Here: Tutorials & Practical Guides
 
@@ -212,6 +213,10 @@ _Last Verified: Q4 2026_
 
 - [News in Proteomics Research](https://proteomicsnews.blogspot.com/) - Blog by Ben Orsburn covering new papers, software and instrument developments in proteomics.
 - [The Proteomics Show](https://open.spotify.com/show/3R8aGNVMKwfovkWWRVnu4E) - Interview podcast featuring proteomics researchers.
+
+### Related Lists
+
+- [Awesome De Novo Peptide Sequencing](https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/) - Catalogs de novo peptide sequencing algorithms, post-processors, applications and benchmarks, with a downloadable SQLite database of the papers ([GitHub](https://github.com/BioGeek/awesome_de_novo_peptide_sequencing)).
 
 <!-- More entries welcome. See CONTRIBUTING.md -->
 
@@ -1237,6 +1242,7 @@ _Last Verified: Q4 2026_
 - [NovoRank](https://github.com/HanyangBISLab/NovoRank) - Re-ranks de novo peptide candidates from Casanovo, PEAKS, and pNovo3 with spectral clustering and a deep-learning model to improve PSM precision and recall ([paper](https://doi.org/10.1021/acs.jproteome.4c00300)). `[CLI]` 🎓
 - [DeNovoGUI](https://compomics.github.io/projects/denovogui) - See [Discovery Proteomics](#discovery-proteomics).
 - [Novor (novor.cloud)](https://novor.cloud/) - See [Discovery Proteomics](#discovery-proteomics).
+- [Awesome De Novo Peptide Sequencing](https://jeroen.vangoey.be/awesome_de_novo_peptide_sequencing/) - See [Related Lists](#related-lists).
 
 **Spectrum embeddings & search**
 
