@@ -1584,6 +1584,7 @@ _Last Verified: Q4 2026_
 **Microbial strain identification**
 
 - [MiCId](https://www.ncbi.nlm.nih.gov/CBBresearch/Yu/micid/index.html) - Identifies microorganisms from MS/MS spectra with statistical significance scores and detects antibiotic-resistance proteins ([paper](https://doi.org/10.1089/cmb.2023.0149)). `[GUI]`
+- [Proteome2Infection](https://proteome2pathogen.com/) - Web apps that identify pathogens from LC-MS/MS peptide lists: bacteria and fungi, with expressed antimicrobial-resistance proteins (Proteome2Pathogen), and human viruses (Proteome2Virus, P4PP) ([P2P](https://doi.org/10.1016/j.ijmm.2019.151376), [P2V](https://doi.org/10.1016/j.jcvp.2023.100147), [P4PP](https://doi.org/10.1016/j.mcpro.2025.101004)). `[GUI]`
 - [TaxIt](https://gitlab.com/mkuhring/TaxIt) - Iterative pipeline for untargeted strain-level identification from single-organism MS/MS of pathogens, with a species screen followed by strain proteomes and abundance weighting ([paper](https://doi.org/10.1021/acs.jproteome.9b00714)). `[CLI]`
 - [NovoTax](https://github.com/mateuslab-prot/NovoTax) - Nextflow pipeline that identifies prokaryotic strains from raw MS proteomics via de novo sequencing and GTDB search, then builds a sample-specific protein FASTA ([preprint](https://doi.org/10.64898/2026.04.02.715787)). `[CLI]` 📦
 
