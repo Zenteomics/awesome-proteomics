@@ -1,89 +1,54 @@
 {
-  "checked": "2026-12-07",
+  "checked": "2026-12-15",
   "failing": {
+    "http://ppdb.tc.cornell.edu/": {
+      "since": "2026-12-15",
+      "status": "timeout",
+      "confirmed": false
+    },
     "http://shiny.maths.usyd.edu.au/QCMAP/": {
       "since": "2026-12-07",
       "status": "timeout",
-      "confirmed": false
-    },
-    "https://doi.org/10.1101/2023.07.07.547075": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.1101/2023.11.27.568790": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.1101/2025.07.13.662099": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.64898/2025.12.09.692895": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.64898/2025.12.16.694754": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.64898/2026.03.27.714846": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://doi.org/10.64898/2026.07.08.737157": {
-      "since": "2026-12-07",
-      "status": "503",
-      "confirmed": false
-    },
-    "https://pqi-list.org/": {
-      "since": "2026-11-29",
-      "status": "timeout",
       "confirmed": true
     },
-    "https://proteomics.usegalaxy.eu/": {
-      "since": "2026-12-07",
-      "status": "502",
+    "https://atlas.topdownproteomics.org/": {
+      "since": "2026-12-15",
+      "status": "error",
       "confirmed": false
     },
-    "https://repository.jpostdb.org/": {
-      "since": "2026-12-07",
-      "status": "timeout",
+    "https://bitbucket.org/lababi/protyquant/": {
+      "since": "2026-12-15",
+      "status": "410",
       "confirmed": false
     },
-    "https://selphi2.com/": {
-      "since": "2026-12-07",
-      "status": "500",
+    "https://bitbucket.org/paiyetan/m2lite": {
+      "since": "2026-12-15",
+      "status": "410",
       "confirmed": false
     },
-    "https://www.cannabisdraftmap.org/": {
-      "since": "2026-12-07",
+    "https://jumpshiny.genenetwork.org/": {
+      "since": "2026-12-15",
+      "status": "error",
+      "confirmed": false
+    },
+    "https://pmads-db.org/": {
+      "since": "2026-12-15",
       "status": "522",
       "confirmed": false
     },
-    "https://www.uniprot.org/": {
-      "since": "2026-12-07",
-      "status": "500",
+    "https://prosightannotator.northwestern.edu/": {
+      "since": "2026-12-15",
+      "status": "error",
       "confirmed": false
     },
-    "https://www.uniprot.org/proteomes": {
-      "since": "2026-12-07",
-      "status": "500",
+    "https://signor.uniroma2.it/": {
+      "since": "2026-12-15",
+      "status": "error",
       "confirmed": false
     },
-    "https://www.uniprot.org/uniparc": {
-      "since": "2026-12-07",
-      "status": "500",
-      "confirmed": false
-    },
-    "https://www.uniprot.org/uniref": {
-      "since": "2026-12-07",
-      "status": "500",
+    "https://www.guomics.com/BatchServer/": {
+      "since": "2026-12-15",
+      "status": "timeout",
       "confirmed": false
     }
   }
