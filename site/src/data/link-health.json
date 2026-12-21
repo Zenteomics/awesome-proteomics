@@ -1,53 +1,98 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-21",
   "failing": {
     "http://ppdb.tc.cornell.edu/": {
       "since": "2026-12-15",
       "status": "timeout",
+      "confirmed": true
+    },
+    "http://www.bio-add.org/Nphos/": {
+      "since": "2026-12-21",
+      "status": "error",
       "confirmed": false
     },
-    "http://shiny.maths.usyd.edu.au/QCMAP/": {
-      "since": "2026-12-07",
+    "http://www.pickle.gr/": {
+      "since": "2026-12-21",
       "status": "timeout",
-      "confirmed": true
+      "confirmed": false
     },
     "https://atlas.topdownproteomics.org/": {
       "since": "2026-12-15",
       "status": "error",
+      "confirmed": true
+    },
+    "https://bioserv.rpbs.univ-paris-diderot.fr/services/Proteo3Dnet/": {
+      "since": "2026-12-21",
+      "status": "timeout",
       "confirmed": false
     },
-    "https://bitbucket.org/lababi/protyquant/": {
-      "since": "2026-12-15",
-      "status": "410",
+    "https://db.psort.org/": {
+      "since": "2026-12-21",
+      "status": "timeout",
       "confirmed": false
     },
-    "https://bitbucket.org/paiyetan/m2lite": {
-      "since": "2026-12-15",
-      "status": "410",
+    "https://ecocyc.org/": {
+      "since": "2026-12-21",
+      "status": "error",
+      "confirmed": false
+    },
+    "https://fat-ptm.tinnguyen-lab.com/": {
+      "since": "2026-12-21",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://git.mpi-cbg.de/tothpetroczylab/detelpy": {
+      "since": "2026-12-21",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://gitlab.pasteur.fr/nmaillet/rpg": {
+      "since": "2026-12-21",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://ipc2.mimuw.edu.pl/": {
+      "since": "2026-12-21",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://isoelectricpointdb2.mimuw.edu.pl/": {
+      "since": "2026-12-21",
+      "status": "timeout",
       "confirmed": false
     },
     "https://jumpshiny.genenetwork.org/": {
       "since": "2026-12-15",
       "status": "error",
-      "confirmed": false
-    },
-    "https://pmads-db.org/": {
-      "since": "2026-12-15",
-      "status": "522",
-      "confirmed": false
+      "confirmed": true
     },
     "https://prosightannotator.northwestern.edu/": {
       "since": "2026-12-15",
       "status": "error",
+      "confirmed": true
+    },
+    "https://proteocombiner.pasteur.fr/": {
+      "since": "2026-12-21",
+      "status": "503",
       "confirmed": false
     },
-    "https://signor.uniroma2.it/": {
-      "since": "2026-12-15",
+    "https://singpro.idrblab.net/": {
+      "since": "2026-12-21",
       "status": "error",
+      "confirmed": false
+    },
+    "https://topfind.clip.msl.ubc.ca/": {
+      "since": "2026-12-21",
+      "status": "503",
       "confirmed": false
     },
     "https://www.guomics.com/BatchServer/": {
       "since": "2026-12-15",
+      "status": "timeout",
+      "confirmed": true
+    },
+    "https://www.guomics.com/covidPro/": {
+      "since": "2026-12-21",
       "status": "timeout",
       "confirmed": false
     }
