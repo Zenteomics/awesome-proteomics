@@ -1,15 +1,15 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-21",
   "repos": {
     "524D/compareMS2": {
       "archived": false,
-      "lastCommit": "2026-12-11",
-      "release": "V2.2.1",
-      "releasedAt": "2026-07-02"
+      "lastCommit": "2026-12-16",
+      "release": "V2.2.2",
+      "releasedAt": "2026-12-16"
     },
     "ag-warscheid/autoprot": {
       "archived": false,
-      "lastCommit": "2026-12-14",
+      "lastCommit": "2026-12-15",
       "release": null,
       "releasedAt": null
     },
@@ -111,7 +111,7 @@
     },
     "bigbio/mokume": {
       "archived": false,
-      "lastCommit": "2026-12-07",
+      "lastCommit": "2026-12-20",
       "release": "v0.1.0",
       "releasedAt": "2026-01-28"
     },
@@ -135,9 +135,9 @@
     },
     "bigomics/omicsplayground": {
       "archived": false,
-      "lastCommit": "2026-12-09",
-      "release": "v5.0.8+master261202",
-      "releasedAt": "2026-12-02"
+      "lastCommit": "2026-12-16",
+      "release": "v5.0.9+master261216",
+      "releasedAt": "2026-12-16"
     },
     "BIMSBbioinfo/flexynesis": {
       "archived": false,
@@ -165,7 +165,7 @@
     },
     "BioGeek/awesome_de_novo_peptide_sequencing": {
       "archived": false,
-      "lastCommit": "2026-12-15",
+      "lastCommit": "2026-12-21",
       "release": "v0.1.0",
       "releasedAt": "2026-06-24"
     },
@@ -405,9 +405,9 @@
     },
     "compomics/DeepLC": {
       "archived": false,
-      "lastCommit": "2026-12-07",
-      "release": "v4.5.1",
-      "releasedAt": "2026-11-29"
+      "lastCommit": "2026-12-15",
+      "release": "v4.6.0",
+      "releasedAt": "2026-12-15"
     },
     "compomics/meta-proteome-analyzer": {
       "archived": false,
@@ -435,9 +435,9 @@
     },
     "CompOmics/MuMDIA": {
       "archived": false,
-      "lastCommit": "2026-12-14",
-      "release": "v0.19.0",
-      "releasedAt": "2026-12-14"
+      "lastCommit": "2026-12-21",
+      "release": "v0.21.0",
+      "releasedAt": "2026-12-21"
     },
     "compomics/peptide-shaker": {
       "archived": false,
@@ -447,7 +447,7 @@
     },
     "compomics/psm_utils": {
       "archived": false,
-      "lastCommit": "2026-07-16",
+      "lastCommit": "2026-12-17",
       "release": "v1.5.5",
       "releasedAt": "2026-06-05"
     },
@@ -561,7 +561,7 @@
     },
     "ebi-pf-team/interproscan6": {
       "archived": false,
-      "lastCommit": "2026-12-10",
+      "lastCommit": "2026-12-16",
       "release": "6.0.3.0",
       "releasedAt": "2026-10-15"
     },
@@ -597,9 +597,9 @@
     },
     "eneskemalergin/loqculate": {
       "archived": false,
-      "lastCommit": "2026-09-11",
-      "release": "v0.4.1",
-      "releasedAt": "2026-09-11"
+      "lastCommit": "2026-12-12",
+      "release": "v0.4.2",
+      "releasedAt": "2026-12-15"
     },
     "eneskemalergin/mzarc": {
       "archived": false,
@@ -621,9 +621,9 @@
     },
     "eneskemalergin/ProteoForge": {
       "archived": false,
-      "lastCommit": "2026-10-03",
-      "release": null,
-      "releasedAt": null
+      "lastCommit": "2026-11-20",
+      "release": "v0.1.0",
+      "releasedAt": "2026-12-19"
     },
     "eneskemalergin/QuEStVar": {
       "archived": false,
@@ -633,9 +633,9 @@
     },
     "eneskemalergin/zmz": {
       "archived": false,
-      "lastCommit": "2026-12-03",
-      "release": "v0.2.0",
-      "releasedAt": "2026-12-03"
+      "lastCommit": "2026-12-16",
+      "release": "v0.4.0",
+      "releasedAt": "2026-12-16"
     },
     "evergreen700/PTMOverlay": {
       "archived": false,
@@ -669,7 +669,7 @@
     },
     "fgcz/prolfqua": {
       "archived": false,
-      "lastCommit": "2026-12-14",
+      "lastCommit": "2026-12-20",
       "release": "v.1.5.0",
       "releasedAt": "2026-02-25"
     },
@@ -807,7 +807,7 @@
     },
     "hgb-bin-proteomics/MSAmanda": {
       "archived": false,
-      "lastCommit": "2026-02-18",
+      "lastCommit": "2026-12-18",
       "release": null,
       "releasedAt": null
     },
@@ -1107,7 +1107,7 @@
     },
     "lehtiolab/ddamsproteomics": {
       "archived": false,
-      "lastCommit": "2026-11-28",
+      "lastCommit": "2026-12-18",
       "release": "release-3.3",
       "releasedAt": "2026-03-26"
     },
@@ -1131,7 +1131,7 @@
     },
     "levitsky/pyteomics": {
       "archived": false,
-      "lastCommit": "2026-12-14",
+      "lastCommit": "2026-12-21",
       "release": "v5.0.2",
       "releasedAt": "2026-10-27"
     },
@@ -1233,7 +1233,7 @@
     },
     "MannLabs/alphapepttools": {
       "archived": false,
-      "lastCommit": "2026-12-10",
+      "lastCommit": "2026-12-16",
       "release": "v0.5.1",
       "releasedAt": "2026-11-29"
     },
@@ -1353,7 +1353,7 @@
     },
     "mgerault/optTMT": {
       "archived": false,
-      "lastCommit": "2025-11-13",
+      "lastCommit": "2026-12-16",
       "release": "v1.1",
       "releasedAt": "2025-06-19"
     },
@@ -1473,19 +1473,19 @@
     },
     "Nesvilab/DIA-Umpire": {
       "archived": false,
-      "lastCommit": "2026-12-09",
+      "lastCommit": "2026-12-19",
       "release": "v2.2.8",
       "releasedAt": "2022-06-08"
     },
     "Nesvilab/IonQuant": {
       "archived": false,
-      "lastCommit": "2026-12-11",
+      "lastCommit": "2026-12-16",
       "release": null,
       "releasedAt": null
     },
     "Nesvilab/MSBooster": {
       "archived": false,
-      "lastCommit": "2026-12-13",
+      "lastCommit": "2026-12-19",
       "release": "v1.3.31",
       "releasedAt": "2025-09-11"
     },
@@ -1563,7 +1563,7 @@
     },
     "OpenMS/pyopenms_viz": {
       "archived": false,
-      "lastCommit": "2026-12-14",
+      "lastCommit": "2026-12-19",
       "release": "v1.2.0",
       "releasedAt": "2026-09-10"
     },
@@ -1611,9 +1611,9 @@
     },
     "percolator/percolator": {
       "archived": false,
-      "lastCommit": "2026-12-08",
-      "release": "rel-4-00-01",
-      "releasedAt": "2026-11-20"
+      "lastCommit": "2026-12-18",
+      "release": "rel-4-00-02",
+      "releasedAt": "2026-12-18"
     },
     "pFindStudio/pDeepXL": {
       "archived": false,
@@ -1755,7 +1755,7 @@
     },
     "prolfqua/prolfquapp": {
       "archived": false,
-      "lastCommit": "2026-12-14",
+      "lastCommit": "2026-12-20",
       "release": "2.0.10",
       "releasedAt": "2026-02-16"
     },
@@ -1845,7 +1845,7 @@
     },
     "rusteomics/mzcore": {
       "archived": false,
-      "lastCommit": "2026-12-10",
+      "lastCommit": "2026-12-19",
       "release": "mzident-0.2.1",
       "releasedAt": "2026-08-04"
     },
@@ -1935,15 +1935,15 @@
     },
     "smith-chem-wisc/FlashLFQ": {
       "archived": false,
-      "lastCommit": "2026-11-11",
+      "lastCommit": "2026-12-15",
       "release": "2.1.5",
       "releasedAt": "2026-10-02"
     },
     "smith-chem-wisc/MetaMorpheus": {
       "archived": false,
-      "lastCommit": "2026-12-12",
-      "release": "1.1.16",
-      "releasedAt": "2026-11-26"
+      "lastCommit": "2026-12-17",
+      "release": "1.1.17",
+      "releasedAt": "2026-12-21"
     },
     "smith-chem-wisc/ProteaseGuru": {
       "archived": false,
@@ -2139,7 +2139,7 @@
     },
     "UKHD-NP/proteopy": {
       "archived": false,
-      "lastCommit": "2026-12-12",
+      "lastCommit": "2026-12-21",
       "release": null,
       "releasedAt": null
     },
@@ -2199,7 +2199,7 @@
     },
     "Vitek-Lab/MSstatsShiny": {
       "archived": false,
-      "lastCommit": "2026-11-21",
+      "lastCommit": "2026-12-18",
       "release": null,
       "releasedAt": null
     },
@@ -2301,9 +2301,9 @@
     },
     "xLinkKnight/XNova": {
       "archived": false,
-      "lastCommit": "2026-12-14",
-      "release": "v2.8.0",
-      "releasedAt": "2026-12-14"
+      "lastCommit": "2026-12-19",
+      "release": "v2.8.3",
+      "releasedAt": "2026-12-19"
     },
     "XuejiangGuo/DeepSCP": {
       "archived": false,
@@ -2337,7 +2337,7 @@
     },
     "YuLab-SMU/clusterProfiler": {
       "archived": false,
-      "lastCommit": "2026-12-11",
+      "lastCommit": "2026-12-21",
       "release": null,
       "releasedAt": null
     },
