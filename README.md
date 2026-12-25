@@ -234,6 +234,7 @@ _Last Verified: Q4 2026_
 - [NIST Mass and Fragment Calculator](https://www.nist.gov/services-resources/software/nist-mass-and-fragment-calculator-software) - Free Windows calculator for peptide and protein masses and b/y/c/z fragment m/z, with Monte Carlo uncertainty and common modifications. `[GUI]` 🪟
 - [ChemCalc](https://www.chemcalc.org/) - Web toolset for mass spectrometry calculations, including a molecular formula calculator. `[GUI]`
 - [UW Proteomics Resource Tools](https://proteomicsresource.washington.edu/tools/) - Online calculators for MS/MS fragmentation, in silico digestion, and isotope distributions from the UW Proteomics Resource. `[GUI]`
+- [PeptideTrade Peptide Molecular Weight Calculator](https://peptidetrade.net/tools/peptide-molecular-weight-calculator) - Calculates neutral molecular formulas, average molar masses and monoisotopic masses for linear peptides. `[GUI]`
 
 ### Advanced MS Applications
 
