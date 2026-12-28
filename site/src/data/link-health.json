@@ -1,53 +1,693 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-28",
   "failing": {
+    "http://elm.eu.org/": {
+      "since": "2026-12-28",
+      "status": "error",
+      "confirmed": false
+    },
     "http://ppdb.tc.cornell.edu/": {
       "since": "2026-12-15",
       "status": "timeout",
+      "confirmed": true
+    },
+    "http://www.dementia-proteomes-project.manchester.ac.uk/Proteome/Search": {
+      "since": "2026-12-28",
+      "status": "404",
       "confirmed": false
     },
-    "http://shiny.maths.usyd.edu.au/QCMAP/": {
-      "since": "2026-12-07",
+    "http://www.msxpertsuite.org/": {
+      "since": "2026-12-28",
+      "status": "error",
+      "confirmed": false
+    },
+    "https://analyst-suites.org/apps/lfq-analyst/": {
+      "since": "2026-12-28",
       "status": "timeout",
-      "confirmed": true
+      "confirmed": false
+    },
+    "https://analyst-suites.org/apps/phospho-analyst/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
     },
     "https://atlas.topdownproteomics.org/": {
       "since": "2026-12-15",
       "status": "error",
+      "confirmed": true
+    },
+    "https://bioserv.rpbs.univ-paris-diderot.fr/services/Proteo3Dnet/": {
+      "since": "2026-12-28",
+      "status": "timeout",
       "confirmed": false
     },
-    "https://bitbucket.org/lababi/protyquant/": {
-      "since": "2026-12-15",
-      "status": "410",
+    "https://doi.org/10.1007/978-1-0716-1967-4_8": {
+      "since": "2026-12-28",
+      "status": "503",
       "confirmed": false
     },
-    "https://bitbucket.org/paiyetan/m2lite": {
-      "since": "2026-12-15",
-      "status": "410",
+    "https://doi.org/10.1007/978-1-0716-2325-1_7": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1007/978-1-0716-5519-1_7": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1007/978-1-4939-9532-5_16": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1007/s00216-024-05692-0": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1007/s12539-024-00665-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/emboj.2013.79": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nature01511": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nature10719": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nature13302": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nature13319": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nature19949": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nbt.3685": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nbt1010-1015": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nbt1240": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/ncomms15473": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.1322": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.1541": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.2369": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.2557": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3002": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3255": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3655": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3811": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3954": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.3967": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.4075": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.4153": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.4388": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth.4607": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nmeth1109-786": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/nrm1468": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41421-019-0107-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-019-13582-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-020-17037-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-020-18901-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-020-19383-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-021-22648-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-021-23461-w": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-021-25077-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-021-26246-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-022-28411-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-022-31007-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-022-32017-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-023-37462-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-023-41558-2": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-023-43696-z": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-023-43909-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-024-46771-1": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-024-49731-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-024-54871-1": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-024-55533-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-025-57537-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-025-63688-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-025-64086-7": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-026-68686-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-026-69489-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-026-70224-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-026-73402-8": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41467-026-75138-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41556-023-01194-w": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41580-020-0231-2": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41586-019-1237-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41586-020-2188-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41586-025-08584-0": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41587-019-0036-z": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41587-021-01145-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41587-021-01156-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41587-025-02701-0": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-019-0427-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-019-0504-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-020-00986-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-020-0801-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-020-0912-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-021-01107-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-021-01176-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-021-01339-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-023-02120-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-024-02343-1": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41592-024-02506-0": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41594-025-01485-w": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41596-018-0082-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41596-022-00690-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41597-024-04047-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-018-31154-6": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-019-40873-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-020-65015-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-020-76603-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-021-01971-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s41598-024-54151-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s42003-018-0254-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s42004-024-01386-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/s42256-025-01019-5": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/sdata.2014.31": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1038/srep39787": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/1471-2105-10-87": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/1471-2105-13-S16-S9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12014-019-9254-0": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-015-0752-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-016-1073-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-018-2564-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-021-04166-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12859-025-06305-y": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s12864-016-2855-3": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s13059-023-03029-1": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s13059-024-03382-9": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s13059-025-03713-4": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s13062-019-0253-x": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.1186/s40168-023-01602-1": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.15252/msb.20167295": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://doi.org/10.15252/msb.20178126": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://fat-ptm.tinnguyen-lab.com/": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://git.mpi-cbg.de/tothpetroczylab/detelpy": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://gitlab.pasteur.fr/nmaillet/rpg": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://glyconnect.expasy.org/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://glycoproteome.expasy.org/glycositealign/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://immunolyser.erc.monash.edu/": {
+      "since": "2026-12-28",
+      "status": "timeout",
       "confirmed": false
     },
     "https://jumpshiny.genenetwork.org/": {
       "since": "2026-12-15",
       "status": "error",
+      "confirmed": true
+    },
+    "https://link.springer.com/book/10.1007/978-1-59259-130-5": {
+      "since": "2026-12-28",
+      "status": "503",
       "confirmed": false
     },
-    "https://pmads-db.org/": {
-      "since": "2026-12-15",
-      "status": "522",
+    "https://meltomeatlas.proteomics.wzw.tum.de/master_meltomeatlasapp/": {
+      "since": "2026-12-28",
+      "status": "502",
+      "confirmed": false
+    },
+    "https://mzjava.expasy.org/": {
+      "since": "2026-12-28",
+      "status": "timeout",
       "confirmed": false
     },
     "https://prosightannotator.northwestern.edu/": {
       "since": "2026-12-15",
       "status": "error",
+      "confirmed": true
+    },
+    "https://proteocombiner.pasteur.fr/": {
+      "since": "2026-12-28",
+      "status": "503",
       "confirmed": false
     },
-    "https://signor.uniroma2.it/": {
-      "since": "2026-12-15",
-      "status": "error",
+    "https://proteomescout.research.virginia.edu/": {
+      "since": "2026-12-28",
+      "status": "timeout",
       "confirmed": false
     },
-    "https://www.guomics.com/BatchServer/": {
-      "since": "2026-12-15",
+    "https://services.healthtech.dtu.dk/services/NetOGlyc-4.0/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://services.healthtech.dtu.dk/services/SignalP-6.0/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://singpro.idrblab.net/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://www.isopeptracker.org/": {
+      "since": "2026-12-28",
+      "status": "timeout",
+      "confirmed": false
+    },
+    "https://www.nature.com/collections/bdfhafhdeb": {
+      "since": "2026-12-28",
+      "status": "503",
+      "confirmed": false
+    },
+    "https://www.profiproteomics.fr/proline/": {
+      "since": "2026-12-28",
       "status": "timeout",
       "confirmed": false
     }
